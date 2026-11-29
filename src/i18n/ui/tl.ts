@@ -121,11 +121,11 @@ export const tl = {
       'Libreng calculator para sa mortgage, upa o bili, interest, sahod, buwis at utang. Kita ang bawat formula.',
     eyebrow: 'Mga financial calculator',
     heading: 'Alamin ang numero bago ka magpasya',
-    lede: 'Libeng mga tool para sa aritmetika sa likod ng mortgage, lease, payslip at isang pile ngUtang. Isinulat ang bawat formula, ikaw ang may hawak ng bawat assumption, at walang pahinang nagsasabi sa iyo kung ano ang gagawin sa resulta.',
+    lede: 'Ang Calccents ay may anim na libreng financial calculator — bayad sa mortgage, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax at pagbabayad ng utang — at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Isinulat ang bawat formula, ikaw ang may hawak ng bawat assumption, at walang pahinang nagsasabi sa iyo kung ano ang gagawin sa resulta.',
     cta: 'Tingnan ang mga calculator',
     calculatorsEyebrow: 'Ang mga calculator',
-    calculatorsHeading: 'Anim na tanong, anim na set ng numero',
-    workHeading: 'Ipinapakita ng bawat numero ang kalkulasyon nito',
+    calculatorsHeading: 'Anong mga calculator ang nasa site?',
+    workHeading: 'Paano ipinapakita ng bawat numero ang kalkulasyon nito?',
     workPoints: [
       'Nasa tabi ng sagot ang formula, sa payak na wika at sa mga simbolo.',
       'Bawat numero ay may pinagmulan at petsa.',
@@ -152,10 +152,34 @@ export const tl = {
     statLanguages: 'mga wika',
     statSignups: 'mga sign-up upang magamit ang alinman sa mga ito',
     guidesEyebrow: 'Mga gabay',
-    guidesHeading: 'Ang kalkulasyon, nakasulat nang detalyado',
-    newsletterHeading: 'Get the math sa iyong inbox',
+    guidesHeading: 'Ano ang ipinapaliwanag ng mga gabay?',
+    newsletterHeading: 'Gusto mo bang matanggap ang mga kalkulasyon sa iyong inbox?',
     newsletterLede:
       'Isang maikling liham kapag may bagong calculator na na-live o muling sinuri ang kasalukuyan.',
+    tldrLabel: 'Sa madaling sabi:',
+    faqHeading: 'Ano ang madalas itanong ng mga mambabasa?',
+    faq: [
+      {
+        q: 'Ano ang Calccents?',
+        a: 'Ang Calccents ay libreng website na may anim na financial calculator (bayad sa mortgage, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax at pagbabayad ng utang) at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Ipinapakita ng bawat tool ang formula, mga assumption at mga pinagkukunan nito.',
+      },
+      {
+        q: 'May bayad ba ang mga calculator o kailangan ba ng account?',
+        a: 'Wala. Libre ang lahat ng calculator at gabay, walang sign-up at walang account. Pinopondohan ng display advertising ang site, at nananatili sa iyong browser ang mga numerong inilalagay mo sa calculator.',
+      },
+      {
+        q: 'Nagbibigay ba ang Calccents ng payong pinansyal?',
+        a: 'Hindi. Naglalathala ang site ng mga kalkulasyon at paliwanag, hindi ng mga rekomendasyon. Ipinapakita ng tool ang aritmetika sa likod ng isang numero at ang mga assumption sa likod ng aritmetika; hindi nito sinusuri ang iyong sitwasyon at hindi ito pumipili ng opsyon para sa iyo.',
+      },
+      {
+        q: 'Saan nagmumula ang mga numero?',
+        a: 'Nakasulat ang bawat formula sa tabi ng resulta nito, at bawat numerong galing sa labas ng site, gaya ng tax bracket o interest rate, ay may pangunahing pinagkukunan at petsa kung kailan ito sinuri. Nakalista ang lahat sa pahina ng Mga pinagkukunan.',
+      },
+      {
+        q: 'Sino ang sumusulat at nagrerepaso ng mga gabay?',
+        a: 'Nakasaad sa bawat gabay ang may-akda, ang petsa ng paglalathala at ang petsa ng huling pagrepaso; kung binasa ito ng isang financial reviewer, nakasaad din ang pangalan niya. Inilalarawan ng pahina ng editorial team kung sino ang sumusuri ng ano.',
+      },
+    ],
   },
 
   /*

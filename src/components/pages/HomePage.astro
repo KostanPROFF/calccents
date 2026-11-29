@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../AdSlot.astro';
 import Newsletter from '../Newsletter.astro';
+import Faq from '../Faq.astro';
 import HeroCalc from '../visuals/HeroCalc.astro';
+import ToolIllustration from '../visuals/ToolIllustration.astro';
 import { heroExample } from '../visuals/heroExample.ts';
 import { formatCurrency } from '../../lib/calc/money.ts';
 import ToolGlyph from '../visuals/ToolGlyph.astro';
@@ -50,6 +52,21 @@ const organization = {
   url: site.origin,
   logo: new URL('/favicon.svg', site.origin).toString(),
 };
+
+/*
+ * The questions people put to the home page, answered on it. The same items
+ * are printed in the FAQ section below, so the structured data never says
+ * anything the reader cannot see.
+ */
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ui.home.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
 
 <Base
@@ -58,18 +75,24 @@ const organization = {
   socialDescription={ui.home.socialDescription}
   path={localePath(locale, '/')}
   locale={locale}
-  jsonLd={[webSite, organization]}
+  jsonLd={[webSite, organization, faqPage]}
 >
   <section class="hero-section">
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="hero">
         <div class="hero__copy">
-          <p class="eyebrow">{ui.home.eyebrow}</p>
+          {/*
+            A span, not a paragraph: the first paragraph after the heading is
+            the lede, which answers what the site is in one block.
+          */}
+          <span class="eyebrow">{ui.home.eyebrow}</span>
           <h1 class="hero__heading">
             {ui.home.heading}
           </h1>
-          <p class="hero__lede">{ui.home.lede}</p>
+          <p class="hero__lede">
+            <strong class="hero__tldr">{ui.home.tldrLabel}</strong> {ui.home.lede}
+          </p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href={localePath(locale, '/tools/')}>
               {ui.home.cta} {forwardArrow(locale)}
@@ -132,6 +155,7 @@ const organization = {
           </p>
         </div>
         <div class="result">
+          <ToolIllustration slug="mortgage-payment" locale={locale} class="showcase-fig" />
           <p class="result__label">{ui.home.sampleMonthlyPayment}</p>
           <p class="result__headline" style="font-size: var(--text-3xl);">{formatCurrency(sample.monthlyWithTax)}</p>
           <div class="stat-grid">
@@ -184,6 +208,15 @@ const organization = {
   </section>
 
   <AdSlot placement="in-article" />
+
+  <section class="section-sm">
+    <div class="container">
+      <h2 class="section-heading">{ui.home.faqHeading}</h2>
+      <div style="margin-top: var(--space-6);">
+        <Faq items={ui.home.faq} />
+      </div>
+    </div>
+  </section>
 
   <section class="section-sm">
     <div class="container" style="max-width: 720px;">
@@ -247,6 +280,15 @@ const organization = {
     color: var(--text-secondary);
     font-size: var(--text-lg);
     line-height: 1.6;
+  }
+
+  .hero__tldr {
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  :global(.showcase-fig) {
+    margin-bottom: var(--space-5);
   }
 
   .hero__actions {

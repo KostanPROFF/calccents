@@ -121,11 +121,11 @@ export const vi = {
       'Máy tính miễn phí cho thế chấp, thuê hay mua, lãi kép, lương thực nhận, thuế và nợ. Hiện rõ mọi công thức.',
     eyebrow: 'Công cụ tính toán tài chính',
     heading: 'Biết con số trước khi bạn quyết định',
-    lede: 'Các công cụ miễn phí để tính toán số học đằng sau khoản vay thế chấp, hợp đồng thuê nhà, phiếu lương và các khoản nợ. Mọi công thức đều được viết ra, mọi giả định đều do bạn quyết định và không trang nào bảo bạn phải làm gì với kết quả đó.',
+    lede: 'Calccents cung cấp sáu công cụ tính toán tài chính miễn phí — khoản trả góp thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ — cùng các hướng dẫn giải thích phép tính đằng sau. Mọi công thức đều được viết ra, mọi giả định đều do bạn quyết định, và không trang nào bảo bạn phải làm gì với kết quả.',
     cta: 'Duyệt các công cụ tính toán',
     calculatorsEyebrow: 'Các công cụ tính toán',
-    calculatorsHeading: 'Sáu câu hỏi, sáu bộ số liệu',
-    workHeading: 'Mọi con số đều hiển thị cách tính',
+    calculatorsHeading: 'Trang web có những công cụ tính toán nào?',
+    workHeading: 'Mỗi con số hiển thị cách tính như thế nào?',
     workPoints: [
       'Công thức nằm ngay cạnh kết quả, bằng ngôn ngữ đơn giản và bằng các ký hiệu.',
       'Mọi con số xuất phát từ một nguồn nào đó đều mang theo nguồn gốc và ngày tháng của nó.',
@@ -152,10 +152,34 @@ export const vi = {
     statLanguages: 'ngôn ngữ',
     statSignups: 'đăng ký để sử dụng bất kỳ tính năng nào',
     guidesEyebrow: 'Hướng dẫn',
-    guidesHeading: 'Các phép tính được trình bày chi tiết',
-    newsletterHeading: 'Nhận các phép tính trong hộp thư đến của bạn',
+    guidesHeading: 'Các hướng dẫn giải thích điều gì?',
+    newsletterHeading: 'Bạn muốn nhận các phép tính qua email?',
     newsletterLede:
       'Một lá thư ngắn khi một máy tính mới được ra mắt hoặc một máy tính hiện có được xem xét lại.',
+    tldrLabel: 'Tóm tắt:',
+    faqHeading: 'Người đọc thường hỏi gì nhất?',
+    faq: [
+      {
+        q: 'Calccents là gì?',
+        a: 'Calccents là trang web miễn phí với sáu công cụ tính toán tài chính (khoản trả góp thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ) cùng các hướng dẫn giải thích phép tính đằng sau. Mỗi công cụ đều hiển thị công thức, giả định và nguồn.',
+      },
+      {
+        q: 'Các công cụ có tính phí hay cần tài khoản không?',
+        a: 'Không. Mọi công cụ tính toán và hướng dẫn đều miễn phí, không cần đăng ký hay tài khoản. Trang web được duy trì bằng quảng cáo hiển thị, và các con số bạn nhập vào công cụ chỉ nằm trong trình duyệt của bạn.',
+      },
+      {
+        q: 'Calccents có đưa ra lời khuyên tài chính không?',
+        a: 'Không. Trang web công bố các phép tính và lời giải thích, không phải khuyến nghị. Công cụ cho thấy phép tính đằng sau một con số và các giả định đằng sau phép tính; nó không đánh giá hoàn cảnh của bạn và không chọn phương án thay bạn.',
+      },
+      {
+        q: 'Các con số đến từ đâu?',
+        a: 'Mọi công thức đều được viết cạnh kết quả, và mọi con số lấy từ bên ngoài trang web, như bậc thuế hay lãi suất, đều ghi nguồn gốc và ngày kiểm tra. Trang Nguồn tổng hợp tất cả.',
+      },
+      {
+        q: 'Ai viết và xem xét các hướng dẫn?',
+        a: 'Mỗi hướng dẫn ghi tên tác giả, ngày đăng và ngày xem xét gần nhất; nếu một người thẩm định tài chính đã đọc hướng dẫn, tên người đó cũng được ghi. Trang đội ngũ biên tập mô tả ai kiểm tra điều gì.',
+      },
+    ],
   },
 
   /*
