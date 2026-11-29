@@ -107,11 +107,11 @@ export const es = {
       'Calculadoras gratis de hipoteca, alquiler, interés, salario, impuestos y deudas. Con cada fórmula.',
     eyebrow: 'Calculadoras financieras',
     heading: 'Conoce la cifra antes de decidir',
-    lede: 'Herramientas gratuitas para la aritmética de una hipoteca, un alquiler, un salario neto y un montón de ahorros. Cada fórmula está escrita, cada supuesto te corresponde a ti, y ninguna página te dice qué hacer con el resultado.',
+    lede: 'Calccents reúne seis calculadoras financieras gratuitas —pago de hipoteca, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta y pago de deudas— y guías que explican la aritmética que hay detrás. Cada fórmula está escrita, cada supuesto te corresponde a ti y ninguna página te dice qué hacer con el resultado.',
     cta: 'Ver las calculadoras',
     calculatorsEyebrow: 'Las calculadoras',
-    calculatorsHeading: 'Seis preguntas, seis conjuntos de cifras',
-    workHeading: 'Cada cifra muestra sus cuentas',
+    calculatorsHeading: '¿Qué calculadoras hay en el sitio?',
+    workHeading: '¿Cómo muestra cada cifra sus cuentas?',
     workPoints: [
       'La fórmula está junto a la respuesta, en lenguaje claro y en símbolos.',
       'Cada número que viene de algún sitio lleva su fuente y su fecha.',
@@ -138,10 +138,34 @@ export const es = {
     statLanguages: 'idiomas',
     statSignups: 'registros para usar cualquiera',
     guidesEyebrow: 'Guías',
-    guidesHeading: 'La aritmética, escrita',
-    newsletterHeading: 'Recibe los cálculos en tu correo',
+    guidesHeading: '¿Qué explican las guías?',
+    newsletterHeading: '¿Quieres recibir los cálculos en tu correo?',
     newsletterLede:
       'Una carta corta cuando sale una calculadora nueva o cuando se revisa una existente.',
+    tldrLabel: 'En resumen:',
+    faqHeading: '¿Qué preguntan más los lectores?',
+    faq: [
+      {
+        q: '¿Qué es Calccents?',
+        a: 'Calccents es un sitio gratuito con seis calculadoras financieras (pago de hipoteca, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta y pago de deudas) y guías que explican la aritmética que hay detrás. Cada herramienta muestra su fórmula, sus supuestos y sus fuentes.',
+      },
+      {
+        q: '¿Las calculadoras cuestan algo o piden una cuenta?',
+        a: 'No. Todas las calculadoras y guías son gratuitas, sin registro y sin cuenta. El sitio se financia con publicidad, y los números que escribes en una calculadora se quedan en tu navegador.',
+      },
+      {
+        q: '¿Calccents da asesoramiento financiero?',
+        a: 'No. El sitio publica cálculos y explicaciones, no recomendaciones. Una herramienta muestra la aritmética detrás de una cifra y los supuestos detrás de la aritmética; no evalúa tu situación ni te dice qué opción elegir.',
+      },
+      {
+        q: '¿De dónde salen los números?',
+        a: 'Cada fórmula aparece escrita junto a su resultado, y cada cifra que viene de fuera del sitio, como un tramo de impuestos o un tipo de interés, lleva su fuente primaria y la fecha en que se comprobó. La página de fuentes las reúne todas.',
+      },
+      {
+        q: '¿Quién escribe y revisa las guías?',
+        a: 'Cada guía indica su autor, la fecha de publicación y la fecha de la última revisión; si la guía pasó por una revisión financiera, también figura quién la revisó. La página del equipo editorial explica quién hace qué.',
+      },
+    ],
   },
 
   illustration: {

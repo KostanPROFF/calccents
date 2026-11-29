@@ -138,11 +138,11 @@ export const en = {
       'Free mortgage, rent-vs-buy, interest, paycheck, tax and debt calculators. Every formula shown.',
     eyebrow: 'Financial calculators',
     heading: 'Know the number before you decide',
-    lede: 'Free tools for the arithmetic behind a mortgage, a lease, a paycheck and a stack of debt. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
+    lede: 'Calccents is a free set of six financial calculators — mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff — with guides that explain the arithmetic behind them. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
     cta: 'Browse the calculators',
     calculatorsEyebrow: 'The calculators',
-    calculatorsHeading: 'Six questions, six sets of numbers',
-    workHeading: 'Every figure shows its work',
+    calculatorsHeading: 'Which calculators can you use here?',
+    workHeading: 'How does every figure show its work?',
     workPoints: [
       'The formula sits next to the answer, in plain language and in symbols.',
       'Every number that comes from somewhere carries its source and its date.',
@@ -169,10 +169,34 @@ export const en = {
     statLanguages: 'languages',
     statSignups: 'sign-ups to use any of it',
     guidesEyebrow: 'Guides',
-    guidesHeading: 'The arithmetic, written out',
-    newsletterHeading: 'Get the math in your inbox',
+    guidesHeading: 'What do the guides explain?',
+    newsletterHeading: 'Want the math in your inbox?',
     newsletterLede:
       'One short letter when a new calculator goes live or an existing one is re-reviewed.',
+    tldrLabel: 'TL;DR:',
+    faqHeading: 'What do readers ask most often?',
+    faq: [
+      {
+        q: 'What is Calccents?',
+        a: 'Calccents is a free website of six financial calculators (mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff) and the guides that explain the arithmetic behind them. Each tool shows its formula, its assumptions and its sources.',
+      },
+      {
+        q: 'Do the calculators cost anything or need an account?',
+        a: 'No. Every calculator and every guide is free to use, with no sign-up and no account. The site is funded by display advertising, and the numbers you type into a calculator stay in your browser.',
+      },
+      {
+        q: 'Does Calccents give financial advice?',
+        a: 'No. The site publishes calculations and explanations, not recommendations. A tool shows the arithmetic behind a number and the assumptions behind the arithmetic; it does not evaluate your situation or tell you which option to pick.',
+      },
+      {
+        q: 'Where do the numbers come from?',
+        a: 'Every formula is written out next to its result, and every figure that comes from outside the site, such as a tax bracket or a rate, carries its primary source and the date it was checked. The Sources page lists them all.',
+      },
+      {
+        q: 'Who writes and reviews the guides?',
+        a: 'Each guide names its author, the date it was published and the date it was last reviewed; where a financial reviewer read the guide, it names the reviewer as well. The Editorial team page describes who checks what.',
+      },
+    ],
   },
 
   /*
