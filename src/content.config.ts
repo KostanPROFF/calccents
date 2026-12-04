@@ -75,6 +75,15 @@ const guides = defineCollection({
   schema: z
     .object({
       title: sized(10, 60, 'title'),
+      /**
+       * The title for the search result and the browser tab, when it should
+       * differ from the heading on the page.
+       *
+       * A heading names the article for someone already reading it; a search
+       * result has to say, in the words people search with, what the page
+       * answers. Without it the search title is the heading.
+       */
+      seoTitle: sized(10, 60, 'search title').optional(),
       description: sized(60, 200, 'description'),
       locale: z.enum(LOCALES),
       date: z.coerce.date(),
