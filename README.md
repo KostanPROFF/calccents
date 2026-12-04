@@ -141,6 +141,7 @@ build rather than shipping.
 
 ```yaml
 title: string            # 10–60 characters
+seoTitle: string         # optional; the search-result title when it differs from the heading
 description: string      # 140–160 characters in English, 60–200 in the others
 locale: 'en' | 'ru' | 'es'
 date: date
