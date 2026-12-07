@@ -1,0 +1,9 @@
+# Keeps the GitHub Actions pinned to a commit SHA up to date: Dependabot
+# reads the version comment next to each SHA and opens a pull request
+# that bumps both together when a new release comes out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
