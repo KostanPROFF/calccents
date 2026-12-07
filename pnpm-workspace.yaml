@@ -17,3 +17,10 @@ overrides:
   rolldown: ~1.2.18
   '@emnapi/core': ^1.11.3
   '@emnapi/runtime': ^1.11.3
+  # Security fixes for transitive dependencies flagged by the scanner:
+  # neotraverse 1.0.1 has a prototype pollution bug (fixed in 1.0.2), undici 8
+  # before 8.14.1 has a set of CVEs, and tinyexec is raised to 1.4.0. Only
+  # the undici 8 line is raised: miniflare keeps its own undici 7.
+  neotraverse: ^1.0.2
+  'undici@8': ^8.14.1
+  tinyexec: ^1.4.0
