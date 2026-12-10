@@ -14,9 +14,15 @@ import { LOCALE_META, type Locale } from '../../i18n/locales.ts';
 
 interface Props {
   locale: Locale;
+  /**
+   * The property tax rate the form starts with, in percent of the price per
+   * year. A state page passes that state's average effective rate; the
+   * general calculator starts from 1.1.
+   */
+  propertyTaxPercent?: number;
 }
 
-const { locale } = Astro.props;
+const { locale, propertyTaxPercent = 1.1 } = Astro.props;
 const ui = getUi(locale);
 const copy = ui.tool['mortgage-payment'];
 ---
@@ -78,7 +84,7 @@ const copy = ui.tool['mortgage-payment'];
       </span>
       <span class="field__control">
         <input class="input" id="tax-percent" type="number" inputmode="decimal"
-          step="0.01" min="0" max="10" value="1.1" />
+          step="0.01" min="0" max="10" value={propertyTaxPercent} />
         <span class="field__suffix" aria-hidden="true">%</span>
       </span>
     </label>

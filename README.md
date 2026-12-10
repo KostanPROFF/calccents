@@ -52,6 +52,7 @@ are needed (`esbuild` for the Astro toolchain, `workerd` for wrangler).
 src/
 ├─ config/site.ts          site identity — the single source of truth
 ├─ config/tools.ts         registry of the six calculators
+├─ config/stateMortgage.ts the mortgage calculator page for each state, English only
 ├─ content.config.ts       Zod schema for the guides collection
 ├─ content/guides/         18 guides × 10 languages
 │  ├─ *.mdx                English, at the root

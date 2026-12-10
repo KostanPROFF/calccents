@@ -131,9 +131,9 @@ export const en = {
   },
 
   home: {
-    title: 'Calccents — Financial calculators that show their work',
+    title: 'Calccents: Free Mortgage, Paycheck and Tax Calculators',
     description:
-      'Free financial calculators for mortgage payments, rent versus buy, compound interest, take-home pay, federal tax and debt payoff. Every formula is shown.',
+      'Free mortgage, take-home pay, 2026 income tax, compound interest, rent vs buy and debt payoff calculators. Every result shows its formula. No sign-up.',
     socialDescription:
       'Free mortgage, rent-vs-buy, interest, paycheck, tax and debt calculators. Every formula shown.',
     eyebrow: 'Financial calculators',
@@ -237,9 +237,9 @@ export const en = {
   },
 
   toolsIndex: {
-    title: 'Free Financial Calculators',
+    title: 'Free Financial Calculators: Mortgage, Paycheck, Tax, Debt',
     description:
-      'Six free calculators: mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff. Each one shows its formula.',
+      'Six free calculators: mortgage payment with taxes, rent vs buy, compound interest, 2026 take-home pay, income tax and debt payoff. Each shows its formula.',
     heading: 'Free financial calculators',
     lede: 'Each calculator shows the formula it uses, lists the assumptions behind the result, and states plainly what it does not do. No result asks for an email address, and none of it needs an account.',
     whatTheseAre: 'What these tools are',
@@ -250,9 +250,9 @@ export const en = {
   },
 
   guidesIndex: {
-    title: 'Guides',
+    title: 'Personal Finance Guides: Mortgages, Tax, Interest, Debt',
     description:
-      'Eighteen guides to the arithmetic of mortgages, renting versus buying, compound interest, pay, income tax and debt, each with its formula, assumptions and sources.',
+      'Nineteen guides to the math of mortgages, rent vs buy, compound interest, paychecks, income tax and debt, each with its formula, assumptions and sources.',
     heading: 'Guides',
     lede: 'In-depth explanations of the arithmetic and the assumptions behind the calculators. Every guide shows the formula, links to the primary sources, and carries a review date.',
     missingHeading: 'Missing something?',
@@ -647,9 +647,9 @@ export const en = {
   tool: {
     'mortgage-payment': {
       name: 'Mortgage Payment Calculator',
-      title: 'Mortgage Payment Calculator with Amortization',
+      title: 'Mortgage Calculator: Monthly Payment, Taxes and Insurance',
       description:
-        'Calculate your monthly mortgage payment, total PITI cost and full amortization schedule. See every dollar of interest and how extra payments move the payoff date.',
+        'Free mortgage calculator: the monthly payment with property tax, insurance and HOA (PITI), a full amortization schedule, and what extra payments save.',
       short: 'Monthly principal and interest, the full payment with tax and insurance (PITI), the amortization schedule and the effect of extra payments.',
       category: 'Home',
       methodNote:
@@ -770,9 +770,9 @@ export const en = {
 
     'rent-vs-buy': {
       name: 'Rent vs Buy Calculator',
-      title: 'Rent vs Buy Calculator: Compare the Real Cost',
+      title: 'Rent vs Buy Calculator: When Does Buying Break Even?',
       description:
-        'Compare renting and owning on the numbers: monthly cost, upfront outlay, equity and the month the two paths cross over. No verdict, just the arithmetic.',
+        'Compare renting and buying a home month by month: monthly cost, upfront cash, equity built and the break-even month where owning overtakes renting.',
       short: 'Monthly cost, upfront outlay, equity build-up and the crossover month.',
       category: 'Home',
       methodNote:
@@ -922,7 +922,7 @@ export const en = {
       name: 'Compound Interest Calculator',
       title: 'Compound Interest Calculator with Monthly Contributions',
       description:
-        "Project a balance with regular contributions, choose the compounding frequency, and see the result in today's dollars after inflation. Formulas shown.",
+        "Free compound interest calculator: a balance with monthly deposits, daily to yearly compounding, interest earned, and the value in today's dollars.",
       short: 'Balance, contributions, interest earned and the inflation-adjusted value.',
       category: 'Investing',
       methodNote:
@@ -1053,9 +1053,9 @@ export const en = {
     },
     'net-pay': {
       name: 'Take-Home Pay Calculator',
-      title: 'Take-Home Pay Calculator for the 2026 Tax Year',
+      title: 'Paycheck Calculator 2026: Take-Home Pay After Taxes',
       description:
-        'Work out what is left of a wage after federal income tax, Social Security, Medicare and state tax, for any pay period, with every deduction shown.',
+        'Free 2026 paycheck calculator: take-home pay after federal tax, Social Security, Medicare and state tax in all 50 states, per paycheck or per year.',
       short: 'What a wage becomes after federal tax, payroll tax and state tax.',
       category: 'Pay',
       methodNote:
@@ -1204,9 +1204,9 @@ export const en = {
 
     'income-tax': {
       name: 'Federal Income Tax Calculator',
-      title: 'Federal Income Tax Calculator for the 2026 Tax Year',
+      title: 'Income Tax Calculator 2026: Federal and State Tax',
       description:
-        'Calculate the 2026 federal income tax on a year of earnings, with the state tax worked out from that state\'s own brackets, the filing status, the deduction, and the effective and marginal rates side by side.',
+        'Free 2026 income tax calculator: federal and state tax on a year of income, by filing status, with the standard deduction and effective vs marginal rate.',
       short: 'Federal and state income tax on a year of earnings, with both rates shown.',
       category: 'Pay',
       methodNote:
@@ -1359,9 +1359,9 @@ export const en = {
 
     'debt-payoff': {
       name: 'Debt Payoff Calculator',
-      title: 'Debt Payoff Calculator: Avalanche and Snowball',
+      title: 'Debt Payoff Calculator: Avalanche vs Snowball',
       description:
-        'Compare paying off several debts at once: the minimums only, the avalanche order and the snowball order, with the months to debt-free and the interest saved.',
+        'Free debt payoff calculator: pay off several debts with the avalanche or snowball order and see the months to debt-free and the interest each one saves.',
       short: 'Pay off several debts at once and compare the order.',
       category: 'Debt',
       methodNote:
