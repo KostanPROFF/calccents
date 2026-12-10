@@ -263,7 +263,7 @@ export const tl = {
     lede: 'Nag-publish ng mga kalkulator ng pinansyal at ang mga paliwanag sa kanila ang {name}. Ito ay isang maliit na site na may tiyak na layunin: gumawa ng isang bilang na maaari mong i-check, at ipinapakita ang mga kalkulasyon na nagresulta dito.',
     isHeading: 'Ano ang site na ito',
     isBody: [
-      'Anim na calculator, {guideCount} gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at isinasagawa ang isang nakalathalang formula: ang amortization formula para sa mortgage, ang buwan-buwan na paghah Comparison ng pagkakabenta sa pagmamayapa, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang, buwis sa kita at take-home pay.',
+      'Anim na calculator, {guideCount} gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at inilalapat ang isang nailathalang formula: ang amortization formula para sa mortgage, ang buwan-buwang paghahambing ng gastos sa pag-upa at sa pagbili ng bahay, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang, buwis sa kita at take-home pay.',
       'Pinopondohan ang site ng display advertising, at iyon ang humuhubog sa pagkakagawa nito. Mabilis mag-load ang mga pahina at kaunti ang JavaScript, kaya kasimbilis sumagot ang calculator sa lumang telepono gaya ng sa computer. Walang calculator na humihingi ng email address, at walang resultang nakatago.',
     ],
     isNotHeading: 'Ano ang hindi site na ito',
@@ -755,14 +755,14 @@ export const tl = {
       name: 'Calculator ng Pag rents vs Pagbili',
       title: 'Rent vs Buy Calculator: Ih compares ang tunay na gastos',
       description:
-        'Ihambing ang pag-upuan at pag-aari batay sa mga numero: buwanang gastos, unang bayad, equity at ang buwan kung kailan nagkrossover ang dalawang landas. Walang pasya, math lang ang ito.',
+        'Ihambing ang pag-upa at pagbili batay sa mga numero: buwanang gastos, unang bayad, equity at ang buwan kung kailan nagtatagpo ang dalawang landas. Walang payo, aritmetika lang ito.',
       short: 'Buwanang gastos, unang bayad, pagtatipon ng equity at ang crossover month.',
       category: 'Bahay',
       methodNote:
         'Ang comparison ay cash outflow at equity. Walang layunin itong magbigay ng pasya — ang crossover month ay katotohanan tungkol sa mga numerong ipinasok mo, hindi isang rekomendasyon.',
       sections: {
         theHome: 'Ang bahay',
-        theRent: 'Ang upuan',
+        theRent: 'Ang upa',
         runningCosts: 'Mga patakoy na gastos',
         assumptions: 'Mga assumption',
       },
@@ -807,20 +807,20 @@ export const tl = {
         note: 'Kasama sa ownership ang mortgage payment habang umiiral ang loan, at ang property tax, insurance, HOA at maintenance pagkatapos nito. Ang equity ay ang halaga ng bahay minus ang balanse na hindi pa nbayad, minus ang mga gastos sa pagbebenta kung ipinagbenta ang bahay sa puntong iyon.',
       },
       resultNote:
-        'Ang crossover ay ang unang buwan kung saan ang net cost ng owning — cash na bayad minus ang equity na maiiwan sa iyo kapag nagbenta — ay mas mababa sa cash cost ng pag-upuan. Ito ay isang katotohanan tungkol sa mga numerong ito, hindi isang rekomendasyon.',
+        'Ang crossover ay ang unang buwan kung saan ang net cost ng owning — cash na bayad minus ang equity na maiiwan sa iyo kapag nagbenta — ay mas mababa sa cash cost ng pag-upa. Ito ay isang katotohanan tungkol sa mga numerong ito, hindi isang rekomendasyon.',
       chart: {
-        title: 'Ang gastos ng pag-upuan kumpara sa gastos ng owning',
-        note: 'Parehong pinagsamang cumulative cash: ang bayad na inilagay sa upuan, at ang pera na ginugol sa bahay pagkatapos ng equity na nabuo, net ng mga gastos sa pagbebenta kung ipinagbenta ang bahay sa puntong iyon.',
+        title: 'Ang gastos ng pag-upa kumpara sa gastos ng pagmamay-ari',
+        note: 'Parehong pinagsamang cumulative cash: ang ibinayad sa upa, at ang pera na ginugol sa bahay pagkatapos ng equity na nabuo, net ng mga gastos sa pagbebenta kung ipinagbenta ang bahay sa puntong iyon.',
         xAxis: 'years',
         series: [
-          { key: 'rent', label: 'Bayad na inilagay sa upuan' },
+          { key: 'rent', label: 'Ibinayad sa upa' },
           { key: 'ownership', label: 'Net cost ng owning' },
         ],
       },
       method: [
-        'Bawat buwan, pinapagana ng calculator ang dalawang ledger nang magkasabay. Ang ledger ng pag-upuan ay nagdaragdag ng iyong upuan at renter’s insurance. Ang ledger ng owning ay nagdaragdag ng mortgage payment mula sa karaniwang amortization formula, property tax, insurance, HOA at allowance para sa maintenance, at ang down payment at closing costs sa unang buwan. Humihinto ang mortgage payment kapag nbayad na ang loan; nagpapatuloy ang iba pang mabilis na gastos habang may hawak ka sa bahay.',
+        'Bawat buwan, pinapagana ng calculator ang dalawang ledger nang magkasabay. Ang ledger ng pag-upa ay nagdaragdag ng iyong upa at renter’s insurance. Ang ledger ng owning ay nagdaragdag ng mortgage payment mula sa karaniwang amortization formula, property tax, insurance, HOA at allowance para sa maintenance, at ang down payment at closing costs sa unang buwan. Humihinto ang mortgage payment kapag nbayad na ang loan; nagpapatuloy ang iba pang mabilis na gastos habang may hawak ka sa bahay.',
         "Kasama ang pangalawang talaan, sinusundan nito ang halaga ng bahay, na lumalaki o lumiliit bawat buwan sa taunang rate na inilagay mo, at ang balanse na hinahalikuran pa sa loan. Ang pagkakaiba sa dalawa ay ang iyong equity:",
-        'Ang net cost ng owning ay ang cash na nabayad mo, minus ang equity na nabuo mo, plus ang mga gastos sa pagbebenta kung ipinagbenta ang bahay sa puntong iyon. Ang crossover month ay ang unang buwan kung saan mas mababa ang halagang ito sa upuan na mababayaran mo sa parehong panahon. Hindi bahagi ng monthly payment ang mga gastos sa pagbebenta dahil hindi mo ito binabayaran hangga’t hindi ka nagbebenta; nasa equity ito, kung saan occurs ang pagbebenta.',
+        'Ang net cost ng owning ay ang cash na nabayad mo, minus ang equity na nabuo mo, plus ang mga gastos sa pagbebenta kung ipinagbenta ang bahay sa puntong iyon. Ang crossover month ay ang unang buwan kung saan mas mababa ang halagang ito sa upa na mababayaran mo sa parehong panahon. Hindi bahagi ng monthly payment ang mga gastos sa pagbebenta dahil hindi mo ito binabayaran hangga’t hindi ka nagbebenta; nasa equity ito, kung saan occurs ang pagbebenta.',
       ],
       formula: 'equity = halaga ng bahay − natitirang balanse ng loan',
       limits: [
@@ -828,7 +828,7 @@ export const tl = {
         'Hindi nito ini-model ang tax treatment ng pagbebenta, mortgage interest deduction, o ang depreciation ng property sa pagkamatagal.',
         'Hindi nito presyahan ang isang partikular na loan. Ang mortgage rate na ilalagay mo ang rate na ginagamit; walang live quotes o impormasyon ng lender ang pahina.',
         'Hindi nito forecast ng presyo ng bahay. Ang taunang pagbabago ng halaga na ilalagay mo ay inilalapat buwan-buwan sa buong panahon, sa parehong direksyon kung maglagay ka ng negatibong numero.',
-        'Hindi nito modelin ang gastusin ng paglikas sa inyong binabayarang bahay. Ang deposit, bayarin ng agent at mga gastos sa paglikas ay nasa labas ng paghahComparing sa panig ng pagbabayad ng upa.',
+        'Hindi nito modelin ang gastusin ng paglikas sa inyong binabayarang bahay. Ang deposit, bayarin ng agent at mga gastos sa paglikas ay nasa labas ng paghahambing sa panig ng pag-upa.',
         'Hindi nito ginagamit ang rate ng isang partikular na county o lungsod. Ang property tax rate na kayang punan ng pahina ay average ng estado, at lokal na itinakda ang property tax, kaya karaniwang iba ang rate ng isang hurisdiksiyon sa rate ng susunod.',
       ],
       faq: [
@@ -888,8 +888,8 @@ export const tl = {
         },
       ],
       relatedGuides: [
-        { slug: 'rent-vs-buy-calculator-explained', title: 'Paliwanag sa calculator ng paghah comparing ng upuan at pagbili' },
-        { slug: 'rent-vs-buy-common-mistakes', title: 'Karaniwang kamalian sa paghahambing ng upuan at pagbili' },
+        { slug: 'rent-vs-buy-calculator-explained', title: 'Paliwanag sa calculator ng paghahambing ng pag-upa at pagbili' },
+        { slug: 'rent-vs-buy-common-mistakes', title: 'Karaniwang kamalian sa paghahambing ng pag-upa at pagbili' },
         { slug: 'estimating-property-tax-and-home-insurance', title: 'Pagtataya ng buwis sa property at insurance ng tahanan' },
         { slug: 'down-payment-and-closing-costs-explained', title: 'Paliwanag sa down payment at closing costs' },
         { slug: 'monthly-payment-vs-total-cost-mortgage', title: 'Buwanang bayarin kumpara sa kabuuang gastos ng mortgage' },
