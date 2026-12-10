@@ -235,7 +235,7 @@ export const tl = {
   guidesIndex: {
     title: 'Mga gabay',
     description:
-      'Labing-walong gabay sa aritmetika ng mortgage, pag-upa o pagbili, compound interest, sahod, income tax at utang, bawat isa ay may formula, mga palagay at mga pinagmulan.',
+      '{guideCount} gabay sa aritmetika ng mortgage, pag-upa o pagbili, compound interest, sahod, income tax at utang, bawat isa ay may formula, mga palagay at mga pinagmulan.',
     heading: 'Mga gabay',
     lede: 'Malalim na paliwanag sa aritmetika at mga pag-aassumption sa likod ng mga calculator. Ipinapakita ng bawat gabay ang formula, nagbibigay ng link sa mga pangunahing pinagmulan, at may petsa ng pagsusuri.',
     missingHeading: 'May kulang ba?',
@@ -263,7 +263,7 @@ export const tl = {
     lede: 'Nag-publish ng mga kalkulator ng pinansyal at ang mga paliwanag sa kanila ang {name}. Ito ay isang maliit na site na may tiyak na layunin: gumawa ng isang bilang na maaari mong i-check, at ipinapakita ang mga kalkulasyon na nagresulta dito.',
     isHeading: 'Ano ang site na ito',
     isBody: [
-      'Anim na calculator, labingwalong gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at isinasagawa ang isang nakalathalang formula: ang amortization formula para sa mortgage, ang buwan-buwan na paghah Comparison ng pagkakabenta sa pagmamayapa, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang, buwis sa kita at take-home pay.',
+      'Anim na calculator, {guideCount} gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at isinasagawa ang isang nakalathalang formula: ang amortization formula para sa mortgage, ang buwan-buwan na paghah Comparison ng pagkakabenta sa pagmamayapa, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang, buwis sa kita at take-home pay.',
       'Pinopondohan ang site ng display advertising, at iyon ang humuhubog sa pagkakagawa nito. Mabilis mag-load ang mga pahina at kaunti ang JavaScript, kaya kasimbilis sumagot ang calculator sa lumang telepono gaya ng sa computer. Walang calculator na humihingi ng email address, at walang resultang nakatago.',
     ],
     isNotHeading: 'Ano ang hindi site na ito',

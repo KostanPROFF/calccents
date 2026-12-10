@@ -235,7 +235,7 @@ export const pt = {
   guidesIndex: {
     title: 'Guias',
     description:
-      'Dezoito guias sobre a aritmética de hipotecas, alugar ou comprar, juros compostos, salário, imposto de renda e dívidas, cada um com sua fórmula, suas premissas e suas fontes.',
+      '{guides} sobre a aritmética de hipotecas, alugar ou comprar, juros compostos, salário, imposto de renda e dívidas, cada um com sua fórmula, suas premissas e suas fontes.',
     heading: 'Guias',
     lede: 'Explicações detalhadas da aritmética e das premissas por trás das calculadoras. Cada guia mostra a fórmula, contém links para as fontes primárias e traz uma data de revisão.',
     missingHeading: 'Faltando algo?',
@@ -263,7 +263,7 @@ export const pt = {
     lede: 'O {name} publica calculadoras financeiras e as explicações por trás delas. É um site pequeno com um propósito restrito: produzir um número que você possa conferir e mostrar o cálculo que o gerou.',
     isHeading: 'O que é este site',
     isBody: [
-      'Seis calculadoras, dezoito guias e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas, imposto de renda e salário líquido.',
+      'Seis calculadoras, {guides} e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas, imposto de renda e salário líquido.',
       'O site é financiado por publicidade gráfica, e isso define como ele é construído. As páginas carregam rápido e usam pouco JavaScript, então uma calculadora responde tão rápido num celular antigo quanto num computador. Nenhuma calculadora pede endereço de e-mail, e nenhum resultado fica bloqueado.',
     ],
     isNotHeading: 'O que este site não é',

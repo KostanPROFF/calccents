@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../AdSlot.astro';
 import { getSite } from '../../config/site.ts';
-import { getUi } from '../../i18n/ui/index.ts';
+import { getUi, fill } from '../../i18n/ui/index.ts';
 import { LOCALE_META, localePath, type Locale } from '../../i18n/locales.ts';
 import { getGuides, guideHref } from '../../i18n/guides.ts';
+import { guideCountValues } from '../../i18n/counts.ts';
 import ToolGlyph from '../visuals/ToolGlyph.astro';
 import { tileHue } from '../visuals/toolGlyphs.ts';
 import { isToolSlug, type ToolSlug } from '../../config/tools.ts';
@@ -39,7 +40,7 @@ const byGroup = groups
 
 <Base
   title={ui.guidesIndex.title}
-  description={ui.guidesIndex.description}
+  description={fill(ui.guidesIndex.description, guideCountValues(locale, guides.length))}
   path={localePath(locale, '/guides/')}
   locale={locale}
 >
