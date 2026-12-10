@@ -1,0 +1,62 @@
+---
+/**
+ * The list of state mortgage calculator pages.
+ *
+ * It sits on the general mortgage calculator and at the foot of every state
+ * page, so each state page is one click from the calculator and from every
+ * other state. The current state, when there is one, is left out.
+ */
+import {
+  STATE_MORTGAGE_PAGES,
+  stateMortgagePath,
+} from '../config/stateMortgage.ts';
+
+interface Props {
+  title: string;
+  lede?: string;
+  /** The code of the state the page is about, left out of the list. */
+  current?: string;
+}
+
+const { title, lede, current } = Astro.props;
+const pages = STATE_MORTGAGE_PAGES.filter((page) => page.code !== current);
+---
+
+<section class="section-sm">
+  <h2>{title}</h2>
+  {lede && <p class="text-muted">{lede}</p>}
+  <ul class="state-links">
+    {
+      pages.map((page) => (
+        <li>
+          <a href={stateMortgagePath(page)}>{page.name}</a>
+          <span class="state-links__rate">{page.rateLabel}%</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .state-links {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    columns: 14rem auto;
+    column-gap: var(--space-6);
+  }
+
+  .state-links li {
+    break-inside: avoid;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .state-links__rate {
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

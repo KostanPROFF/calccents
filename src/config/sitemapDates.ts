@@ -20,6 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES } from '../i18n/locales.ts';
 import { SITE } from './site.ts';
 import { getTools } from './tools.ts';
+import {
+  STATE_MORTGAGE_PAGES,
+  STATE_MORTGAGE_REVIEWED_ON,
+  stateMortgagePath,
+} from './stateMortgage.ts';
 
 /**
  * The folder the guides live in.
@@ -145,6 +150,10 @@ export function sitemapLastModified(): Map<string, Date> {
     for (const tool of getTools(locale)) {
       dates.set(`${localePrefix(locale)}/tools/${tool.slug}/`, tool.reviewedOn);
     }
+  }
+
+  for (const page of STATE_MORTGAGE_PAGES) {
+    dates.set(stateMortgagePath(page), STATE_MORTGAGE_REVIEWED_ON);
   }
 
   return dates;

@@ -17,6 +17,7 @@ import AdSlot from './AdSlot.astro';
 import AdAdvice from './AdAdvice.astro';
 import SourceList from './SourceList.astro';
 import Faq from './Faq.astro';
+import StateLinks from './StateLinks.astro';
 import MortgageCalculator from './tools/MortgageCalculator.astro';
 import NetPayCalculator from './tools/NetPayCalculator.astro';
 import IncomeTaxCalculator from './tools/IncomeTaxCalculator.astro';
@@ -196,6 +197,19 @@ const faqPage = {
             ))}
           </div>
         </section>
+      )
+    }
+
+    {
+      /*
+       * The state pages are written in English for a search made in the
+       * United States, so only the English calculator lists them.
+       */
+      slug === 'mortgage-payment' && locale === 'en' && (
+        <StateLinks
+          title="Mortgage calculator by state"
+          lede="The same calculator with each state's average effective property tax rate filled in, and the payment worked out at five home prices."
+        />
       )
     }
 
