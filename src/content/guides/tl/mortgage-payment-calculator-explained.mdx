@@ -1,6 +1,6 @@
 ---
-title: "Paliwanag sa Mortgage Payment Calculator"
-description: "Paano kinakalkula ang buwanang bayad sa mortgage, ano ang idinadagdag ng PITI rito, at ano ang ipinapakita ng amortization schedule tungkol sa unang ilang taon ng loan."
+title: "Paliwanag sa Kalkulador ng Bayad sa Mortgage"
+description: "Ang pormula ng buwanang bayad sa mortgage na kinalkula sa $360,000 na utang sa 6.5% sa loob ng 30 taon ($2,275 na punong halaga at interes), kasama ang idinadagdag ng buwis sa ari-arian at seguro."
 locale: "tl"
 date: 2026-10-01
 lastReviewed: 2026-10-23
@@ -10,156 +10,107 @@ group: "home"
 illustration: "mortgage-payment-calculator-explained"
 readingMinutes: 9
 sources:
-  - label: "CFPB — Paano ko kalkulahin ang aking bayad sa mortgage?"
+  - label: "CFPB — Paano ko kakalkulahin ang aking bayad sa mortgage?"
     url: "https://www.consumerfinance.gov/ask-cfpb/"
-  - label: "Freddie Mac — Pangunahing Surbangseng Hipotika"
+  - label: "Freddie Mac — Primary Mortgage Market Survey"
     url: "https://www.freddiemac.com/pmms"
   - label: "HUD — Pagbili ng bahay"
     url: "https://www.hud.gov/helping_american_homeowners"
-  - label: "BLS — Indeks ng Presyo ng Konsumer"
+  - label: "BLS — Indeks ng Presyo ng Konsyumer"
     url: "https://www.bls.gov/cpi/"
 relatedTools:
   - "mortgage-payment"
 faq:
-  - q: "Bakit iba ang bayad ko sa quote ng lender?"
-    a: "Iniu-quote ng mga lender ang bayad sa pinakamalapit na sentimo at saka inia-adjust ang huli. May mga lender ding nagsasama ng escrow para sa buwis at seguro, na nagbabago ng timing ngunit hindi ng taunang halaga. Ipinapakita ng calculator ang principals at interes, pagkatapos ay idinadagdag nang magk-separate na linya ang buwis, seguro, at HOA upang makita ang bawat bahagi."
-  - q: "Kasama ba sa calculator ang mortgage insurance?"
-    a: "Hindi. Nakadepende ang private mortgage insurance sa loan-to-value ratio at sa credit profile ng loan, at kinakansela ito ayon sa iskedyul na nakadepende sa orihinal na loan. Nakalista ito sa mga bagay na hindi kasama sa kalkulasyong ito."
-  - q: "Ano ang escrow at nagbabago ba ito ng kabuuan?"
-    a: "Ang escrow ay ang account na kinakolekta ng lender para sa buwis at premium ng seguro, karaniwang sa buwanang installment. Nagbabago ito kung kailan kinokolekta ang pera, hindi kung magkano ang kinokolekta sa loob ng isang taon, kaya ang taunang gastos ang iniuulat ng calculator."
+  - q: "Bakit iba ang bayad ko sa bayad na sinabi ng nagpapautang?"
+    a: "Ibinibigay ng mga nagpapautang ang bayad sa pinakamalapit na sentimo at saka inaayos ang huling bayad. May ilan ding nagsasama ng escrow para sa buwis at seguro, na nagbabago sa oras ng pagbabayad ngunit hindi sa taunang halaga. Ipinapakita ng kalkulador ang halaga ng punong halaga at interes, pagkatapos ay idinadagdag ang buwis, seguro, at HOA bilang hiwalay na linya upang makita ang bawat bahagi."
+  - q: "Kasama ba sa kalkulador ang seguro sa mortgage?"
+    a: "Hindi. Ang private mortgage insurance ay nakabatay sa loan-to-value ratio at sa credit profile sa likod ng utang, at kinakansela ito ayon sa iskedyul na nakadepende sa orihinal na utang. Nakalista ito sa mga bagay na hindi isinasama ng kalkulasyong ito."
+  - q: "Ano ang escrow at binabago ba nito ang kabuuan?"
+    a: "Ang escrow ay ang account kung saan iniipon ng nagpapautang ang buwis at premium ng seguro, karaniwang buwan-buwan. Binabago nito kung kailan kinokolekta ang pera, hindi kung magkano ang kinokolekta sa isang taon, kaya ang taunang gastos ang iniuulat ng kalkulador."
   - q: "Live ba ang rate sa pahina?"
-    a: "Hindi. Ang rate na ilalagay mo ay ang rate na gagamitin. Walang nakaugnayan sa market feed ang anuman sa pahina, at walang lumalabas na offer ng lender dito."
-  - q: "Bakit bahagyang iba ang huling bayad?"
-    a: "Iginugupit ang buwanang bayad sa pinakamalapit na sentimo, na leaves na maliit naremainder sa dulo ng term. Inia-adjust ang huling bayad upang eksaktong zero ang magtatapos ng loan, gaya ng pag-a-adjust ng huling bayad ng lender."
-  - q: "Puwede bang magkumpara ng dalawang loan gamit ang calculator na ito?"
-    a: "Maaari kang magpatakbo ng isang loan, itala ang mga numero, at patakbuhin ang pangalawa. Dalawang hiwalay na run ang nangyayari, kaya walang itinatago sa pagitan nila at walang ipinapadala sa site."
+    a: "Hindi. Ang rate na ipinasok mo ang ginagamit. Walang bahagi ng pahina na konektado sa market feed, at walang alok mula sa nagpapautang na lumalabas dito."
+  - q: "Bakit bahagyang naiiba ang huling bayad?"
+    a: "Ang buwanang bayad ay ni-round sa pinakamalapit na sentimo, kaya may maliit na natitira sa pagtatapos ng termino. Inaayos ang huling bayad upang magsara ang utang sa eksaktong zero, katulad ng pag-aayos ng nagpapautang sa huling bayad."
+  - q: "Maaari ko bang ikumpara ang dalawang utang gamit ang kalkulador na ito?"
+    a: "Maaari mong kalkulahin ang isang utang, itala ang mga numero, at kalkulahin ang pangalawa. Magkahiwalay ang dalawang pagkalkula, kaya walang naiimbak sa pagitan nila at walang ipinapadala sa site."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Ang mortgage payment ay isang numero na may apat na bahagi, at ang dahilan
-karaniwang magkaiba ang binanggit na payment ng dalawang tao para sa parehong
-bahay ay dahil binibilang nila ang iba't ibang bahagi.
+Ang bayad sa mortgage ay isang numerong may apat na bahagi, at ang dahilan kung bakit magkaiba ang bayad na sinasabi ng dalawang tao para sa iisang bahay ay karaniwang dahil magkaibang bahagi ang kanilang binibilang.
 
-Ang <a href="/tl/tools/mortgage-payment/">mortgage payment calculator</a> sa site na ito ay hiwalayin ang mga
-bahaging iyon. Ang pangunahing halaga at-interest ay mula sa arithmetika. Ang
-property tax, insurance at anumang HOA fee ay mula sa iyo, dahil walang paraan
-ang calculator na malaman kung ano ang singil ng iyong assessor o insurer. Mas
-kapaki-pakinabang na ipakita ang mga ito nang magkakahiwalay kaysa ipakita ang
-iisang kabuuan, dahil ang kabuuan ay kasingkatataman lamang ng pinak hindi
-makikitang bahagi nito.
+Pinaghihiwalay ng <a href="/tl/tools/mortgage-payment/">kalkulador ng bayad sa mortgage</a> sa site na ito ang mga bahaging iyon. Ang halaga ng punong halaga at interes ay nagmumula sa aritmetika. Ang buwis sa ari-arian, seguro, at anumang bayad sa HOA ay ibinibigay mo, dahil walang paraan ang kalkulador para malaman kung magkano ang sinisingil ng iyong assessor o ng iyong insurer. Mas kapaki-pakinabang na ipakita ang mga ito nang hiwalay kaysa magpakita ng iisang kabuuan, dahil ang kabuuan ay kasinghusay lamang ng pinakahindi nakikitang bahagi nito.
 
-## Ang formula ng payment
+## Ang pormula ng bayad
 
-Ang nakatakdang monthly payment ay ang karaniwang amortization formula:
+Ang nakatakdang buwanang bayad ay ang karaniwang pormula ng amortisasyon:
 
 **M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)**
 
 Kung saan:
 
-- **P** ang halagang hiniram, hindi ang presyo ng bahay. Sa bahay na $450,000 at
-  20% na down payment, ang P ay $360,000.
-- **r** ang taunang interest rate na hati sa labing-two. Ang rate na 6.5% ay
-  naging 0.0054166… kada buwan.
-- **n** ang bilang ng buwanang bayarin. Ang 30-year term ay may 360 bayarin.
+- **P** ang halagang hiniram, hindi ang presyo ng bahay. Sa bahay na $450,000 na may 20 porsyentong paunang bayad, ang P ay $360,000.
+- **r** ang taunang rate ng interes na hinati sa labindalawa. Ang rate na 6.5 porsyento ay nagiging 0.0054166… kada buwan.
+- **n** ang bilang ng buwanang bayad. Ang 30-taong termino ay 360 na bayad.
 
-Ang formula ay makabuluhan basahin minsan, dahil ipinapaliwanag nito ang isang
-bagay na mukhang arbitrary kung hindi: hindi nakadepende ang payment sa kung
-magkano ang hiniram mo, sa proporsyon sa kung magkano ang hiniram mo. Kung
-magkak_double ka ng hiniram, magbabayad ka ng humigit-kumulang na double, hindi
-quadruple. Ang nagbabago ay ang kabuuang interest, na mas mabilis tumubo kaysa
-sa payment.
+Sulit basahin nang isang beses ang pormula dahil ipinapaliwanag nito ang isang bagay na kung hindi ay mukhang basta-basta: ang bayad ay hindi nakadepende sa kung magkano ang hinihiram mo, nang proporsyonal sa halagang hinihiram mo. Kung doble ang hihiramin mo, halos doble ang babayaran mo, hindi apat na beses. Ang nagbabago ayon sa laki ng utang ay ang kabuuang interes, na lumalaki nang mas mabilis kaysa sa bayad.
 
-Ang Consumer Financial Protection Bureau ay nagtatala ng parehong formula sa
-mortgage guidance nito, at ang malawakang ginagamit na amortization table sa
-industriya ay ginawa mula rito.
+Inilalahad ng Consumer Financial Protection Bureau ang parehong pormula sa gabay nito sa mortgage, at mula rito binuo ang malawakang ginagamit na mga talahanayan ng amortisasyon sa industriya.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="how-mortgage-amortization-works" locale={frontmatter.locale} />
 </div>
-## Bakit nananatiling pareho ang payment habang nagbabago ang pagkakahati
+## Bakit nananatiling pantay ang bayad habang nagbabago ang hatian
 
-Ang formula ay lumilikha ng parehong payment. Ang hindi pareho ay ang mga
-bahaging bumubuo nito. Sa unang buwan, halos lahat ay interest, dahil ang
-balance ay buong halagang hiniram pa. Sa huling buwan, halos lahat ay principal,
-dahil bumaba na halos wala ang balance.
+Ang pormula ay nagbubunga ng pantay na bayad. Ang hindi pantay ay kung ano ang bumubuo sa bayad. Sa unang buwan, halos lahat nito ay interes, dahil ang balanse ay ang buong halagang hiniram pa. Sa huling buwan, halos lahat nito ay punong halaga, dahil halos naubos na ang balanse.
 
-Ang mekanismo ay simple. Bawat buwan:
+Simple lang ang mekanismo. Bawat buwan:
 
-1. Interest is charged on the balance outstanding at the start of the month.
-2. Ang payment ay unang sumasagot sa interest na iyon.
-3. Ang natitira ay bawasan ang balance.
-4. Interest ng susunod na buwan ay singil sa mas maliit na balance.
+1. Sinisingil ang interes sa natitirang balanse sa simula ng buwan.
+2. Una munang sinasaklaw ng bayad ang interes na iyon.
+3. Ang anumang natitira ay nagpapababa ng balanse.
+4. Ang interes sa susunod na buwan ay sinisingil sa mas maliit na balanse.
 
-Ang bunga nito ay mas mabilis mabayaran ang 30-year loan kaysa sa nararamaman.
-Malaking bahagi pa ng balance ang hindi pa bayad sa limang taon, at mahalagang
-bahagi na ng kabuuang interest ang bayad na sa oras na iyon. Ito ang
-pinakamagkasalungat na katotohanan tungkol sa mortgage, at ito ang dahilan kung
-bakit makabuluhan basahin minsan ang taon-taon amortization table.
+Ang resulta ay mas mabilis nababayaran ang 30-taong utang kaysa sa pakiramdam. Malaking bahagi ng balanse ang natitira pa sa ikalimang taon, at malaking bahagi ng kabuuang interes ang nabayaran na noon. Ito ang pinakahindi inaasahang katotohanan tungkol sa mga mortgage, at ito ang dahilan kung bakit sulit basahin nang isang beses ang taunang talahanayan ng amortisasyon.
 
-## Ano ang idinagdag ng PITI
+## Ang idinadagdag ng PITI
 
-Ang bayarin na kinokolekta ng mga lender ay karaniwang PITI:
+Ang bayad na kinokolekta ng mga nagpapautang ay karaniwang PITI:
 
-- **Principal** — ang bahagi na nagbabayad sa loan.
-- **Interest** — ang gastos sa paghiram nito.
-- **Mga buwis** — property tax, karaniwang kinokolekta buwanan sa escrow.
-- **Insurance** — insurance sa bahay, karaniwang kinokolekta rin sa escrow.
+- **Principal (punong halaga)** — ang bahaging nagbabayad ng utang.
+- **Interest (interes)** — ang gastos ng paghiram nito.
+- **Taxes (buwis)** — buwis sa ari-arian, karaniwang kinokolekta buwan-buwan sa escrow.
+- **Insurance (seguro)** — seguro sa bahay, karaniwang kinokolekta rin sa escrow.
 
-Ang buwis at segurans ay taunang halaga na hahatiin sa dose para sa display. Ang
-hatiin ay isang kaginhawaan sa timing, hindi diskwento: sa loob ng isang taon,
-pareho ang kabuuang bayarin sa alinmang paraan. Ang nagbabago buwan sa buwan ay
-kung saanong buwan BABATAYIN ang tax bill, at ang escrow ay idinisen para
-pantay-pantay iyon.
+Ang buwis at seguro ay taunang halaga na hinati sa labindalawa para sa pagpapakita. Ang paghahati ay para lamang sa kaginhawahan sa oras, hindi ito diskwento: sa loob ng isang taon, pareho pa rin ang kabuuang babayaran mo. Ang nagbabago buwan-buwan ay kung saang buwan dumarating ang singil sa buwis, at ang escrow ay idinisenyo upang pantayin iyon.
 
-Nasa labas ng PITI ang mga HOA fee, nasa loob naman ng buwan na cash outflow
-para sa condo o bahay sa planned development. Itinatago nang hiwalay sa parehong
-dahilan: g wholly dependent sa property ang bilang.
+Ang mga bayarin sa HOA ay wala sa PITI ngunit kasama sa buwanang gastusin para sa condo o bahay sa isang planned development. Ipinapasok ang mga ito nang hiwalay sa parehong dahilan: ang halaga ay nakadepende lamang sa ari-arian.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="how-to-read-an-amortization-schedule" locale={frontmatter.locale} />
 </div>
-## Karagdagang bayarin
+## Karagdagang bayad
 
-Ang karagdagang bayarin na ilalapat sa prinsipal ay babaa ang balanse kung saan
-sini-interest ng susunod na buwan. Hindi nagbabago ang nakatakdang bayarin;
-magtatapos lang mas maaga ang loan, at mas mababa ang kabuuang interes na bayad.
+Ang karagdagang bayad na inilalapat sa punong halaga ay nagpapababa sa balanseng pinapatawan ng interes sa susunod na buwan. Hindi nagbabago ang nakatakdang bayad; mas maaga lang natatapos ang utang, at mas kaunting interes ang nababayaran sa kabuuan.
 
-Mekanikal na pagpapahalaga nito ay mas mainam na unawain kaysa sa abstrakto. Ang
-$200 na karagdagang bayarin sa isang $360,000 na loan sa 6.5% ay hindi $200 na
-naipong interes — ito ay $200 na prinsipal na tinanggal, at ang interes ng bawat
-susunod na buwan ay nalalagyan sa balanseng $200 na mas mababa, at pagkatapos ay
-$200 na mas mababa pa rin. Ang ipinupundit ay nag-iipon sa parehong paraan ng
-loan.
+Sulit itong unawain nang mekanikal sa halip na sa abstraktong paraan. Ang karagdagang bayad na $200 sa $360,000 na utang sa 6.5 porsyento ay hindi $200 na natipid na interes — ito ay $200 na naalis sa punong halaga, at pagkatapos ay sinisingil ang interes ng bawat susunod na buwan sa balanseng $200 na mas mababa, at $200 na mas mababa muli. Ang natitipid ay nagko-compound sa parehong paraan ng utang.
 
-## Ang hindi kasama sa kalkulasyon
+## Ang hindi isinama sa pagkalkula
 
-Ang bayarin ay isa sa mga bahagi ng gastos ng bahay. Sinadya ng calculator na
-hindi isama ang:
+Ang bayad ay isang bahagi lamang ng gastos ng bahay. Sinasadyang hindi isinasama ng kalkulador ang mga sumusunod:
 
-- **Mortgage insurance**, na nakadepende sa loan-to-value ratio at sa credit
-  na nasa likod ng loan, at kinakansela ayon sa sarili nitong iskedyul.
-- **Mga point at origination fee**, na binabayaran sa closing at maaaring
-  isama sa rate para sa paghahambing, ngunit hindi bahagi ng bayarin.
-- **Mga closing cost**, na pangunahing tatalakayan sa hiwalay na gabay.
-- **Timing ng escrow**, na nagpapasiya kung aling buwan ang may mas malaking
-  instalment.
-- **Inflation**, na binabago ang kahulugan ng bayarin kaugnay ng iyong kita,
-  ngunit hindi ang bayarin mismo.
+- **Seguro sa mortgage**, na nakadepende sa loan-to-value ratio at sa kredito sa likod ng utang, at kinakansela ayon sa sarili nitong iskedyul.
+- **Points at origination fee**, na binabayaran sa closing at maaaring isama sa rate para sa paghahambing, ngunit hindi bahagi ng bayad.
+- **Closing costs**, na paksa ng isang hiwalay na gabay.
+- **Oras ng escrow**, na nagpapasya kung aling buwan ang may mas malaking hulog.
+- **Implasyon**, na nagbabago kung ano ang ibig sabihin ng bayad kaugnay ng iyong kita, ngunit hindi kung magkano ito.
 
-Isa lang ang totoong bilang ng bawat isa sa mga ito. Ang pagpapaliban sa mga ito
-sa mga bilang ng bayarin ang dahilan kaya magagamit ang bilang ng bayarin para
-itulat sa isang inilathalang talahanayan.
+Bawat isa sa mga iyon ay totoong numero. Ang hindi pagsasama sa mga ito sa halaga ng bayad ang nagpapahintulot na masuri ang halaga ng bayad laban sa isang inilathalang talahanayan.
 
-## Pagsusuri sa resulta
+## Pagsuri sa resulta
 
-Kung nais mong independiyenteng kumpirmahin ang isang bilang, kunin ang amount
-na hiniram, ang rate at ang bilang ng bayarin, at kalkulahin ang formula sa
-papel o sa spreadsheet. Kung magkatugma ang sagot ng calculator at mo, malamang
-pareho ang tama. Kung hindi magkatugma, ang mga pinakamalaming sanhi ay iba-pa
-na kahulugan ng loan amount, rate na ipinasok bilang decimal sa halip na
-percentage, o term na taon kung kailangan ng formula ang buwan.
+Kung nais mong kumpirmahin nang mag-isa ang isang halaga, kunin ang halagang hiniram, ang rate, at ang bilang ng mga bayad, at kalkulahin ang pormula sa papel o sa spreadsheet. Kung magkatugma ang sagot ng kalkulador at ang sa iyo, malamang na pareho itong tama. Kung hindi magkatugma, ang pinakamalamang na mga sanhi ay ibang kahulugan ng halagang hiniram, rate na ipinasok bilang decimal sa halip na porsyento, o terminong nasa taon samantalang buwan ang kailangan ng pormula.
 
-Iyan ang buong layunin ng pagpapakita ng kalkulasyon.
+Ang pagsusuring iyon ang buong punto ng pagpapakita ng pagkalkula.

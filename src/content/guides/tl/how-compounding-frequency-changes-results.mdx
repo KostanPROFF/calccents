@@ -1,6 +1,6 @@
 ---
-title: "Paano Binabago ng Dalas ng Compounding ang mga Resulta"
-description: "Nabagong balanse ang isang account kapag binigyan ng interest araw-araw, buwanan, quarterly, o taunan, at paano basahin ang epektibong taunang rate na nito."
+title: "Paano Binabago ng Dalas ng Compounding ang Mga Resulta"
+description: "Ang $10,000 sa 7% sa loob ng isang taon ay nagiging $10,722 kung buwan-buwan ang compounding at $10,700 kung taun-taon. Paano itinatakda ng dalas ang epektibong rate, at kailan ito mahalaga."
 locale: "tl"
 date: 2026-10-09
 lastReviewed: 2026-10-23
@@ -10,138 +10,94 @@ group: "investing"
 illustration: "how-compounding-frequency-changes-results"
 readingMinutes: 6
 sources:
-  - label: "Investor.gov — Compounded interest"
+  - label: "Investor.gov — Compound interest"
     url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
-  - label: "Federal Reserve — H.15 napiling rate ng interes"
+  - label: "Federal Reserve — H.15 piniling mga porsyento ng interes"
     url: "https://www.federalreserve.gov/releases/h15/"
-  - label: "IRS — Traditional na IRA"
+  - label: "IRS — Mga Tradisyunal na IRA"
     url: "https://www.irs.gov/retirement-plans/traditional-iras"
 relatedTools:
   - "compound-interest"
 faq:
-  - q: "Bakit mas maraming pera ang nalilikha kapag mas madalas ang compounding?"
-    a: "Sapagkat mas madalas na nalalapat ang parehong nominal rate sa isang balanse na mas kaunting panahon pa lamang para lumaki. Kapag mas madalas ang compounding, mas maagang binibigyan ng interest ang balanse, at kapag maagang naito, mas maagang nagsisimula itong kumikita ng interest sa sarili nitong pera."
+  - q: "Bakit mas maraming pera ang nalilikha ng mas madalas na pag-compound?"
+    a: "Dahil ang parehong nominal na rate ay mas madalas na inilalapat sa balanse na mas kaunti ang panahon para lumago. Ang mas madalas na pag-compound ay nangangahulugang mas maagang naikekredito ang interes, at kapag mas maaga itong naikredito, mas maaga itong nagsisimulang kumita ng sariling interes."
   - q: "Ano ang epektibong taunang rate?"
-    a: "Ang rate na nagbibigay ng parehong resulta sa loob ng isang taon tulad ng nominal rate na naip compounded sa nabanggit na dalas. Ito ay (1 + r) na itinaas sa bilang ng panahon kada taon, minus one. Para sa 7% na compounded buwanan, ito ay 7.229%."
-  - q: "Gaano kalaki ang ipinapdifference?"
-    a: "Sa loob ng isang taon, halos walang difference: 7% na compounded buwanan ay 7.229% kumpara sa 7% na compounded taunan, isang difference na mga $22 sa isang $10,000 na balanse. Sa loob ng tatlumpung taon, ang difference ay umuabot sa libu-libong dolyar."
-  - q: "Kaya ko bang mag-compound araw-araw?"
-    a: "Hindi sa tool na ito. Buwanan ang mga kontribusyon dito, at pinapanatili ng kalkulasyon na magkapareho ang panahon ng compounding at ang panahon ng kontribusyon, kaya dapat mahati ang dalas sa labing-two."
-  - q: "Nakadepende ba sa provider ang dalas ng account?"
-    a: "Kadalasan, oo, at karaniwang nakasaad ito sa mga tuntunin ng account. Magkaibang produkto ang isang savings account na binibigyan ng interest buwanan at isa pang binibigyan nito araw-araw, kahit magkapareho ang headline rate nila."
-  - q: "Pareho ba ang mas mataas na dalas at mas mataas na rate?"
-    a: "Hindi. Ang nominal rate ang nabanggit na numero, at binabago ng dalas ang resulta nito. Hindi magkaparehong produkto ang dalawang account na may parehong nominal rate ngunit magkaibang dalas, at ang epektibong taunang rate ang paraan para ihambing ang mga ito."
+    a: "Ang rate na nagbubunga ng parehong resulta sa loob ng isang taon gaya ng nominal na rate na kino-compound sa itinakdang dalas. Ito ay (1 + r) na itinaas sa bilang ng mga panahon sa isang taon, bawas isa. Para sa 7 porsyentong kino-compound buwan-buwan, ito ay 7.229 porsyento."
+  - q: "Gaano kalaki ang pinagkaiba nito?"
+    a: "Sa loob ng isang taon, halos walang pinagkaiba: ang 7 porsyentong kino-compound buwan-buwan ay 7.229 porsyento kumpara sa 7 porsyentong kino-compound taun-taon, na may pagkakaiba na humigit-kumulang $22 sa balanse na $10,000. Sa loob ng tatlumpung taon, ang pagkakaiba ay nasa libu-libo."
+  - q: "Maaari ba akong mag-compound araw-araw?"
+    a: "Hindi sa tool na ito. Buwan-buwan ang mga kontribusyon dito, at tinitiyak ng pagkalkula na magkapareho ang panahon ng pag-compound at ang panahon ng kontribusyon, kaya kailangang mahati ng dalas ang labindalawa."
+  - q: "Nakadepende ba ang dalas ng account sa provider?"
+    a: "Madalas, oo, at karaniwang nakasaad ito sa mga tuntunin ng account. Ang isang savings account na nagkekredito ng interes buwan-buwan at ang isa na nagkekredito araw-araw ay magkaibang produkto na may parehong headline rate."
+  - q: "Ang mas mataas na dalas ba ay katulad ng mas mataas na rate?"
+    a: "Hindi. Ang nominal na rate ay ang nakasaad na bilang at ang dalas ang nagbabago kung ano ang magiging resulta nito. Ang dalawang account na may parehong nominal na rate ngunit magkaibang dalas ay hindi pareho ang produkto, at ang epektibong taunang rate ang paraan para ihambing ang mga ito."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Dalawang account na parehong nag-a-advertise ng "7%" ay hindi pareho ang
-account. Ang nominal rate ang numero, at ang compounding frequency ang
-nagpapasiya kung ano ang nagiging resulta ng numerong iyon.
+Ang dalawang account na parehong nag-aanunsyo ng "7 porsyento" ay hindi kinakailangang magkapareho. Ang nominal na rate ang bilang, at ang dalas ng pag-compound ang nagpapasya kung ano ang magiging halaga ng bilang.
 
-Ang difference sa loob ng isang taon ay maliit. Ang difference sa loob ng
-tatlumpung taon ay hindi, at ang arithmetic sa likod nito ay nahahawa sa halip
-na tantiyahin.
+Maliit lang ang pagkakaiba sa loob ng isang taon. Hindi maliit ang pagkakaiba sa loob ng tatlumpung taon, at mas mabuting unawain kaysa tantiyahin ang aritmetika sa likod nito.
 
-## Bakit mahalaga ang frequency
+## Bakit mahalaga ang dalas
 
-Ang mechanism ay isang epekto ng timing. Ang interest na credited nang buwanan
-ay credited mas maaga kaysa interest na credited taunan, at ang interest na
-na-credit mas maaga ay mas mahabang panahon upang mak earns interest sa sarili
-nitong.
+Ang mekanismo ay isang epekto ng tiyempo. Ang interes na kinekredito buwan-buwan ay naikekredito nang mas maaga kaysa sa interes na kinekredito taun-taon, at ang interes na naikredito nang mas maaga ay mas matagal nang kumikita ng sarili nitong interes.
 
-Sa konkreto: sa annual compounding, ang interest para sa buong taon ay napupunta
-sa isang petsa sa dulo. Sa monthly compounding, ang isang labing-two ng annual
-interest ay napupunta sa dulo ng bawat buwan at nagsisimulang agad earns
-interest kaagad. Ang karagdagang interest ay maliit, ngunit nakikita ito nang
-mahabang panahon.
+Sa konkretong halimbawa: sa taunang pag-compound, ang interes para sa buong taon ay dumarating sa isang petsa sa katapusan. Sa buwanang pag-compound, isang ikalabindalawang bahagi ng taunang interes ay dumarating sa katapusan ng bawat buwan at agad na kumikita ng interes. Maliit lang ang dagdag na interes, ngunit kinikita ito sa mahabang panahon.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-vs-simple-interest" locale={frontmatter.locale} />
 </div>
-## Ang effective annual rate
+## Ang epektibong taunang rate
 
-Ang paraan upang ihambing ang dalawang frequency ay ang effective annual rate:
-ang rate na nagbibigay ng parehong resulta sa loob ng isang taon gaya ng stated
-rate na compounded sa stated frequency.
+Ang paraan upang ihambing ang dalawang dalas ay ang epektibong taunang rate: ang rate na nagbubunga ng parehong resulta sa loob ng isang taon gaya ng nakasaad na rate na kino-compound sa nakasaad na dalas.
 
-**EAR = (1 + r)ⁿ − 1*
+**EAR = (1 + r)ⁿ − 1**
 
-kung saan ang **r** ay ang nominal annual rate na hati sa numero ng panahon kada
-taon, at ang **n** ay ang numero ng panahon kada taon.
+Kung saan ang **r** ay ang nominal na taunang rate na hinati sa bilang ng mga panahon sa isang taon, at ang **n** ay ang bilang ng mga panahon sa isang taon.
 
-Sa 7%:
-| Dalimit ng paggamit | Epektibong taunang rate |
+Sa 7 porsyento:
+
+| Dalas | Epektibong taunang rate |
 |---|---|
-| Taunan | 7.000% |
+| Taun-taon | 7.000% |
 | Dalawang beses sa isang taon | 7.122% |
 | Tuwing apat na buwan | 7.165% |
-| Trimestral | 7.186% |
+| Kada quarter | 7.186% |
 | Tuwing dalawang buwan | 7.207% |
-| Buwanan | 7.229% |
+| Buwan-buwan | 7.229% |
 
-Ang sunod-sunod ay monotonic, at mas maliit ang mga hakbang habang lumalaki ang
-dalas, na siyang praktikal na punto: ang unang pagdoble ng dalas ay mas
-nagkakahalaga kaysa sa huli.
+Ang pagkakasunod-sunod ay monotonic, at ang mga hakbang ay nagiging mas maliit habang tumataas ang dalas, na siyang praktikal na punto: mas malaki ang halaga ng unang pagdodoble ng dalas kaysa sa huli.
 
-Direktang kinakalkula ng <a href="/tl/tools/compound-interest/">compound interest calculator</a> ang effective rate,
-at ipinapakita ito sa mga resulta sa tabi ng nominal rate para magkasalungat ang
-dalawa.
+Kinakalkula ng <a href="/tl/tools/compound-interest/">kalkulador ng compound interest</a> nang direkta ang epektibong rate, at ipinapakita ito sa mga resulta sa tabi ng nominal na rate upang maihambing ang dalawa.
 
-## Gaano kalaki ang kaibhan
+## Gaano kalaki ang pinagkaiba nito
 
-Ang kapaki-pakinabang na paraan upang tingnan ito ay ihambing ang kabuuan, hindi
-ang rate.
+Ang kapaki-pakinabang na paraan para tingnan ito ay ihambing ang kabuuan, hindi ang rate.
 
-Sa $10,000 sa 7% sa loob ng isang taon, ang buwanang pagtutubo ay nagbubunga ng
-$10,722.90 kumpara sa $10,700.00 na taunang pinagsasama. Ang kaibhan ay $22.90,
-na hindi naman sapat upang magpasya nang mag-isa.
+Sa halagang $10,000 na may 7 porsyentong interes sa loob ng isang taon, nagbubunga ang buwanang pag-compound ng $10,722.90 kumpara sa $10,700.00 kung taunang pag-compound. Ang pagkakaiba ay $22.90, na hindi sapat para maging batayan ng desisyon.
 
-Sa loob ng tatlumpung taon nang walang karagdagang kontribusyon, ang parehong
-$10,000 ay naging $81,165 na buwanang pinagsasama at $76,123 na taunang
-pinagsasama — isang kaibhang $5,042. Sa buwanang kontribusyon na $500 sa loob
-ng parehong panahon, malaki na rin ang paglago ng mga balanse at ng kaibhan,
-dahil nakikita rin ng mga kontribusyon ang interes sa mas mataas na epektibong
-rate.
+Sa loob ng tatlumpung taon nang walang karagdagang kontribusyon, ang parehong $10,000 ay nagiging $81,165 kapag kino-compound buwan-buwan at $76,123 kapag kino-compound taun-taon — isang pagkakaiba na $5,042. Sa buwanang kontribusyon na $500 sa parehong panahon, mas lumalaki pa ang parehong balanse at ang pagkakaiba, dahil kumikita rin ng interes ang mga kontribusyon sa mas mataas na epektibong rate.
 
-Ang pattern ay consistent: maliit ang agwat sa pagitan ng dalawang dalas sa ma
-mga unang taon at tuloy-tuloy na lumalawak, dahil pinagsasama rin ito.
+Pareho ang pattern: maliit ang agwat sa pagitan ng dalawang dalas sa mga unang taon at unti-unting lumalawak dahil ito mismo ay kino-compound.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-interest-calculator-explained" locale={frontmatter.locale} />
 </div>
-## Bakit may anim na dalas ang tool na ito
+## Bakit nag-aalok ang tool na ito ng anim na dalas
 
-Nag-aalok ang tool ng taunan, dalawang beses isang taon, tuwing apat na buwan,
-quarterly, tuwing dalawang buwan at buwanan. Ang dahil ay buwanang ginagawa ang
-mga kontribusyon dito, at pinapanatili ng kalkulasyon na magkapantig ang panahon
-ng pagtutubo at ang panahon ng kontribusyon.
+Nag-aalok ang tool ng taun-taon, dalawang beses sa isang taon, tuwing apat na buwan, kada quarter, tuwing dalawang buwan, at buwan-buwan. Ang dahilan ay buwan-buwan ginagawa ang mga kontribusyon dito, at tinitiyak ng pagkalkula na magkapareho ang panahon ng pag-compound at ang panahon ng kontribusyon.
 
-Anumang dalas na nahahati ang labindalas ay pinapanatiling eksakto, hindi
-humigit-kumatog, ang arithmetic na ito. Ang mga dalas na hindi nahahati ang
-labindalas ay mangangailangan ng paghahati ng isang kontribusyon sa dalawang
-panahon ng pagtutubo, na nagpap introduces ng convention sa pag-round na isang
-artefakto ng modelo, hindi isang katangian ng produkto.
+Anumang dalas na humahati sa labindalawa ay pinananatili ang eksaktong pagkalkula sa halip na maging humigit-kumulang. Ang mga dalas na hindi humahati sa labindalawa ay mangangailangan ng paghahati ng kontribusyon sa dalawang panahon ng pag-compound, na nagpapakilala ng isang patakaran sa pag-rounding na isang artepakto ng modelo at hindi isang tampok ng produkto.
 
-## Hindi ito
+## Ang hindi saklaw nito
 
-Ito ay paghahambing ng dalawang tuntunin ng kredito, hindi paghahambing ng
-dalawang produkto. Ang dalawang account na may parehong nominal rate at parehong
-dalas ay maaari pa ring magkaiba nang malaki, dahil sa mga bayarin, minimum na
-balanse, mga limitasyon sa pag-withdraw, at paano hinahawakan ang account para
-sa purposes ng buwis.
+Ito ay isang paghahambing ng dalawang tuntunin sa kredito, hindi ng dalawang produkto. Maaaring magkaiba pa rin nang malaki ang dalawang account na may parehong nominal na rate at parehong dalas dahil sa mga bayarin, pinakamababang balanse, limitasyon sa pag-withdraw, at kung paano tinatrato ang account para sa buwis.
 
-Ang mga pahina ng Investor.gov tungkol sa mga bayarin at gastos at tungkol sa
-mga uri ng account ay naglalarawan sa mga pagkakaiba iyon. Tinatala ng H.15
-series ng Federal Reserve ang aktuwal na ibinayad ng mga produkto sa pagtipid,
-na kapaki-pakinabang para sa pagtataya kung ang isang sinalang rate ay nasa
-makatuwirang saklaw.
+Ang mga pahina ng Investor.gov tungkol sa mga bayarin at gastusin at sa mga uri ng account ay naglalarawan ng mga pagkakaibang iyon. Ang serye H.15 ng Federal Reserve ay nagtatala kung anong mga rate ang aktwal na binayaran ng mga produktong pang-ipon, na kapaki-pakinabang para suriin kung ang isang binanggit na rate ay nasa makatwirang saklaw.
 
 ## Isang praktikal na pagsubok
 
-Kumuha ng rate mula sa H.15 series, ilagay ito sa calculator sa annual
-compounding at pagkatapos ay sa monthly compounding, at basahin ang pagkakaiba
-sa final balance. Ang pagkakaiba iyon ang halaga ng mas madalas na credit, at
-ito ay isang numero, hindi isang panuntunan sa pangkalahatan.
+Kunin ang rate mula sa seryeng H.15, ilagay ito sa kalkulador sa taunang pag-compound at pagkatapos ay sa buwanang pag-compound, at basahin ang pagkakaiba sa huling balanse. Ang pagkakaibang iyon ang halaga ng mas madalas na pagkekredito, at ito ay isang numero sa halip na isang patnubay na batay sa karanasan.

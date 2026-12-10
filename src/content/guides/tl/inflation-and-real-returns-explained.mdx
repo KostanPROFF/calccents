@@ -1,6 +1,6 @@
 ---
-title: "Paliwanag sa Influsyon at Tiyak na Return"
-description: "Bakit iba ang mga bilang ng nominal return at real return, paano i-convert ang isa sa isa, at kung ano ang ibig sabihin nito para sa balanse ng ipon sa paglipas ng panahon."
+title: "Paliwanag sa Implasyon at Tunay na Balik"
+description: "Sa 7% na nominal at 2.5% na implasyon, ang tunay na balik ay 4.39%, hindi 4.5%. Paano i-convert ang isang rate sa isa pa, aling numero ng implasyon ang dapat gamitin, at bakit ito mahalaga."
 locale: "tl"
 date: 2026-10-10
 lastReviewed: 2026-10-23
@@ -10,129 +10,85 @@ group: "investing"
 illustration: "inflation-and-real-returns-explained"
 readingMinutes: 7
 sources:
-  - label: "BLS — Indeks ng Presyo ng Konsumer"
+  - label: "BLS — Indeks ng Presyo ng Konsyumer"
     url: "https://www.bls.gov/cpi/"
-  - label: "BLS — mga talahanayan ng datos ng CPI"
+  - label: "BLS — Mga talahanayan ng datos ng CPI"
     url: "https://www.bls.gov/data/"
-  - label: "Investor.gov — Compound interest at inflasyon"
+  - label: "Investor.gov — Compound interest at implasyon"
     url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
 relatedTools:
   - "compound-interest"
 faq:
-  - q: "Ano ang totoong rate?"
-    a: "Ang rate na naglalarawan sa pagbabago sa kakayahang bumili, hindi sa pagbabago sa numero sa account. Ito ay ang nominal na rate na inadjust para sa inflasyon: (1 + nominal) / (1 + inflation) − 1."
+  - q: "Ano ang tunay na rate?"
+    a: "Ang rate na naglalarawan ng pagbabago sa kakayahang bumili sa halip na pagbabago sa numero sa account. Ito ang nominal na rate na inayos para sa implasyon: (1 + nominal) / (1 + implasyon) − 1."
   - q: "Ano ang Fisher equation?"
-    a: "Ang relasyon ng nominal na rate, real na rate at inflation: (1 + nominal) = (1 + real) × (1 + inflation). Ito ang dahilan kung bakit ang real na rate ay hindi lamang ang nominal na rate minus inflation."
-  - q: "Sapat na ba ang nominal minus inflation?"
-    a: "Bilang p approximation, malapit ito, at mababa ang differensya kapag mababa ang inflasyon. Sa nominal na 7% at inflasyong 2.5%, ang pagkakalkula sa subtraction ay nagbibigay ng 4.5%, habang ang eksaktong numero ay 4.39%."
-  - q: "Aling sukat ng inflasyon ang dapat kong gamitin?"
-    a: "Ang Consumer Price Index ay ang karaniwang pangkalahatang sukat. Mahalaga ang pagpili para sa mahabang panahon dahil ang index na tumutugma sa sarili mong paggastos ang naglalarawan sa sarili mong kakayahang bumili."
-  - q: "May epekto ba ang inflasyon sa bayarin sa mortgage na fixed?"
-    a: "Hindi nito binabago ang bayarin, na nakapirmi sa note. Binabago nito ang kayang bilhin ng bayarin, at ito ang batayan ng pagbabayad ng maaga sa loan na may fixed rate kapag mataas ang totoong gastos ng utang."
-  - q: "Garantiado ba ang totoong balik?"
-    a: "Hindi. Ang totoong balik ay kalkulasyon batay sa mga ipinapalagay na numero, at ang numerong inflasyon na ginamit ay mismong datos mula sa nakaraan. Ipinapakita ng kalkulasyon ang resulta ng arithmetic para sa mga ibinigay na input."
+    a: "Ang ugnayan sa pagitan ng nominal na rate, tunay na rate, at implasyon: (1 + nominal) = (1 + tunay) × (1 + implasyon). Ito ang dahilan kung bakit ang tunay na rate ay hindi basta ang nominal na rate na binawasan ng implasyon."
+  - q: "Sapat na ba ang nominal na binawasan ng implasyon?"
+    a: "Bilang pagtatantya, malapit ito, at sa mababang implasyon ay maliit ang pagkakaiba. Sa 7 porsyentong nominal at 2.5 porsyentong implasyon, ang pagbabawas ay nagbibigay ng 4.5 porsyento at ang eksaktong halaga ay 4.39 porsyento."
+  - q: "Aling sukatan ng implasyon ang dapat kong gamitin?"
+    a: "Ang Consumer Price Index ang karaniwang pangkalahatang sukatan. Mahalaga ang pagpili para sa mahabang panahon dahil ang index na tumutugma sa sarili mong paggasta ang siyang naglalarawan ng sarili mong kakayahang bumili."
+  - q: "Nakakaapekto ba ang implasyon sa nakapirming bayad sa mortgage?"
+    a: "Hindi nito binabago ang bayad, na nakapirmi ayon sa promissory note. Binabago nito kung ano ang nabibili ng bayad, na siyang dahilan para bayaran nang maaga ang utang na may nakapirming interes kapag mataas ang tunay na gastos ng utang."
+  - q: "Garantisado ba ang tunay na balik?"
+    a: "Hindi. Ang tunay na balik ay isang pagkalkula batay sa mga ipinagpalagay na numero, at ang ginamit na halaga ng implasyon ay galing din sa nakaraan. Ipinapakita ng pagkalkula kung ano ang kinalalabasan ng aritmetika para sa mga ibinigay na input."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Mukhang magandang taon ang return na 7% hangga’t hindi mo tinatanong kung ano
-ang binili nito. Kung tumaas ang mga presyo ng 2.5% sa parehong panahon, grow
-ang pera ng 7% at bahagyang mas mura ang bawat isa sa mga dolyar na iyon kumpara
-sa isang taon na nakalipas.
+Ang 7 porsyentong balik ay mukhang magandang taon hanggang sa itanong mo kung ano ang nabili nito. Kung tumaas nang 2.5 porsyento ang mga presyo sa parehong panahon, lumago ang pera nang 7 porsyento ngunit ang bawat dolyar ay nakabili ng bahagyang mas kaunti kaysa isang taon ang nakalipas.
 
-Ipinapakita ng <a href="/tl/tools/compound-interest/">compound interest calculator</a> ang parehong numero, dahil ang
-projection na nagpapakita lamang ng nominal numero ay naglalarawan ng isang
-balanse sa halip na naglalarawan kung ano ang halaga ng balanse.
+Ang <a href="/tl/tools/compound-interest/">kalkulador ng compound interest</a> ay nag-uulat ng parehong numero, dahil ang projection na nagpapakita lamang ng nominal na numero ay naglalarawan ng balanse sa halip na ng tunay na halaga ng balanse.
 
-## Dalawang magkaibang bilang
+## Dalawang magkaibang numero
 
-**Nominal** ang rate ng account: 7%. Ito ang nakalagay sa statement, at ito
-ang nangyayari sa balanse ng account.
+**Nominal** ang rate sa account: 7 porsyento. Ito ang numero sa statement, at ito ang nangyayari sa balanse sa account.
 
-**Real** ang rate pagkatapos ng inflation: ang aktuwal na halaga ng balanse
-sa kapangyarihan ng pagbili. Ito ang numerong naglalarawan kung ang pera ay
-nakamana o nawalan ng halaga.
+**Tunay (real)** ang rate pagkatapos ng implasyon: kung magkano talaga ang halaga ng balanse sa kakayahang bumili. Ito ang numerong nagsasabi kung umangat o bumaba ang halaga ng pera.
 
-Hindi magkapareho ang dalawa, at ang relasyon sa pagitan nila ay ang Fisher
-equation:
+Hindi pareho ang dalawa, at ang ugnayan nila ay ang Fisher equation:
 
-**(1 + nominal) = (1 + real) × (1 + inflation)**
+**(1 + nominal) = (1 + tunay) × (1 + implasyon)**
 
-Pagkatapos itong lutasin para sa real rate:
+Kapag nilutas para sa tunay na rate:
 
-**real = (1 + nominal) / (1 + inflation) − 1**
+**tunay = (1 + nominal) / (1 + implasyon) − 1**
 
-Sa 7% nominal at 2.5% inflation, ang real rate ay 4.39%, hindi ang 4.5% na
-ibibigay ng simpleng pagbabawas. Maliit ang pagkakaiba sa mga rate na ito at
-lumalaki sa mas mataas na rate, kaya sulit gamitin ang exact formula.
+Sa 7 porsyentong nominal at 2.5 porsyentong implasyon, ang tunay na rate ay 4.39 porsyento, hindi ang 4.5 porsyentong ibinibigay ng simpleng pagbabawas. Maliit ang pagkakaiba sa mga rate na ito at lumalaki sa mas mataas na rate, kaya sulit gamitin ang eksaktong pormula.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-vs-simple-interest" locale={frontmatter.locale} />
 </div>
-## Isang halimbawang may kalkulasyon
+## Isang kinalkulang halimbawa
 
-Ginagawa ng real-value column ng calculator ang parehong conversion sa balanse
-sa halip na sa rate. Ang balanseng $10,000 sa 7% na may $500 kada buwan sa loob
-ng 10 years aytatapos sa $92,000-something sa nominal terms. Sa 2.5% inflation,
-ang parehong balanse sa kapangyarihan ng pagbili ng simulang taon ay mga
-$72,000-something.
+Ginagawa ng kolum ng tunay na halaga sa kalkulador ang parehong conversion sa balanse sa halip na sa rate. Ang balanseng $10,000 sa 7 porsyento na may $500 bawat buwan sa loob ng 10 taon ay nagtatapos sa humigit-kumulang $92,000 sa nominal na halaga. Sa 2.5 porsyentong implasyon, ang parehong balanse sa kakayahang bumili ng unang taon ay nasa humigit-kumulang $72,000.
 
-Ang nominal na halaga ay nagsasabi na mayroon ang account na $92,000. Ang
-totoong halaga ay nagsasabi na ito ay may halagang katumbas ng $72,000 na mabili
-ngayong ilang taon na ang nakaraan. Parehong totoo ang mga ito, at sumasagot sa
-iba’t ibang tanong. Ang una ay tungkol sa account. Ang ikalawa ay tungkol sa
-iyong buhay.
+Sinasabi ng nominal na halaga na may $92,000 ang account. Sinasabi ng tunay na halaga na katumbas ito ng nabibili ng $72,000 sampung taon na ang nakalipas. Pareho silang totoo, at sumasagot sila sa magkaibang tanong. Ang una ay tungkol sa account. Ang pangalawa ay tungkol sa iyong buhay.
 
-## Aling inflation number ang gagamitin
+## Aling numero ng implasyon ang gagamitin
 
-Naglabas ang Bureau of Labor Statistics ng Consumer Price Index, na siyang
-karaniwang pangkalahatang panukala ng pagbabago ng presyo, kasama ang mga
-underlying data table at calculator para sa mga partikular na yugto.
+Inilalathala ng Bureau of Labor Statistics ang Consumer Price Index, na siyang karaniwang pangkalahatang sukatan ng pagbabago ng presyo, kasama ang mga talahanayan ng datos sa likod nito at isang kalkulador para sa mga tiyak na panahon.
 
-Para sa mahabang horizon, mas mahalaga ang piniling index kaysa sa inaasahan ng
-tao, dahil ang index na tumutugma sa sariling paggastos mo ang naglalarawan sa
-sariling kapangyarihan ng pagbili. Sinusundan ng pangunahing CPI ang basket ng
-mga goods at services na binibili ng karaniwang sambahayan, at ito ang default
-para sa karamihan ng kalkulasyon, kabilang ang nasa site na ito.
+Sa mahabang panahon, mas mahalaga ang pagpili ng index kaysa sa inaasahan ng mga tao, dahil ang index na tumutugma sa sarili mong paggasta ang siyang naglalarawan ng sarili mong kakayahang bumili. Sinusubaybayan ng headline CPI ang isang basket ng mga produkto at serbisyong binibili ng karaniwang mga sambahayan, at ito ang default sa karamihan ng mga kalkulasyon, kabilang ang nasa site na ito.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-interest-calculator-explained" locale={frontmatter.locale} />
 </div>
-## Inflation at fixed debts
+## Implasyon at mga nakapirming utang
 
-Ang relasyon ay baligtad para sa fixed-rate mortgage. Isang bayarin na nakatakda
-sa loob ng thirty years ay lumiliit sa real terms habang lumitaw ang mga presyo.
-Ibinabayaran ng borrower ang loan gamit ang perang mas mababa ang halaga
-taon-taon kaysa sa pera ng hinutang niya.
+Kabaligtaran ang ugnayan para sa mortgage na may nakapirming interes. Ang bayad na nakapirmi sa loob ng tatlumpung taon ay lumiliit sa tunay na halaga habang tumataas ang mga presyo. Binabayaran ng nanghihiram ang utang gamit ang perang mas mababa ang halaga bawat taon kaysa sa perang inutang niya.
 
-Ito ang argumento para sa pagbabayad ng loan na may fixed-rate nang maaga kapag
-mataas ang real rates, at ito ay aritmetika lamang, hindi opinyon. Ito rin ang
-dahilan kung bakit ang loan na may fixed-rate ay fixed na pananagutan sa nominal
-terms at lumiliit sa real terms.
+Ito ang argumento para sa maagang pagbabayad ng utang na may nakapirming interes kapag mataas ang tunay na rate, at ito ay aritmetika sa halip na opinyon. Ito rin ang dahilan kung bakit ang utang na may nakapirming interes ay nakapirming pananagutan sa nominal na halaga at lumiliit na pananagutan sa tunay na halaga.
 
-## Inflation at ang mga numero sa mga kasangkapan
+## Implasyon at ang mga numero sa mga tool
 
-Inilalapat ng compound interest calculator ang inflation rate sa balanse, na
-nagbubunga ng real-value column. Hindi inii-adjust ng rent versus buy calculator
-ang inflation, dahil ito ay naghahambing ng dalawang cash-flow series sa loob ng
-isang horizon at ang inflation adjustment ay mauunaw din sa rent series at sa
-ownership series; iniiwan ng kasangkapan sa labas ng kalkulasyon ang pagpili ng
-paraan ng paghawak ng inflation, at sinasabi nito iyon.
+Inilalapat ng kalkulador ng compound interest ang rate ng implasyon sa balanse, na nagbubunga ng kolum ng tunay na halaga. Hindi nag-aayos para sa implasyon ang kalkulador ng upa o pagbili, dahil ikinukumpara nito ang dalawang serye ng daloy ng pera sa loob ng isang panahon at ang pagsasaayos para sa implasyon ay mailalapat sa serye ng upa pati na rin sa serye ng pagmamay-ari; iniiwan ng tool sa labas ng kalkulasyon ang pagpili kung paano haharapin ang implasyon at sinasabi ito.
 
-Hindi rin inii-adjust ng mortgage calculator ang inflation, sa parehong dahilan.
-Ang bayad sa tatlumpung taon ay isang fixed na bilang ng dolyar, at ang halaga
-ng bilang na iyon ay tanong tungkol sa kinabukuan, hindi tungkol sa loan.
+Hindi rin nag-aayos para sa implasyon ang kalkulador ng mortgage, sa parehong dahilan. Ang bayad sa loob ng tatlumpung taon ay isang nakapirming bilang ng dolyar, at kung magkano ang halaga ng numerong iyon ay tanong tungkol sa hinaharap sa halip na tungkol sa utang.
 
-## Ang hindi isang real return
+## Ano ang hindi ibig sabihin ng tunay na balik
 
-Ang real return ay kalkulasyon batay sa mga ipinapalagay na numero. Ang
-inflation rate na ginamit ay historical, ipinapalagay na constant ang nominal
-rate, at ipinapalagay na constant ang mga kontribusyon. Ang bawat isa sa mga
-assumption na iyon ay makatuwiran para sa isang projection at maliwanag para sa
-kinabukuan, at dapat basahin ang resulta bilang "sa ilalim ng mga assumption na
-ito" imbig sa isang prediksyon.
+Ang tunay na balik ay isang pagkalkula batay sa mga ipinagpalagay na numero. Ang ginamit na rate ng implasyon ay galing sa nakaraan, ang nominal na rate ay ipinagpapalagay na hindi nagbabago, at ang mga kontribusyon ay ipinagpapalagay na hindi nagbabago. Ang bawat isa sa mga palagay na iyon ay makatwiran para sa isang projection at hindi totoo para sa hinaharap, at ang resulta ay dapat basahin bilang "sa ilalim ng mga palagay na ito" sa halip na bilang isang hula.
 
-Ang layunin ng pagpapakita ng real figure ay hindi ang prediksyon. Ang layunin
-nito ay na ang isang numero nang walang diya ay hindi kumpletong .
+Ang layunin ng pagpapakita ng tunay na halaga ay hindi ang hula. Ito ay dahil hindi kumpleto ang numerong wala nito.

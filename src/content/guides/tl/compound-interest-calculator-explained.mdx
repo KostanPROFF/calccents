@@ -1,6 +1,6 @@
 ---
-title: "Ipinaliliwanag na Calculator ng Compound Interest"
-description: "Paano pinagtutulungan ang proyeksyon ng compounded interest, kung ano ang ibig sabihin ng effective at real rates, at kung saan hindi na simple sundan ang aritmetika."
+title: "Paliwanag sa Kalkulador ng Compound Interest"
+description: "Ang pormula ng compound interest na may buwanang kontribusyon, hakbang-hakbang: ang epektibong taunang rate, ang aktwal na rate pagkatapos ng implasyon, at isang patakaran sa pagdodoble na sinuri."
 locale: "tl"
 date: 2026-10-01
 lastReviewed: 2026-10-23
@@ -10,149 +10,94 @@ group: "investing"
 illustration: "compound-interest-calculator-explained"
 readingMinutes: 8
 sources:
-  - label: "Investor.gov — Compounded interest"
+  - label: "Investor.gov — Compound interest"
     url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
-  - label: "Investor.gov — Mga bayarin at gastos"
+  - label: "Investor.gov — Mga Bayarin at Gastos"
     url: "https://www.investor.gov/"
-  - label: "Federal Reserve — H.15 napiling rate ng interes"
+  - label: "Federal Reserve — H.15 piniling mga porsyento ng interes"
     url: "https://www.federalreserve.gov/releases/h15/"
-  - label: "BLS — Indeks ng Presyo ng Konsumer"
+  - label: "BLS — Indeks ng Presyo ng Konsyumer"
     url: "https://www.bls.gov/cpi/"
 relatedTools:
   - "compound-interest"
 faq:
-  - q: "Bakit kailangang mahati ang frequency ng compounding sa twelve?"
-    a: "Sapagkat buwanang ginagawa ang mga contribution sa tool na ito, at pinapanatili ng kalkulasyon na magkatugma ang compounding period at contribution period. Anumang frequency na mahahati sa twelve ay nagpapanatili ng eksaktong, hindi humigit-kumbento, aritmetika. Sinasakop ng anim na pagpipilian mula taon-taon hanggang bawat dalawang buwan."
-  - q: "Ano ang pagkakaiba ng nominal rate at effective rate?"
-    a: "Ang nominal rate ay ang nakalistang numero: 7%. Ang effective annual rate ay ang aktuwal na kinikita ng balanse isang beses taon pagkatapos maidagdag ang compounding, na para sa monthly compounding ay 7.229%. Sa mahabang panahon, ang pagkakaiba ay hindi lamang isang detalye sa rounding."
-  - q: "Ano ang ibig sabihin ng real value figure?"
-    a: "Iyan ang panghuling balanse na ipinapakita ayon sa kapangyarihan ng bumagsang taon ng pagsisimula. Hinahati ang nominal balance ng inflation na na-compound sa parehong panahon, na naghihiwalay ng real na paglago mula sa parehong dolyar na higit nang bumibili."
-  - q: "Sinusuri ba ng tool ang fees o taxes?"
-    a: "Hindi. Mag-iiba ang balanse ng isang tunay na account depende sa kinakailangan ng provider, at kadalasang porsyento ng balanse ang mga bayarin, dahil sa ganito ay nag-compound din ang pagkakaiba."
-  - q: "Kailangan ba ng regular na contribution?"
-    a: "Hindi. Ang pagtatakda ng buwanong kontribusyon sa zero ay nagbibigay ng simplengCompound interest projection sa panimulang balanse, na siyang tamang modelo para sa lump sum na ninvest na."
-  - q: "Bakit tumutugma ang taon-taon na talahanayan sa panghuling numero?"
-    a: "Sapagkat isa-isa ang panahon ang pinapat advancing ng projection sa halip na direktang lumaktaw sa closed-form na resulta. Ang panghuling balanse ay ang huling hilera ng talahanayan, na siyang dahilan tapat ang talahanayan."
+  - q: "Bakit kailangang mahati sa labindalawa ang dalas ng pag-compound?"
+    a: "Dahil ang mga kontribusyon sa tool na ito ay ginagawa buwan-buwan, at tinitiyak ng pagkalkula na magkapareho ang panahon ng pag-compound at ang panahon ng kontribusyon. Anumang dalas na hinahati ang labindalawang buwan ay nagpapanatili ng eksaktong aritmetika sa halip na humigit-kumulang. Saklaw ng anim na pagpipilian ang mula taun-taon hanggang tuwing dalawang buwan."
+  - q: "Ano ang pagkakaiba ng nominal na rate at ng epektibong rate?"
+    a: "Ang nominal na rate ay ang nakasaad na halaga: 7 porsyento. Ang epektibong taunang rate ay kung ano ang aktwal na kinikita ng balanse kapag naiaaplay na ang taunang pag-compound, na para sa buwanang pag-compound ay 7.229 porsyento. Sa mahabang panahon, hindi na ito simpleng detalye sa pag-rounding."
+  - q: "Ano ang ibig sabihin ng totoong halaga?"
+    a: "Ito ang pangwakas na balanse na ipinapahayag sa kapangyarihan sa pagbili ng panimulang taon. Hinahati ang nominal na balanse sa implasyon na pinagsama-sama sa parehong panahon, na naghihiwalay sa tunay na paglago mula sa pagtaas ng halaga sa parehong dolyar."
+  - q: "Ina-modelo ba ng tool ang mga bayarin o buwis?"
+    a: "Hindi. Ang balanse ng isang totoong account ay mag-iiba batay sa sinisingil ng provider, at ang mga singil na iyon ay kadalasang porsyento ng balanse, kaya't lumalaki nang husto ang pagkakaiba."
+  - q: "Kinakailangan ba ang regular na kontribusyon?"
+    a: "Hindi. Ang pagtatakda ng buwanang kontribusyon sa zero ay nagbibigay ng simpleng pagtataya ng compound interest sa panimulang balanse, na siyang tamang modelo para sa lump sum na naipuhunan na."
+  - q: "Bakit tumutugma ang talahanayan taon-taon sa huling bilang?"
+    a: "Dahil unti-unting isinasagawa ang pagtataya nang isang panahon sa halip na tumalon sa isang resulta na nasa saradong anyo. Ang huling balanse ang huling hanay ng talahanayan, na siyang nagpapatiyak sa pagiging maaasahan nito."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Ang compound interest ay isa sa iilan na ideya sa pananalapi na talagang
-madaling ipaliwanag at talagang mahirap maramdaman. Ang <a href="/tl/tools/compound-interest/">compound interest
-calculator</a> sa site na ito ay may layunin na gawing malinaw ang aritmetika,
-dahil ang aritmetika ang nagpap distinguishes dito sa isang pangkalahatang
-patakaran.
+Ang compound interest ay isa sa iilang ideya sa pananalapi na tunay na simpleng sabihin ngunit tunay na mahirap madama. Ginawa ang <a href="/tl/tools/compound-interest/">kalkulador ng compound interest</a> sa site na ito upang makita ang aritmetika, dahil ang aritmetika ang nagpapaiba rito sa isang patnubay na batay sa karanasan.
 
-Sinasabi ng panuntunan: ang-interest ay interest sa interest. Sinasabi ng
-aritmetika: ito ang epekto nito sa iyong balanse, buwan buwan, sa rate na
-inilagay mo.
+Ang patakaran ay: interes ay interes sa interes. Ang aritmetika ay: narito kung ano ang ginagawa nito sa iyong balanse, buwan-buwan, sa rate ng interes na inilagay mo.
 
 ## Ang ginagawa ng tool
 
-Ibinibigay mo rito ang simulang balanse, buwanang kontribusyon, taunan rate,
-bilang ng taon, dalas ng pag-compound, at rate ng inflation. Isang compound
-period sa isang beses ang iniw advancement nito.
+Binibigyan mo ito ng paunang balanse, buwanang kontribusyon, taunang rate, bilang ng taon, dalas ng pag-compound, at rate ng implasyon. Uusad ito nang isang panahon ng pag-compound sa bawat pagkakataon.
 
-Sa bawat period, idinaragdag nito ang interest naearned sa kasalukuyang balanse,
-pagkatapos ay idinaragdag ang kontribusyon para sa period na iyon — sa simula o
-dulo ng period, depende sa setting. Uulitin nito hanggang maabot ang taning.
+Sa bawat panahon, idinadagdag nito ang interes na kinita sa kasalukuyang balanse, at pagkatapos ay idinadagdag ang kontribusyon para sa panahong iyon — sa simula o sa katapusan ng panahon, depende sa setting. Uulitin ito hanggang maabot ang takdang panahon.
 
-Mahalaga ang pagkakasunod-sunod. Ang kontribusyong ginawa sa simula ng isang
-period ay earning ng interest para sa buong period na iyon, kaya mas malaki ang
-huling balanse nito kaysa sa parehong kontribusyong ginawa sa dulo. Maliit ang
-pagkakaiba kada bayad. Hindi malaki ang pagkakaiba sa loob ng tatlong taon.
+Mahalaga ang pagkakasunod-sunod. Ang kontribusyong ginawa sa simula ng isang panahon ay kumikita ng interes para sa buong panahon, kaya mas malaki ang kinikita nito kaysa sa parehong kontribusyong ginawa sa katapusan. Maliit lamang ang pinagkaiba sa bawat bayad. Hindi maliit ang pinagkaiba sa loob ng tatlumpung taon.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-vs-simple-interest" locale={frontmatter.locale} />
 </div>
-## Ang closed form
+## Ang saradong anyo
 
-Maaaring isulat ang parehong resulta bilang isang expression:
+Maaaring isulat ang parehong resulta bilang isang nag-iisang ekspresyon:
 
-**FV = P(1 + r)ⁿ + PMT · ((1 + r)ⁿ − 1) / r*
+**FV = P(1 + r)ⁿ + PMT · ((1 + r)ⁿ − 1) / r**
 
-kung saan ang **P** ay ang panimulang balanse, ang **r** ay ang taunang rate na hati
-sa numero ng panahon ng pag-compound kada taon, ang **n** ay ang numero ng
-panahon, at ang **PMT** ay ang kontribusyon na ginagawa sa bawat panahon.
+Kung saan ang **P** ay ang paunang balanse, ang **r** ay ang taunang rate na hinati sa bilang ng mga panahon ng pagpapalaki bawat taon, ang **n** ay ang bilang ng mga panahon, at ang **PMT** ay ang kontribusyong ibinibigay sa bawat panahon.
 
-Kapag ginagawa ang mga kontribusyon sa simula ng bawat period, pinapalitan ng (1 + r) ang term ng kontribusyon, dahil earning ng karagdagang isang period ng
-interest ang mga kontribusyong iyon.
+Kapag may mga kontribusyon na ginawa sa simula ng bawat panahon, dinadami ang termino ng kontribusyon sa (1 + r), dahil ang mga kontribusyong iyon ay kumikita ng karagdagang isang panahon ng interes.
 
-Pinapatakbo ng calculator ang mga period nang magkakayod sa halip na isang beses
-lamang suriin ang expression na ito, at ang dahil ay ang table na taon sa taon:
-kailangan mo ang bawat intermediate na balanse upang gumawa ng table, at ang
-sequence ay awtomatik na nagbibigay ng mga ito. Pareho ang dalawang methodo
-hanggang sa sentimo, na isa ring kapaki-pakinabang na pagsusuri — ang
-calculation engine ay sinusuri laban sa mismong pagkakatugma.
+Tumatakbo ang kalkulador sa mga panahon nang sunud-sunod sa halip na suriin ang ekspresyong ito nang isang beses, at ang dahilan ay ang taunang talahanayan: upang makabuo ng talahanayan kailangan mo ang bawat pansamantalang balanse, at ang pagkakasunod-sunod ay nagbibigay nito nang libre. Nagkakasundo ang dalawang pamamaraan hanggang sa sentimo, na isa ring kapaki-pakinabang na pagsusuri — sinusubok ang makina ng pagkalkula batay sa eksaktong pagkakasundong iyon.
 
-Kapag zero ang rate, nagiging degenerate ang formula, dahil hindi defined ang
-paghahati sa r. Haydopang tiyak ang calculation sa sitwasyong iyon sa halip na
-payagang magdulot ng division by zero: walang interest, ang balanse ay lumalaki
-lamang dahil sa mga deposito, at iyon nang talaga ang nangyayari.
+Sa zero na rate, nagiging depektibo ang pormula dahil hindi tinutukoy ang paghahati sa r. Tinutugunan ng kalkulasyon ang kasong iyon nang tahasan sa halip na hayaang magdulot ito ng dibisyon sa zero: kung walang interes, ang balanse ay lumalaki lamang dahil sa mga deposito, na siyang eksaktong nangyayari.
 
-## Nominal, effective at real
+## Nominal, epektibo at tunay
 
-Tatlong rate ang lumalabas sa mga resulta, at madaling maling pagkilala.
+Tatlong rate ang lumalabas sa mga resulta, at madaling magkamali sa pagitan nila.
 
-Ang **nominal rate** ay ang nakasulat sa account: 7%. Ito ang numero na
-sinisipi, at ito ang itinatipa mo.
+Ang **nominal na rate** ay ang bilang na nakalagay sa account: 7 porsyento. Ito ang bilang na binabanggit, at ito rin ang itinatype mo.
 
-Ang **effective annual rate** ay ang aktuwal na kinikita ng balanse sa loob ng
-isang taon kapag naipatupad ang compounding: (1 + r) raised to the number of
-periods per year, minus one. Para sa 7% compounded monthly, ito ay 7.229%.
-Ipinaliliwanag ng regulator ng investor ang pagkakaiba sa glossary nito, at ang
-pagkakaiba sa dalawa ay compounding effect na may halaga sa katagalang horizons.
+Ang **epektibong taunang rate** ay kung ano ang aktwal na kinikita ng balanse sa loob ng isang taon kapag naiaaplay na ang pag-compound: (1 + r) na inangat sa bilang ng mga panahon kada taon, bawas isa. Para sa 7 porsyentong compounded monthly, ito ay 7.229 porsyento. Ipinapaliwanag ng regulator ng mamumuhunan ang pagkakaiba sa kanyang glosaryo, at ang pinagkaiba ng dalawa ay ang epekto ng pag-compound na may halaga sa mahabang panahon.
 
-Inaalis ng **real rate** ang inflation sa rate na talagang kinikita ng pera:
+Ang **tunay na rate** ay inaalis ang implasyon mula sa rate na tunay na kinikita ng pera:
 
-**real na rate = (1 + epektibong taunang rate) / (1 + inflation) − 1**
+**tunay na rate = (1 + epektibong taunang rate) / (1 + implasyon) − 1**
 
-Ito ang rate na naglalarawan kung gaano karaming purchasing power ang hawak ng
-balanse. Hindi ang nominal rate ang numerong dapat gamitin dito: 7% ang sinipi
-ng account, at ang makakapasok sa balanse sa loob ng isang taon ay 7.229% kapag
-naipatupad ang compounding. Sa 7% compounded monthly at 2.5% inflation, ang real
-rate ay mga 4.61%. Ang balanse sa real-value column ng calculator ay ang nominal
-balance na bahagi sa inflation compounded sa parehong panahon.
+Ito ang rate na naglalarawan kung gaano karaming kapangyarihang pambili ang hawak ng balanse. Hindi ang nominal na rate ang dapat gamitin dito: 7 porsyento ang sinipi ng account, at ang napupunta sa balanse sa loob ng isang taon ay 7.229 porsyento kapag inaplay ang pag-compound. Sa 7 porsyentong na-compound buwan-buwan at 2.5 porsyentong implasyon, ang aktwal na rate ay humigit-kumulang 4.61 porsyento. Ang balanse sa kolum ng tunay na halaga ng kalkulador ay ang nominal na balanse na hinati sa implasyon na pinagsama-sama sa parehong panahon.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="how-compounding-frequency-changes-results" locale={frontmatter.locale} />
 </div>
-## Ang tanong ng frequency
+## Ang tanong tungkol sa dalas
 
-Mas madalas na compounding, sa parehong nominal rate, ay nagbubunga ng mas
-malaking balanse. Hindi nagbabago ang nominal rate; nagbabago ang effective
-rate, at ang effective rate ang epekto ng compounding.
+Ang mas madalas na pag-compound, sa parehong nominal na rate, ay nagbubunga ng mas malaking balanse. Hindi nagbabago ang nominal na rate; nagbabago ang epektibong rate, at ang epektibong rate ang siyang nagagawa ng pag-compound.
 
-Nag-aalok ang tool ng anim na frequency, at eksaktong mga ito ang tumutugatod sa
-labing dalawa. Hindi arbitrary ang limitasyon: buwanan ang mga kontribusyon, at
-ang pagkakatugma ng compounding period at contribution period ay nagpapanatili
-sa eksakto ang aritmetika. Ang monthly compounding laban sa monthly deposits ay
-ang karaniwang kaso, at ang iba ay saklaw ang mga account na nagla-credit ng
-quarterly, twice a year o annually.
+Nag-aalok ang tool na ito ng anim na dalas, at ito mismo ang mga dalas na hinati sa labindalawa. Hindi arbitraryo ang paghihigpit: buwan-buwan ang mga kontribusyon, at ang pagkapareho ng panahon ng pag-compound at ng panahon ng kontribusyon ay nagpapanatili ng eksaktong pagkalkula. Karaniwan ang buwanang pag-compound laban sa buwanang deposito, at sumasaklaw naman ang iba sa mga account na nagkredito kada tatlong buwan, dalawang beses sa isang taon, o taun-taon.
 
-## Ano ang hindi kasama sa projection na ito
+## Ang hindi isinama sa proyeksyong ito
 
-- **Mga bayarin.** Ang bayarin sa account ay karaniwang isang porsyento ng
-  balanse, kaya nagcompound din ito. SinExplain ng mga pahina ng Investor.gov
-  tungkol sa mga bayarin at gastos ang mga istruktura nang detalyado.
-- **Buwis.** Ang pagpap Treatments sa isang retirement account at sa mga
-  investment gains ay nakadepende sa uri ng account at sa tao. Inilathala ng
-  Internal Revenue Service ang mga patakaran para sa mga account na
-  pinamamahalaan nito.
-- **Volatility.** Bumababa ang balanse ng totoong investment sa mga taong
-  bumababa ang mga merkado. Hindi maaaring ipakita ng isang fixed rate ang mga
-  pagbabagong ito, at hindi ito sinusubukan ng tool.
-- **Pagbabago sa mga contribution.** Ang pagtaas ng contribution sa
-  pagkamatagal, o paghinto nang bahagi, ay wala sa modelo. Ang contribution ay
-  nananatiling constant sa buong horizon.
+- **Mga Bayarin.** Karaniwang porsyento ng balanse ang singil sa account, kaya't tumataas din ito nang compound. Ipinapaliwanag nang detalyado ng mga pahina ng Investor.gov tungkol sa mga bayarin at gastusin ang mga istruktura.
+- **Buwis.** Ang pagtrato sa isang retirement account at sa mga kita sa pamumuhunan ay nakadepende sa uri ng account at sa indibidwal. Inilalathala ng Internal Revenue Service ang mga patakaran para sa mga account na pinangangasiwaan nito.
+- **Pagbabagu-bago ng merkado.** Bumababa ang tunay na balanse ng pamumuhunan sa mga taong bumabagsak ang merkado. Hindi iyon maipapakita ng nakapirming rate, at hindi rin iyon sinusubukan ng tool.
+- **Pagbabago sa kontribusyon.** Ang pagtaas ng kontribusyon sa paglipas ng panahon, o ang paghinto sa kalagitnaan, ay nasa labas ng modelo. Pareho ang kontribusyon sa buong abot-tanaw.
 
-## Isang rule of thumb, na nasusuri
+## Isang patnubay na batay sa karanasan, sinuri
 
-Ang rule of thumb ay halos kada ilang taon dumoble ang pera sa isang partikular
-na rate. Maaari mong ito suriin gamit ang tool. Patakbuhin ang 30 years sa 7%
-walang kontribusyon at ihambing ang resulta sa starting balance; patakbuhin ang
-parehong kalkulasyon na may kontribusyon at tingnan kung paano nagbabago ang
-doubling time. Nabuo ang tool para masubukan ang rule of thumb sa halip na
-maniwala sa ito.
+Ayon sa patnubay na batay sa karanasan, dumodoble ang pera humigit-kumulang tuwing ilang taon sa isang partikular na rate. Masusuri mo iyon gamit ang tool. Gawin ang pagkalkula sa 30 taon sa 7 porsyento nang walang kontribusyon at ihambing ang resulta sa panimulang balanse; gawin ang parehong pagkalkula na may kontribusyon at tingnan kung paano nagbabago ang panahon ng pagdoble. Umiiral ang tool upang masubok ang patnubay sa halip na basta paniwalaan.
