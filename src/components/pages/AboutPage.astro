@@ -4,6 +4,8 @@ import AdSlot from '../AdSlot.astro';
 import { getSite } from '../../config/site.ts';
 import { getUi, fill } from '../../i18n/ui/index.ts';
 import { localePath, type Locale } from '../../i18n/locales.ts';
+import { getGuides } from '../../i18n/guides.ts';
+import { guideCountValues } from '../../i18n/counts.ts';
 
 interface Props {
   locale: Locale;
@@ -13,6 +15,9 @@ const { locale } = Astro.props;
 const site = getSite(locale);
 const ui = getUi(locale);
 const copy = ui.about;
+
+/** The number of guides, counted from the shelf the guide index shows. */
+const counts = guideCountValues(locale, (await getGuides(locale)).length);
 
 /**
  * The two paragraphs that carry a link.
@@ -53,7 +58,7 @@ const correctionsBody = fill(copy.correctionsBody, {
 
     <div class="prose">
       <h2>{copy.isHeading}</h2>
-      {copy.isBody.map((paragraph) => <p>{paragraph}</p>)}
+      {copy.isBody.map((paragraph) => <p>{fill(paragraph, counts)}</p>)}
 
       <h2>{copy.isNotHeading}</h2>
       {copy.isNotBody.map((paragraph) => <p>{paragraph}</p>)}

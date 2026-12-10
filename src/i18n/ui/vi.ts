@@ -235,7 +235,7 @@ export const vi = {
   guidesIndex: {
     title: 'Hướng dẫn',
     description:
-      'Mười tám hướng dẫn về các phép tính đằng sau thế chấp, thuê hay mua nhà, lãi kép, tiền lương, thuế thu nhập và nợ, mỗi bài đều có công thức, giả định và nguồn.',
+      '{guideCount} hướng dẫn về các phép tính đằng sau thế chấp, thuê hay mua nhà, lãi kép, tiền lương, thuế thu nhập và nợ, mỗi bài đều có công thức, giả định và nguồn.',
     heading: 'Hướng dẫn',
     lede: 'Giải thích chuyên sâu về các phép tính và các giả định đằng sau các công cụ tính toán. Mỗi hướng dẫn đều hiển thị công thức, liên kết đến các nguồn chính và có ngày xem xét.',
     missingHeading: 'Thiếu nội dung nào đó?',
@@ -263,7 +263,7 @@ export const vi = {
     lede: '{name} xuất bản các công cụ tính toán tài chính và các giải thích đằng sau chúng. Đây là một trang web nhỏ với mục đích cụ thể: tạo ra một con số mà bạn có thể kiểm tra và hiển thị các bước tính toán đã tạo ra con số đó.',
     isHeading: 'Trang web này là gì',
     isBody: [
-      'Sáu công cụ tính toán, mười tám bài hướng dẫn và các nguồn tài liệu chính đằng sau chúng. Các công cụ này sử dụng những con số bạn cung cấp và áp dụng một công thức đã được công bố: công thức khấu hao cho khoản vay thế chấp, so sánh dòng tiền theo từng tháng giữa việc thuê và mua nhà, công thức lãi kép cho số dư tiết kiệm, cùng các phép tính về trả nợ, thuế thu nhập và thu nhập thực nhận.',
+      'Sáu công cụ tính toán, {guideCount} bài hướng dẫn và các nguồn tài liệu chính đằng sau chúng. Các công cụ này sử dụng những con số bạn cung cấp và áp dụng một công thức đã được công bố: công thức khấu hao cho khoản vay thế chấp, so sánh dòng tiền theo từng tháng giữa việc thuê và mua nhà, công thức lãi kép cho số dư tiết kiệm, cùng các phép tính về trả nợ, thuế thu nhập và thu nhập thực nhận.',
       'Trang web được duy trì bằng quảng cáo hiển thị, và điều đó quyết định cách nó được xây dựng. Các trang tải nhanh và dùng ít JavaScript, nên máy tính trả kết quả trên điện thoại cũ nhanh như trên máy tính để bàn. Không máy tính nào yêu cầu địa chỉ email, và không kết quả nào bị khóa.',
     ],
     isNotHeading: 'Trang web này không phải là gì',

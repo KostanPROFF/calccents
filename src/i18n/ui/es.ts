@@ -212,7 +212,7 @@ export const es = {
   guidesIndex: {
     title: 'Guías',
     description:
-      'Dieciocho guías sobre la aritmética de la hipoteca, el alquiler frente a la compra, el interés compuesto, el sueldo, el impuesto sobre la renta y las deudas, cada una con su fórmula, sus supuestos y sus fuentes.',
+      '{guides} sobre la aritmética de la hipoteca, el alquiler frente a la compra, el interés compuesto, el sueldo, el impuesto sobre la renta y las deudas, cada una con su fórmula, sus supuestos y sus fuentes.',
     heading: 'Guías',
     lede: 'Explicaciones a fondo de la aritmética y de los supuestos que hay detrás de las calculadoras. Cada guía muestra la fórmula, enlaza con las fuentes primarias e incluye una fecha de revisión.',
     missingHeading: '¿Falta algo?',
@@ -240,7 +240,7 @@ export const es = {
     lede: '{name} publica calculadoras financieras y las explicaciones que hay detrás de ellas. Es un sitio pequeño con un propósito concreto: producir una cifra que puedas comprobar y mostrarte la cuenta que la produjo.',
     isHeading: 'Qué es este sitio',
     isBody: [
-      'Seis calculadoras, dieciocho guías y las fuentes primarias en las que se basan. Las calculadoras toman los números que introduces y aplican una fórmula publicada: la fórmula de amortización de una hipoteca, una comparación de efectivo mes a mes entre alquiler y compra, la fórmula del interés compuesto para un saldo de ahorro y los cálculos de pago de deudas, impuesto sobre la renta y salario neto.',
+      'Seis calculadoras, {guides} y las fuentes primarias en las que se basan. Las calculadoras toman los números que introduces y aplican una fórmula publicada: la fórmula de amortización de una hipoteca, una comparación de efectivo mes a mes entre alquiler y compra, la fórmula del interés compuesto para un saldo de ahorro y los cálculos de pago de deudas, impuesto sobre la renta y salario neto.',
       'El sitio se financia con publicidad gráfica, y eso condiciona cómo está construido. Las páginas cargan rápido y llevan poco JavaScript, así que una calculadora responde igual de rápido en un teléfono viejo que en un ordenador. Ninguna calculadora pide una dirección de correo, y ningún resultado está bloqueado.',
     ],
     isNotHeading: 'Qué no es este sitio',
