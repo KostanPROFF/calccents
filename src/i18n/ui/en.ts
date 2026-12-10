@@ -280,7 +280,7 @@ export const en = {
     lede: '{name} publishes financial calculators and the explanations behind them. It is a small site with a narrow purpose: produce a number you can check, and show you the working that produced it.',
     isHeading: 'What this site is',
     isBody: [
-      'Six calculators, eighteen guides, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt, income tax and take-home pay.',
+      'Six calculators, nineteen guides, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt, income tax and take-home pay.',
       'The site is funded by display advertising, and that shapes how it is built. Pages load quickly and carry little JavaScript, so a calculator answers as fast on an old phone as on a desktop. No calculator asks for an email address, and no result is gated.',
     ],
     isNotHeading: 'What this site is not',
