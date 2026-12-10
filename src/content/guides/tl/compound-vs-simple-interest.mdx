@@ -1,6 +1,6 @@
 ---
-title: "Simple Interest vs. Compound Interest"
-description: "Ang pagkakaiba ng simple at compound interest, na ipinapakita gamit ang parehong numero, at kung bakit lumalaki ang agab sa mas mahabang panahon na hindi ginagalaw ang pera."
+title: "Compound Interest at Simple Interest"
+description: "Ang $10,000 sa 7% sa loob ng 30 taon: $31,000 sa simple interest at $76,123 sa compound interest. Bakit patuloy na lumalaki ang agwat, at paano gumagana ang patakaran ng pagdodoble."
 locale: "tl"
 date: 2026-10-08
 lastReviewed: 2026-10-23
@@ -10,129 +10,85 @@ group: "investing"
 illustration: "compound-vs-simple-interest"
 readingMinutes: 6
 sources:
-  - label: "Investor.gov — Compounded interest"
+  - label: "Investor.gov — Compound interest"
     url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
-  - label: "Federal Reserve — H.15 napiling rate ng interes"
+  - label: "Federal Reserve — H.15 piniling mga porsyento ng interes"
     url: "https://www.federalreserve.gov/releases/h15/"
-  - label: "IRS — Traditional IRAs at ang paglago ng retirement account"
+  - label: "IRS — Mga Tradisyunal na IRA at ang paglago ng isang retirement account"
     url: "https://www.irs.gov/retirement-plans/traditional-iras"
 relatedTools:
   - "compound-interest"
 faq:
   - q: "Ano ang simple interest?"
-    a: "Interest na kinakalkula sa orihinal na principal lamang, gamit ang orihinal na rate, sa buong panahon. Hindi ito lumalaki: ang balanseng $10,000 sa 5% simple ay kumikita ng $500 taon hangga’t nananatili rito."
+    a: "Ang interes ay kinakalkula lamang sa orihinal na punong halaga, sa orihinal na porsyento, para sa buong panahon. Hindi ito lumalaki: ang balanse na $10,000 sa 5 porsyentong simple interest ay kumikita ng $500 bawat taon hangga't nananatili ito roon."
   - q: "Ano ang compound interest?"
-    a: "Interest na kinakalkula sa balanse, kasama ang interest na na-credit na. Ang interest ng bawat panahon ay sinisingil sa bahagyang mas malaking base kaysa dati, kaya hindi linear ang paglago."
+    a: "Ang interes na kinakalkula sa balanse ay kasama na ang interes na naikredito na. Ang interes sa bawat panahon ay sinisingil sa bahagyang mas malaking batayan kaysa sa nakaraan, kaya hindi tuwiran ang paglago."
   - q: "Gaano kalaki ang pagkakaiba?"
-    a: "Sa maikling panahon, maliit ito. Sa $10,000 sa 7% sa loob ng 30 taon, nagbibigay ang simple interest ng $31,000 at nagbibigay ang compound interest ng $76,123. Ang buong pagkakaiba ang batayan ng pag-iwan ng pera nang hindi ginagalaw."
-  - q: "Saan ko talaga maaaring mahanap ang simple interest?"
-    a: "Madalas itong ginagamit sa mga maikling-term consumer loan, at ilang lumang savings arrangement noon. Ito rin ang mental model ng karamihan ng tao, bahagi ng dahilan kung bakit nakagugulat ang compound interest."
-  - q: "Gumagana ba ang compound interest laban sa akin saanman?"
-    a: "Sa mga credit card at iba pang umiikot na balanse, kung saan ang interes ay singil sa balanse kasama ang dating interes. Ang parehong mekanismo na gumagana para sa iyong benisyo ay gumagana nang pabaligtad."
-  - q: "Maaasahan ba ang tuntuning pagdoble?"
-    a: "Ang tuntunang 70 ay isang kapaki-pakinabang na approximation: bahagiin ang 70 ng taunang rate upang malaman ang mga taon upang magdoble. Sa 7%, mga sampung taon ang approximate na ito. Ang calculator ay nagpapakita ng totoong bilang sa halip na approximation."
+    a: "Sa maikling pananaw, maliit lang ito. Sa halagang $10,000 na may 7 porsyentong interes sa loob ng 30 taon, ang simple interest ay nagbibigay ng $31,000 at ang compound interest ay nagbibigay ng $76,123. Ang agwat na iyon ang buong dahilan para huwag galawin ang pera."
+  - q: "Saan ko ba talaga nakakasalubong ang simple interest?"
+    a: "Madalas itong gamitin sa panandaliang utang sa mga mamimili, at ginamit din ito sa ilang lumang kaayusan sa pag-iimpok. Ito rin ang modelo sa isip ng karamihan, na bahagi ng dahilan kung bakit nakakagulat ang compound interest."
+  - q: "May epekto ba sa akin nang negatibo ang compound interest kahit saan?"
+    a: "Sa mga credit card at iba pang revolving na balanse, kung saan sinisingil ang interes sa balanse kasama na ang nakaraang interes. Ang parehong mekanismong pabor sa iyo ay gumagana nang kabaliktaran."
+  - q: "Mapagkakatiwalaan ba ang patakaran ng pagdodoble?"
+    a: "Ang patakaran ng 70 ay isang kapaki-pakinabang na pagtatantya: hatiin ang 70 sa taunang porsyento upang makuha ang bilang ng taon para sa pagdodoble. Sa 7 porsyento, mga sampung taon iyon. Ipinapakita ng kalkulador ang aktwal na halaga sa halip na ang pagtatantya."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Ang simple interest at compound interest ay iisang ideya na kalkulado sa
-dalawang ibang paraan, at ang pagkakaiba sa kanila ay isa sa mga pinakamalaking
-gaps sa ordinary arithmetic.
+Ang simple interest at ang compound interest ay iisang konsepto na kinakalkula sa dalawang magkaibang paraan, at ang pagitan nila ay isa sa pinakamalalaking agwat sa karaniwang aritmetika.
 
-Nagcha-charge ng interest sa orihinal na halaga ang simple interest. Ang
-compound interest nagcha-charge ng interest sa orihinal na halaga kasama na ang
-interest na na-credit na. Iyon lang ang buong pagkakaiba.
+Ang simple interest ay naniningil ng interes sa orihinal na halaga. Ang compound interest ay naniningil ng interes sa orihinal na halaga pati na rin sa interes na naipon na. Iyan ang buong pagkakaiba.
 
-## Parehong numero, dalawang sagot
+## Mga parehong numero, dalawang sagot
 
-Kumuha ng $10,000 sa 7% sa loob ng 30 taon.
+Kumuha ng $10,000 sa 7 porsyento sa loob ng 30 taon.
 
-**Simple interest** ay nagbabayad ng 7% ng orihinal na $10,000 taon-taon:
-$700 taon, n hindi nagbabago, sa loob ng tatlumpung taon. Ang huling balanse ay
-$31,000.
+Ang **simple interest** ay nagbabayad ng 7 porsyento ng orihinal na $10,000 bawat taon: $700 bawat taon, hindi nagbabago, sa loob ng tatlumpung taon. Ang huling balanse ay $31,000.
 
-**Compound interest**, na kinakumpuwal taunan, ay nagsisimula sa $10,000 at
-lumalaki. Ang huling balanse ay $76,123.
+Ang **compound interest**, na kinakalkula taun-taon, ay nagsisimula sa $10,000 at lumalaki. Ang huling balanse ay $76,123.
 
-Ang pagkakaiba ay $45,123 sa $10,000 na panimulang balanse, at ito ay buong
-galing sa katotohanan na naniningil ang compound interest sa lumalaking base.
+Ang agwat ay $45,123 sa isang paunang balanse na $10,000, at ito ay lubos na nagmumula sa katotohanang ang compound interest ay sinisingil sa lumalaking batayan.
 
-Ang <a href="/tl/tools/compound-interest/">compound interest calculator</a> ay nagpapatakbo ng ikalawang sitwasyon.
-Para makita ang una, itakda ang rate sa zero at pansinin na ang balanse ay
-lumalago lamang dahil sa mga deposito — ang sitwasyon na simple-interest ay
-parehong projection nang may interest na naka-off.
+Ipinapakita ng <a href="/tl/tools/compound-interest/">kalkulador ng compound interest</a> ang ikalawang kaso. Upang makita ang una, itakda ang rate sa zero at pansinin na lumalaki lamang ang balanse dahil sa mga deposito: ang kaso ng simple interest ay ang parehong pagtataya na nakapatay ang interes.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="compound-interest-calculator-explained" locale={frontmatter.locale} />
 </div>
-## Bakit lumalaki ang pagkakaiba sa halip na manatiling pareho
+## Bakit lumalawak ang agwat sa halip na manatiling pareho
 
-Hindi linear ang paglago. Sa simple-interest account,pareho ang idinadagdag
-taon-taon. Sa compound-interest account, mas kaunti nang idinadagdag kaysa
-nakaraang taon ang bawat taon, dahil lumalaki na ang base.
+Ang paglago ay hindi tuwiran. Sa isang account na may simple interest, bawat taon ay nagdaragdag ng parehong halaga. Sa isang account na may compound interest, bawat taon ay nagdaragdag ng bahagyang mas malaki kaysa sa nakaraang taon, dahil lumaki ang batayan.
 
-Wag ilapatin ang tatlong epekto dahil magkaiba ang kanilang gawi:
+May tatlong epekto na karapat-dapat paghiwalayin dahil magkakaiba ang kanilang pag-uugali:
 
-**Ang interes sa interes.** Ito ang pinakamalaking epekto, at ang
-nangangailangan ng pinakamahabang panahon bago maging makabuluhan. Sa loob ng
-isang taon ay halos hindi makikita; sa loob ng tatlumpung taon ay ito ang
-karag_majority ng balanse.
+**Ang interes sa interes.** Ito ang pinakamalaking epekto, at ito ang pinakamatagal bago maging makabuluhan. Sa loob ng isang taon halos hindi ito makita; sa loob ng tatlumpung taon, ito na ang karamihan ng balanse.
 
-**Ang epekto ng kontribusyon.** Ang regular na buwanang kontribusyon ay
-sarili ding uri ng compounding, dahil kumikita ng interes ang bawat kontribusyon
-sa natitirang bahagi ng panahon. Ang kontribusyon sa unang buwan ay kumikita ng
-interes sa buong horizon; ang kontribusyon sa huling buwan ay halos walang
-interes. Ito ang dahilan kung bakit pinapayagan ng tool na palitan ang
-kontribusyon sa pagitan ng simula at dulo ng buwan.
+**Ang epekto ng kontribusyon.** Ang regular na buwanang kontribusyon ay isa ring anyo ng compounding, dahil kumikita ng interes ang bawat kontribusyon sa natitirang panahon. Ang kontribusyong ginawa sa unang buwan ay kumikita ng interes sa buong abot-tanaw; ang ginawa sa huling buwan ay halos walang kinikita. Kaya pinapayagan ka ng tool na ilipat ang kontribusyon sa simula o sa katapusan ng buwan.
 
-**Ang epekto ng dalas ng pag-compound.** Parehong nominal rate, mas madalas
-na compounding, mas pera. Ang effective annual rate ang nagpapakitang nakikita
-ito: ang 7% compounded monthly ay 7.229%, at ang 7.229% ang rate na talaga
-ikikita mo.
+**Ang epekto ng dalas.** Parehong nominal na rate, mas madalas na pag-compound, mas maraming pera. Ang epektibong taunang rate ang siyang nagpapakita nito: ang 7 porsyentong compounded buwan-buwan ay 7.229 porsyento, at ang 7.229 porsyento ang aktwal na kinikita mo.
 
-## Ang pagtataya ng pagdoble
+## Ang pagtatantiyang dobleng halaga
 
-Ang rule of 70 ay isang shortcut: hahatiin mo ang 70 sa taunang rate para
-malaman ang bilang ng taon bago magdouble ang pera. Sa 7%, ito ay sampung taon;
-sa 3%, 23 taon.
+Ang patakaran ng 70 ay isang madaling paraan: hatiin ang 70 sa taunang porsyento upang makuha ang bilang ng taon para dumoble ang pera. Sa 7 porsyento, sampung taon iyon; sa 3 porsyento, 23 taon.
 
-Ito ay pagtataya lamang, at ang dahilan kung bakit kailangan nito ay nakasalalay
-ang eksaktong panahon ng pagdoble sa dalas ng compounding. Ang rule of 70 ay
-naglalakad ng taunang compounding. Sa monthly compounding, magdoble ang 7% nang
-kaunti nang mas mabilis kaysa sampung taon.
+Ito ay isang pagtatantya, at ang dahilan kung bakit ito kinakailangan ay dahil ang eksaktong oras ng pagdodoble ay nakadepende sa dalas ng pag-compound. Ang patakaran ng 70 ay nagpapalagay ng taunang pag-compound. Sa buwanang pag-compound, ang 7 porsyento ay dumodoble nang medyo mas maaga kaysa sa sampung taon.
 
-Ang calculator ang paraan para i-check ito. Patakbuhin ang tatlumpung taon sa 7%
-nang walang kontribusyon, at ih compares ang huling balanse sa dalawang beses ng
-panimulang balanse. Malapit ang pagtataya; nasa screen ang eksaktong numero.
+Ang kalkulador ang paraan para suriin ito. Patakbuhin ito sa loob ng tatlumpung taon sa 7 porsyento nang walang kontribusyon, at ihambing ang huling balanse sa dalawang beses ng paunang balanse. Malapit ang pagtatantya; ang eksaktong halaga ay makikita sa screen.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="inflation-and-real-returns-explained" locale={frontmatter.locale} />
 </div>
-## Kung saan ang parehong mekanismo ay tumatakbo sa kabaligtaran
+## Kung saan tumatakbo ang parehong mekanismo sa kabaligtaran
 
-Ang compound interest ay hindi pagkaloob na iginawad ng pananalapi. Ito ay isang
-katangian ng aritmetika, at nalalapat ito sa mga balanseng owing pati na rin sa
-mga balanseng kinikita.
+Ang compound interest ay hindi biyaya mula sa pananalapi. Ito ay katangian ng aritmetika, at naaangkop ito sa mga balanse na dapat bayaran pati na rin sa mga balanse na natatanggap.
 
-Sa balyans ng revolving credit card, ang interes ay singil sa balanse kasama ang
-dating interes. Ang pagbayad lamang ng minimum sa isang card ay ang compound
-interest calculation na tumatakbo sa kabaligtaran, na may rate na sapat na
-mataas para magmabilis ang epekto.
+Sa umiikot na balanse ng credit card, sinisingil ang interes sa kabuuang balanse kasama na ang naunang interes. Ang pagbabayad lamang ng pinakamababang halaga sa card ay katulad ng kalkulasyon ng compound interest na umaandar pabalik, na may rate na sapat na mataas upang mabilis na makita ang epekto.
 
-Mahalaga rin ito sa bayad-hindi bayad na interes sa ilang ibang arrangement. Ang
-humit ang direksyon ay kung aling bahagi ng balanse ka nasa.
+Ganoon din sa hindi nabayarang interes sa ilang iba pang kasunduan. Ang nagpapasiya sa direksyon ay kung nasaang panig ka ng balanse.
 
-## Paalala tungkol sa mga rate na kasangkot
+## Isang tala tungkol sa mga kasangkot na rate
 
-Nag-publish ang Federal Reserve ng H.15 selected interest rates, na siyang
-reference series para sa aktuwal na kinita ng mga savings product. Naglalathala
-ang Internal Revenue Service ng mga patakaran para sa mga account kung saan
-ipinapaling ang paglago, at tinutukoy ng Investor.gov glossary ang mga terminong
-ginagamit dito.
+Inilalathala ng Federal Reserve ang H.15 na piniling mga rate ng interes, na siyang seryeng sanggunian para sa aktwal na binayad ng mga produktong ipon. Inilalathala ng Internal Revenue Service ang mga patakaran para sa mga account kung saan ipinagpapaliban ang paglago, at tinutukoy ng glosaryo ng Investor.gov ang mga terminong ginamit dito.
 
-Walang isa sa mga ito ang isang forecast ng magiging rate. Ang calculator ay
-gumagamit ng anumang rate na ilalagay mo, na nananatiling constant sa buong
-horizon, dahil ang projection na binabago ang rate ayon sa ilang assumed na
-landas sa hinaharap ay ibang uri ng pahayag mula sa aritmetika.
+Walang alinman sa mga iyon ang hula kung magkano ang magiging rate. Ginagamit ng kalkulador ang anumang rate na ilalagay mo at pinananatili itong pareho sa buong panahon, dahil ang isang prodyeksyon na binabago ang rate ayon sa ipinagpalagay na landas sa hinaharap ay ibang uri ng pahayag kaysa sa aritmetika.

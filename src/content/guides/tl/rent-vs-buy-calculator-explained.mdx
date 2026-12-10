@@ -1,6 +1,6 @@
 ---
-title: "Nagpapaliwanag sa Rent vs Buy Calculator"
-description: "Paano binubuo ang paghahambing ng pag-upa at pagbili, ang talagang ibig sabihin ng crossover month, at aling mga gastos ang wala nang kasama sa kalkulasyon sa praktika."
+title: "Paliwanag sa Kalkulador ng Upa o Pagbili"
+description: "Paano binubuo buwan-buwan ang paghahambing ng pag-upa at pagbili: ang gastos ng bawat landas, ang equity na nabubuo sa pagmamay-ari, ang break-even na buwan, at kung ano ang hindi isinama."
 locale: "tl"
 date: 2026-10-01
 lastReviewed: 2026-10-23
@@ -10,187 +10,116 @@ group: "renting"
 illustration: "rent-vs-buy-calculator-explained"
 readingMinutes: 9
 sources:
-  - label: "CFPB — Mga mortgage at tool para sa mamimili"
+  - label: "CFPB — Mga mortgage at mga tool para sa mamimili"
     url: "https://www.consumerfinance.gov/consumer-tools/mortgages/"
-  - label: "HUD — Pagtulong sa mga Amerikano Homeowner"
+  - label: "HUD — Tumutulong sa mga May-ari ng Bahay na Amerikano"
     url: "https://www.hud.gov/helping_american_homeowners"
-  - label: "BLS — Indeks ng Presyo ng Konsumer"
+  - label: "BLS — Indeks ng Presyo ng Konsyumer"
     url: "https://www.bls.gov/cpi/"
-  - label: "FRED — Index ng Presyo ng Bahay sa Estados Unidos"
+  - label: "FRED — House Price Index para sa Estados Unidos"
     url: "https://fred.stlouisfed.org/series/HPINUS"
-  - label: "Tax Foundation — Mga property tax kada estado at county, 2026"
+  - label: "Tax Foundation — Mga Buwis sa Ari-arian ayon sa Estado at County, 2026"
     url: "https://taxfoundation.org/data/all/state/property-taxes-by-state-county/"
 relatedTools:
   - "rent-vs-buy"
   - "mortgage-payment"
 faq:
-  - q: "Bakit hindi sinasabi ng tool kung aling pagpipilian ang mas mainam?"
-    a: "Sapagkat ang sagot ay nakadepende sa mga bagay na hindi nakikita ng aritmetika: ang iyong iba pang ipon, kita, gaano katagal mo balak manatili, at gaano katinding hindi pagkatatayan kaya mong tiisin. Ang paghahambing ay nagbubuo ng crossover month, na isang katotohanan tungkol sa mga numero, at ang paghatol ay nananatili sa iyo."
+  - q: "Bakit hindi sinasabi ng tool kung aling opsyon ang mas mabuti?"
+    a: "Dahil nakasalalay ang sagot sa mga bagay na hindi nakikita ng aritmetika: ang iba mong ipon, ang iyong kita, kung gaano katagal mo balak manatili, at kung gaano kalaking kawalang-katiyakan ang kaya mong tiisin. Nagbibigay ang paghahambing ng buwan ng crossover, na isang katotohanan tungkol sa mga numero, at nananatili sa iyo ang paghuhusga."
   - q: "Ano ang netong gastos ng pagmamay-ari?"
-    a: "Ito ang cash na bayad mo na para sa bahay, kasama ang down payment at mga closing cost, minus ang equity na naipon mo, na ang kasalukuyang halaga ng bahay minus ang balanse pa ring nak owe. Ang negatibong numero ay nangangahulugang mas malaki ang equity na naipon mo kaysa sa cash na inilabas mo."
-  - q: "Bakit ang maintenance ay porsyento ng presyo?"
-    a: "Hindi lumalabas ang mga kumpuni sa anumang statement, ngunit dumarating din ang mga ito. Kapag ipinapakita ang maintenance bilang porsyento ng purchase price taun-taon, nananatili itong nakikita sa tabi ng iba pang patuloy na gastos sa halip na mapasok sa paghahambing."
-  - q: "Nasa mga buwanang numero ba ang gastos ng pagbebenta?"
-    a: "Hindi. Isang beses lang bayad ang mga gastos ng pagbebenta, sa araw na magbebenta ka, kaya hindi bahagi ng buwanang bayad at hindi ikinakalat sa mga buwan na nauuna nito. Singil ito sa presyo ng bahay sa oras na iyon, kaya pinapaliit nito ang equity na binibilang ng paghahambing."
+    a: "Ito ang perang naibayad mo para sa bahay, kasama ang paunang bayad at closing costs, bawas ang equity na nabuo mo, na siyang kasalukuyang halaga ng bahay bawas ang natitirang utang. Ang negatibong halaga ay nangangahulugang mas malaki ang equity na nabuo mo kaysa sa naibayad mo."
+  - q: "Bakit porsyento ng presyo ang pagpapanatili?"
+    a: "Hindi lumalabas ang mga pagkukumpuni sa anumang statement, ngunit dumarating ang mga ito. Ang pagpapahayag ng pagpapanatili bilang porsyento ng presyo ng pagbili bawat taon ay nagpapanatili ritong nakikita sa tabi ng iba pang tuloy-tuloy na gastos, sa halip na hayaang mawala ito sa paghahambing."
+  - q: "Lumalabas ba ang gastos sa pagbebenta sa mga buwanang halaga?"
+    a: "Hindi. Isang beses binabayaran ang mga gastos sa pagbebenta, sa araw na ibenta mo, kaya hindi ito bahagi ng buwanang bayad at hindi ito ikinakalat sa mga buwan bago iyon. Sinisingil ito sa presyo ng bahay sa sandaling iyon, kaya binabawasan nito ang equity na binibilang ng paghahambing."
   - q: "Paano kung bumaba ang presyo ng bahay?"
-    a: "Maglagay ng negatibong taunang pagbabago at bababa ang halaga kada buwan. Umiikli ang equity, lumalayo o tuluyang nawawala ang crossover month, at tumataas ang netong gastos ng pagmamay-ari. Hinahawakan ng tool ang bumabagsak na merkado nang walang espesyal na pamamahala."
-  - q: "Realistiko ba ang tanaw na 30-year?"
-    a: "Ang horizon ay isang input. Mas pabor sa pag-upa ang mas maikling horizon, sapagkat ipinapasok ang upfront cost ng pagbili sa mas maraming taon, at mas pabor sa pagmamay-ari ang mas mahabang horizon. Maaari mong itakda ang 5, 10, 15 o 30 taon sa tool upang makita ang epekto ng bawat pagpipilian."
-  - q: "Saan mula ang rate ng property tax?"
-    a: "Isang input ito. Kapag kayang matukoy ng network kung aling estado galing ang request, pupunan ng pahina ang field na may average effective property tax rate para sa estadong iyon: ang aktuwal na bayad na tax bilang bahagi ng halaga ng bahay, na inilathala ng Tax Foundation para sa 2026 mula sa American Community Survey para sa 2024. Itinatakda ng mga lokal na pamahalaan ang property tax, kaya karaniwang iba ang rate sa isang partikular na county o lungsod sa average ng estado, at nananatiling editable ang field."
+    a: "Maglagay ng negatibong taunang pagbabago at bababa ang halaga bawat buwan. Lumiliit ang equity, lumalayo o tuluyang nawawala ang buwan ng crossover, at tumataas ang netong gastos ng pagmamay-ari. Kaya ng tool ang bumababang merkado nang walang espesyal na pagtrato."
+  - q: "Makatotohanan ba ang 30-taong abot-tanaw?"
+    a: "Isang input ang abot-tanaw. Pinapaboran ng mas maikling abot-tanaw ang pag-upa, dahil ang paunang gastos ng pagbili ay nababawi sa mas maraming taon, at pinapaboran naman ng mas mahabang abot-tanaw ang pagmamay-ari. Pinapayagan ka ng tool na pumili ng 5, 10, 15, o 30 taon upang makita ang epekto ng pagpiling iyon."
+  - q: "Saan nanggagaling ang rate ng buwis sa ari-arian?"
+    a: "Isa itong input. Kapag natukoy ng network kung saang estado nanggaling ang request, pinupunan ng pahina ang patlang ng karaniwang effective rate ng buwis sa ari-arian para sa estadong iyon: ang buwis na aktuwal na ibinabayad bilang bahagi ng halaga ng bahay, na inilathala ng Tax Foundation para sa 2026 mula sa American Community Survey para sa 2024. Itinatakda ng mga lokal na pamahalaan ang buwis sa ari-arian, kaya karaniwang iba ang rate sa isang partikular na county o lungsod kaysa sa karaniwan ng estado, at maaari pa ring baguhin ang patlang."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Ang pag rents at pagbili ay dalawang magkaibang arrangement para sa iisang
-pangunahing bagay: tulok sa ulo mo at lugar ng trabaho. Ang <a href="/tl/tools/rent-vs-buy/">rent versus buy
-calculator</a> ay naghahambala ng mga ito batay sa cash at equity, at tumitigil
-doon.
+Ang pag-upa at pagbili ay dalawang magkaibang kaayusan para sa iisang bagay: bubong sa iyong ulo at lugar para magtrabaho. Inihahambing ng <a href="/tl/tools/rent-vs-buy/">kalkulador ng upa o pagbili</a> ang dalawa batay sa cash at equity, at doon ito humihinto.
 
-Hindi ito nagbibigay ng hatol, at ang dahilan ay nang worth na sabihin bago ang
-arithmetic. Depende sa mga katotohang hindi nakikita ng pahina ang isang hatol —
-anong iba pa ang na-save mo, gaano katatag ang income mo, gaano katagal ang
-balak mong manatili sa lugar na iyon, at gaano ka bothered sa isang masamang
-buwan. Nagbabago ang mga input na ito sa sagot nang hindi binabago ang anuman sa
-arithmetic.
+Hindi ito nagbibigay ng hatol, at sulit sabihin ang dahilan bago ang aritmetika. Nakadepende ang hatol sa mga katotohanang hindi nakikita ng pahina — kung ano pa ang naipon mo, gaano katatag ang iyong kita, gaano katagal mo balak tumira sa lugar, at gaano mo kaayaw ang isang masamang buwan. Binabago ng mga input na iyon ang sagot nang hindi binabago ang anumang bahagi ng aritmetika.
 
-## Dalawang ledger, isang buwan sa isang panahon
+## Dalawang talaan, buwan-buwan
 
-Pinapagkatabi ng paghahambing ang dalawang cash-flow ledger.
+Nagpapatakbo ang paghahambing ng dalawang talaan ng daloy ng pera nang magkatabi.
 
-Idinadagdag ng **renting ledger** ang iyong monthly rent at renter's
-insurance. Iyan lang ang lahat nito. Walang deposit na babalikan, walang
-maintenance, at walang transaction cost sa dulo.
+Idinadagdag ng **talaan ng pag-upa** ang iyong buwanang upa at ang iyong renter's insurance. Iyon lang. Walang depositong babawiin, walang pagpapanatili, at walang gastos sa transaksyon sa dulo.
 
-Idinadagdag ng **owning ledger** ang:
+Idinadagdag ng **talaan ng pagmamay-ari**:
 
-- Ang mortgage payment, mula sa karaniwang amortization formula
-- Property tax, bilang porsyento ng purchase price kada taon
-- Homeowners insurance, bilang taunang numero na hahatiin sa labing-two
-- Anumang HOA o condo fee
-- Isang maintenance allowance, bilang porsyento ng purchase price kada taon
-- Ang down payment at closing costs, sa unang buwan
+- Ang bayad sa mortgage, mula sa karaniwang pormula ng amortisasyon
+- Buwis sa ari-arian, bilang porsyento ng presyo ng pagbili bawat taon
+- Seguro ng may-ari ng bahay, bilang taunang halaga na hinati sa labindalawa
+- Anumang bayad sa HOA o condo
+- Isang allowance para sa pagpapanatili, bilang porsyento ng presyo ng pagbili bawat taon
+- Ang paunang bayad at closing costs, sa unang buwan
 
-Ang mortgage payment ay pag-aari ng loan at nagtatapos sa kasama nito. Ang tax,
-insurance, HOA fee, at maintenance allowance ay pag-aari ng bahay, at
-nagpapatuloy habang pag-aari ang bahay. Kapag lampas na sa katapusan ng loan ang
-paghahambing, ang mga buwan pagkatapos nito ay mayroon lamang ng patuloy na mga
-gastos.
+Ang bayad sa mortgage ay para sa utang at nagtatapos kasama nito. Ang buwis, seguro, bayad sa HOA, at allowance para sa pagpapanatili ay para sa bahay, at nagpapatuloy hangga't pag-aari mo ang bahay. Kapag lumampas ang paghahambing sa pagtatapos ng utang, ang mga buwan pagkatapos nito ay may mga tuloy-tuloy na gastos lamang.
 
-Ang **property tax** na numero ay isang input, at maaaring punan ito ng
-pahina. Kapag gawa ng network na matukoy kung saang estadong nagmula ang
-request, ang field ay ninaset sa average effective property tax rate ng estadong
-iyon — ang tax na talagang bayad bilang bahagi ng halaga ng bahay, na inilathala
-ng Tax Foundation para sa 2026 mula sa American Community Survey para sa 2024.
-Ito ay numero ng estado, at ang property tax ay itinatakda ng mga lokal na
-pamahalaan, kaya karaniwang ibang numero ang rate sa isang partikular na county
-o lungsod. Nananatiling editable ang field, at ang itinatype ng mambabasa ang
-ginagamit sa paghahambing.
+Ang halaga ng **buwis sa ari-arian** ay isang input, at maaari itong punan ng pahina. Kapag natukoy ng network kung saang estado nanggaling ang request, itinatakda ang patlang sa karaniwang effective rate ng buwis sa ari-arian para sa estadong iyon — ang buwis na aktuwal na ibinabayad bilang bahagi ng halaga ng bahay, na inilathala ng Tax Foundation para sa 2026 mula sa American Community Survey para sa 2024. Halaga ito para sa estado, at itinatakda ng mga lokal na pamahalaan ang buwis sa ari-arian, kaya karaniwang iba ang rate sa isang partikular na county o lungsod. Maaari pa ring baguhin ang patlang, at ang itina-type ng mambabasa ang ginagamit ng paghahambing.
 
-Ang allowance para sa pagpapanatili ang pinagkukunan ng pagtatalunan. Hindi
-lumalabas ang mga kumpuni sa closing statement, ngunit dumating ang mga ito, at
-dumating ang mga ito man may mortgage man o wala. Kapag ibinExclude ang mga ito,
-nagmumukhang mas mabuting bumili ang pag-aari; kapag itinuring nilang
-napakalaki, nagmumukhang mas mabuting umirent ang pag-aari. Kapag ipinatatag ang
-mga ito bilang porsyento ng presyo ng pagbili taunang, nananatili ang mga ito sa
-tabi ng iba pang patuloy na gastos, kung saan talaga maipagpapalitan ng usap.
+Ang allowance para sa pagpapanatili ang pinagtatalunan ng mga tao. Hindi lumalabas ang mga pagkukumpuni sa closing statement, ngunit dumarating ang mga ito, may mortgage man o wala. Ang hindi pagsasama sa mga ito ay pumapabor sa pagmamay-ari; ang pagturing sa mga ito bilang napakalaki ay pumapabor naman sa kabilang panig. Ang pagpapahayag sa mga ito bilang porsyento ng presyo ng pagbili bawat taon ay nagpapanatili sa mga ito sa tabi ng iba pang tuloy-tuloy na gastos, kung saan maaari silang pagtalunan nang maayos.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="rent-vs-buy-common-mistakes" locale={frontmatter.locale} />
 </div>
-## Equity ang bahagi na madaling makalimutan
+## Ang equity ang bahaging madaling makaligtaan
 
-Ang pagpapatakbo ng cash ledgers nang magkabilang ay lumilikha ng hindi
-kumpletong larawan, sapagkat ang pag-aari ay naglalagay ng asset sa balance
-sheet habang ang pag-upang ay hindi.
+Kapag ang mga talaan ng cash lamang ang pinatatakbo, hindi kumpleto ang larawan, dahil ang pagmamay-ari ay naglalagay ng asset sa balance sheet habang ang pag-upa ay hindi.
 
-Kaya sinusundan ng calculator ang dalawa pang numero bawat buwan:
+Kaya sinusubaybayan ng kalkulador ang dalawa pang halaga bawat buwan:
 
-- **Halaga ng bahay**, na lumalaki o lumiliit buwanan sa taunang rate na iyong
-  inilagay
-- **Natitirang balance ng loan**, na kinuha sa amortization schedule
+- **Halaga ng bahay**, lumalaki o lumiliit buwan-buwan ayon sa taunang rate na ipinasok mo
+- **Natitirang balanse ng utang**, mula sa iskedyul ng amortisasyon
 
-Ang kanilang pagkakaiba ay ang iyong equity:
+Ang pagkakaiba nila ay ang iyong equity:
 
-**equity = halaga ng bahay − natitirang balanse ng loan**
+**equity = halaga ng bahay − natitirang balanse ng utang**
 
-Ang **net cost ng pagmamay-ari** ay saka ang cash na bayad mo, minus ang
-equity na iyon, kasama ang mga gastos sa pagbebenta na magkakailangan kapag
-ipinagbibiliit sa puntong iyon:
+Ang **netong gastos ng pagmamay-ari** ay ang perang naibayad mo, bawas ang equity na iyon, dagdag ang mga gastos sa pagbebenta kung magbebenta ka sa puntong iyon:
 
-**kabuuang gastos = down payment + closing costs + lahat ng buwaning gastos sa
-pag-ari − equity + selling costs**
+**netong gastos = paunang bayad + closing costs + lahat ng buwanang gastos sa pagmamay-ari − equity + mga gastos sa pagbebenta**
 
-Ang mga gastos sa pagbebenta ay huling termino dahil sa panahon kung kailan sila
-binabayaran. Sinasagot ang mga ito batay sa presyo ng bahay sa araw na
-magbebenta ka, kaya hindi nila dapat ilagay sa mga buwanang bilang; bahagi ng
-equity ang mga ito, sapagkat ang natitira sa iyo pagkatapos ng pagbebenta ay ang
-halaga ng bahay minus ang baldeb na hindi pa bayad minus ang gastos ng
-pagbebenta. Itakda ang mga gastos sa pagbebenta sa zero, at ang equity na
-ibinibilang ng paghahambing ay ang buo nito.
+Nasa dulo ang mga gastos sa pagbebenta dahil sa oras ng pagbabayad sa mga ito. Sinisingil ang mga ito sa presyo ng bahay sa araw na ibenta mo, kaya hindi kabilang ang mga ito sa buwanang halaga; kabilang ang mga ito sa equity, dahil ang naiiwan sa iyo pagkatapos ng pagbebenta ay ang halaga ng bahay bawas ang natitirang utang at bawas ang gastos ng pagbebenta. Kapag itinakda sa zero ang mga gastos sa pagbebenta, buong equity ang binibilang ng paghahambing.
 
-Ito ang numerong maaaring ihambing sa(upang) iyong n bayarin sa pag-upang over
-the same period. Sa simula, mataas ang net cost ng pag-aari, sapagkat bayad ka
-ng malaking halaga sa umpisa at napakaliit lang ng equity na naipon. Lumalipas
-ang mga taon at bumababa ang balanse, bumababa rin ang net cost, at sa ilang
-punto bumaba ito sa ilalim ng(upang) bayarin sa(upang) pag-upang.
+Ito ang numerong maaaring ihambing sa upang naibayad mo sana sa parehong panahon. Sa simula, mataas ang netong gastos ng pagmamay-ari, dahil nagbayad ka ng malaking halaga sa umpisa at kaunti pa lamang ang equity na nabuo mo. Habang lumilipas ang mga taon at bumababa ang balanse, bumababa ang netong gastos, at sa isang punto ay nagiging mas mababa ito kaysa sa upa.
 
-## Ang crossover month
+## Ang buwan ng crossover
 
-Ang puntong iyon ang crossover month, at ito ang pinakakahelpful na iisang
-numero na ginagawa ng tool. Ito ang unang buwan kung saan:
+Ang puntong iyon ang buwan ng crossover, at ito ang pinakakapaki-pakinabang na iisang numerong ibinibigay ng tool. Ito ang unang buwan kung saan:
 
-**net cost ng pagmamay-ari < kabuuang rent na bayad sa parehong mga buwan**
+**netong gastos ng pagmamay-ari < kabuuang upang naibayad sa parehong mga buwan**
 
-Dahiliin itong mabuti. Bago ang crossover, mas mababa ang gastos ng pag-upang sa
-cash terms. Pagkatapos nito, mas mababa ang gastos ng pag-aari kapag isinama ang
-equity. Walibawa isa man sa mga panig ng linyang iyon ang rekomendasyon; ito ang
-puntong kung saan magkakaharap ang dalawang linya sa graph, at ang lokasyon ng
-pagkakaharap na iyon ay nakadepende lamang sa mga input.
+Basahin ito nang mabuti. Bago ang crossover, mas mura ang pag-upa sa usapin ng cash. Pagkatapos nito, mas mura ang pagmamay-ari kapag isinama ang equity. Wala sa alinmang panig ng linyang iyon ang isang rekomendasyon; ito ang punto kung saan nagkukrus ang dalawang linya sa graph, at ang lokasyon ng pagkukrus na iyon ay nakadepende lamang sa mga input.
 
-Ang crossover ay mas late kapag mababa ang rental batay sa presyo ng pagbili,
-kapag mataas ang rate, kapag maikli ang horizon, at kapag mababa o negatibo ang
-assumption ng pagtaas ng halaga. Hindi ito naiu arrives saanman kapag maliit ang
-rental batay sa presyo ng pagbili, at ito ang aritmetikong dahilan kung bakit
-ang cash purchase sa mahal na merkado ay maaaring mas mahal na opsyon sa loob ng
-limang taon.
+Mas nahuhuli ang crossover kapag mababa ang upa kumpara sa presyo ng pagbili, kapag mataas ang rate, kapag maikli ang abot-tanaw, at kapag mababa o negatibo ang palagay sa pagtaas ng halaga. Hindi ito kailanman dumarating kapag maliit ang upa kumpara sa presyo ng pagbili, na siyang aritmetikong dahilan kung bakit ang pagbili nang cash sa mamahaling merkado ay maaaring maging mas magastos na opsyon sa loob ng limang taon.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="down-payment-and-closing-costs-explained" locale={frontmatter.locale} />
 </div>
-## Saklaw sa labas nang sinadya
+## Ang sinadyang hindi isinama
 
-Saklaw ng paghahambing ang cash at equity. Hindi nito saklaw ang:
+Sinasaklaw ng paghahambing ang cash at equity. Hindi nito sinasaklaw ang:
 
-- **Buwis sa pagbebenta.** Anumang gain at ang exclusion na maaaring malapat
-  dito ay wala sa saklaw ng tool.
-- **Mortgage interest deduction.** Kung may saysay ito ay nakadepende sa iyong
-  marginal rate at mga kalagayan mo.
-- **Mga gastos sa transaksyon ng pagbili.** Ang mga closing cost ay
-  kinakalkula bilang porsyento ng presyo; ang detalye ng saklaw nito ay nasa
-  gabay sa closing costs.
-- **Iba’t ibang kalidad ng pabahay.** Hindi pareho ang isang rental at ang
-  pagbili sa ibang kapookohan, at walang formula na nakakakuha nito.
-- **Ang opsyon na lumipat.** May lease ka kapag nananakumpanya, at may
-  mortgage ka kapag bumibili. May sarili silang gastos sa paglabas, at wala nito
-  rito.
+- **Buwis sa pagbebenta.** Ang anumang tubo at ang exclusion na maaaring ilapat dito ay nasa labas ng saklaw ng tool.
+- **Ang mortgage interest deduction.** Kung may halaga ito o wala ay nakadepende sa iyong marginal rate at sa iyong kalagayan.
+- **Mga gastos sa transaksyon sa pagbili.** Ipinapasok ang closing costs bilang porsyento ng presyo; nasa gabay tungkol sa closing costs ang detalye kung ano ang saklaw ng mga ito.
+- **Magkaibang kalidad ng tirahan.** Ang inuupahan ay hindi kaparehong gusali ng biniling bahay sa ibang lugar, at walang pormulang makasasakop doon.
+- **Ang opsyong lumipat.** Ang pag-upa ay may kontrata; ang pagbili ay may mortgage. Pareho silang may sariling gastos sa pag-alis, at wala sa dalawa ang makikita rito.
 
-## Paalala tungkol sa input ng appreciation
+## Isang paalala tungkol sa input ng pagtaas ng halaga
 
-Ang taunang pagbabago ng halaga na inilalagay mo ay ipinapatupad bawat buwan sa
-buong horizon, sa dalawang direksyon kung negatibo ang numero. Walang forecast
-na kasali, at walang pangkalahatang average na pinapalitan ang iyong input.
+Ang taunang pagbabago sa halaga na ipinasok mo ay inilalapat buwan-buwan sa buong abot-tanaw, sa alinmang direksyon kung negatibo ang numero. Walang hulang kasangkot, at walang historical average na ipinapalit sa iyong input.
 
-Mahalaga ito, dahil ang assumption ay isa sa pinakamapangibay na lever sa buong
-paghambing. Ang presyo ng bahay na tumataas ng 3% kada taon at ang tumataas ng
-1% ay nagbibigay ng materially na magkaibang equity figure sa loob ng limang
-taong horizon, at pareho silang makatotohanang assumption sa halip na
-katotohanan tungkol sa hinaharap.
+Mahalaga iyon, dahil ang palagay na ito ay isa sa pinakamalalakas na salik sa buong paghahambing. Ang presyo ng bahay na tumataas nang 3 porsyento bawat taon at ang tumataas nang 1 porsyento ay nagbubunga ng malaking pagkakaiba sa equity sa loob ng limang taon, at pareho itong makatwirang palagay sa halip na katotohanan tungkol sa hinaharap.
 
-Ang Federal Reserve Bank of St. Louis ay naglalathala ng long-run house price
-series na kapaki-pakinabang para sa pag-calibrate ng input, at ang Bureau of
-Labor Statistics ay naglalathala ng datos ng inflation sa likod ng mga
-real-value adjustment sa iba pang bahagi ng site na ito. Walang isa sa mga ito
-ang isang prediction.
+Naglalathala ang Federal Reserve Bank of St. Louis ng pangmatagalang serye ng presyo ng bahay na kapaki-pakinabang sa pagtatakda ng input, at naglalathala ang Bureau of Labor Statistics ng datos ng implasyon sa likod ng mga pagsasaayos sa tunay na halaga sa ibang bahagi ng site na ito. Wala sa mga ito ang isang hula.

@@ -1,6 +1,6 @@
 ---
-title: "Mga Karaniwang Error sa Paghahambing ng Pag-lease at Pagbili"
-description: "Mga assumption na tahimik na nagpapalit ng resulta sa paghahambing ng pag-lease at pagbili, mula sa nawawalang maintenance at transaction cost hanggang sa appreciation bilang pangako."
+title: "Mga Karaniwang Pagkakamali sa Paghahambing ng Upa o Pagbili"
+description: "Pitong palagay na nagpapabago sa paghahambing ng upa at pagbili: ang pagtaas ng halaga bilang pangako, ang nakalimutang tuloy-tuloy na gastos, ang paunang bayad, ang abot-tanaw at ang pag-alis."
 locale: "tl"
 date: 2026-10-06
 lastReviewed: 2026-10-23
@@ -10,152 +10,93 @@ group: "renting"
 illustration: "rent-vs-buy-common-mistakes"
 readingMinutes: 7
 sources:
-  - label: "CFPB — Mga mortgage at tool para sa mamimili"
+  - label: "CFPB — Mga mortgage at mga tool para sa mamimili"
     url: "https://www.consumerfinance.gov/consumer-tools/mortgages/"
-  - label: "HUD — Pagtulong sa mga Amerikano Homeowner"
+  - label: "HUD — Tumutulong sa mga May-ari ng Bahay na Amerikano"
     url: "https://www.hud.gov/helping_american_homeowners"
-  - label: "FRED — Index ng Presyo ng Bahay sa Estados Unidos"
+  - label: "FRED — House Price Index para sa Estados Unidos"
     url: "https://fred.stlouisfed.org/series/HPINUS"
 relatedTools:
   - "rent-vs-buy"
 faq:
-  - q: "Alin sa mga assumption ang pinakamakakapagpalit ng sagot?"
-    a: "Ang assumption sa presyo ng bahay sa buong panahon, na sinusundan ng allowance para sa maintenance. Ang rent at ang rate ay mahalaga, ngunit ang landas ng halaga at ang patuloy na gastos ng pag-ari ay karaniwang lugar kung saan nagpapalit ang paghahambing."
-  - q: "Kailangan bang isama ang appreciation?"
-    a: "Kailangan itong isama, dahil bahagi ng paghahambing ang equity, ngunit dapat itong ituring bilang assumption at hindi bilang forecast. Patakbuhin ang kalkulasyon na may zero, may negatibong numero at may positibong numero, at tingnan kung gaano kalaki ang pagbabago ng sagot."
-  - q: "Bakit laging pinagtatalunan ang allowance para sa maintenance?"
-    a: "Sapagkat ito ay tunay na gastos na lumilitaw sa walang statement at malaki ang pagkakaiba sa pagitan ng mga bahay at sa pagitan ng mga taon. Kapag masyadong maliit, mas maganda ang tingin ng pag-ari kaysa sa totoo; kapag masyadong malaki, mas masama ang tingin nito. Mas mainam na itong itakda bilang malinaw na input, na may numerong puwede mong ipagtanggol, kaysa na laktawan ito."
-  - q: "Ano ang-return sa down payment?"
-    a: "Ang down payment ay pera na hindi magagamit sa ibang bagay habang nasa loob ito ng bahay, kaya kailangan ng isang kumpletong paghahambing na isasa ang kita na maaaring makuha dito. Karamihan sa mga simpleng paghahambing ay iniiwang ito, at isa ito sa mga pinakamalaking butas."
-  - q: "Hindi ba nahahawakan ng paghahambing ang pagbebenta pagkatapos ng ilang taon?"
-    a: "Oo. Itakda ang panahon ayon sa bilang ng taon sa inaasah mong manatili, at iaulat ng kasangkapan ang halaga, equity, at mga gastos sa pagbebenta sa dulo nito. Deduct sa equity ang mga gastos sa pagbebenta dahil ito ang nagkakahalaga ng pagbebenta."
-  - q: "Realistiko ba ang maikling panahon?"
-    a: "Realistiko ito para sa maraming tao, na lilipat sa trabaho o pamilya bago pa dumating ang tatlumpung taon. Ang maikling panahon ang pinakamatibay na argumento para sa pag-upa sa paghahambing, at sulit na patakbuhin ang kalkulasyon sa limang taon at tatlumpung taon."
+  - q: "Aling palagay ang pinakamalaki ang epekto sa sagot?"
+    a: "Ang palagay sa presyo ng bahay sa buong abot-tanaw, kasunod ang allowance para sa pagpapanatili. Mahalaga ang upa at ang rate, ngunit ang landas ng halaga at ang tuloy-tuloy na gastos ng pagmamay-ari ang karaniwang nagpapasya sa paghahambing."
+  - q: "Dapat bang isama ang pagtaas ng halaga?"
+    a: "Kailangan itong isama, dahil bahagi ng paghahambing ang equity, ngunit dapat itong ituring na palagay sa halip na hula. Gawin ang pagkalkula gamit ang zero, isang negatibong halaga, at isang positibong halaga, at tingnan kung gaano kalaki ang pagbabago ng sagot."
+  - q: "Bakit palaging pinagtatalunan ang allowance para sa pagpapanatili?"
+    a: "Dahil ito ay tunay na gastos na hindi lumalabas sa anumang statement at lubhang nag-iiba sa bawat bahay at bawat taon. Kapag masyadong maliit, mas maganda ang itsura ng pagmamay-ari kaysa sa totoo; kapag masyadong malaki, mas masama ang itsura nito. Mas mabuting gawin itong tahasang input, na may bilang na maipagtatanggol mo, kaysa iwanan ito."
+  - q: "Paano naman ang kita sa paunang bayad?"
+    a: "Ang paunang bayad ay perang hindi magagamit sa iba habang nakalagak ito sa bahay, kaya kailangang isaalang-alang ng buong paghahambing kung magkano sana ang kinita nito. Karamihan sa mga simpleng paghahambing ay hindi ito isinasama, na isa sa pinakamalalaking kakulangan."
+  - q: "Isinasaalang-alang ba ng paghahambing ang pagbebenta pagkalipas ng ilang taon?"
+    a: "Oo. Itakda ang abot-tanaw sa bilang ng taon na inaasahan mong mananatili, at iuulat ng tool ang halaga, ang equity at ang mga gastos sa pagbebenta sa dulo nito. Ibinabawas ang mga gastos sa pagbebenta sa equity, dahil iyon ang halaga ng isang pagbebenta."
+  - q: "Makatotohanan ba ang maikling abot-tanaw?"
+    a: "Makatotohanan ito para sa maraming tao na lumilipat dahil sa trabaho o pamilya bago pa umabot ang tatlumpung taon. Ang maikling abot-tanaw ang pinakamalakas na argumento sa paghahambing pabor sa pag-upa, at sulit na gawin ang pagkalkula sa parehong lima at tatlumpung taon."
 ---
 
 import GuideIllustration from '../../../components/visuals/GuideIllustration.astro';
 
-Hindi mali ang karamihan sa mga paghahambing ng rent versus buy dahil sa
-aritmetika. Mali ang mga ito dahil sa mga assumption, at karaniwang ginagawa ang
-mga assumption nang tahimik.
+Karamihan sa mga paghahambing ng upa at pagbili ay hindi mali dahil sa aritmetika. Mali ang mga ito dahil sa mga palagay, at kadalasang ginagawa nang tahimik ang mga palagay.
 
-Ang <a href="/tl/tools/rent-vs-buy/">rent versus buy calculator</a> sa site na ito ay ginagawa ang bawat
-assumption na malinaw na input, kaya makikita ang epekto ng pagbabago nito sa
-halip na nakubli. Saklaw ng gabay na ito ang mga assumption na kadalasang
-pinakamalaki ang epekto sa sagot.
+Ginagawang tahasang input ng <a href="/tl/tools/rent-vs-buy/">kalkulador ng upa o pagbili</a> sa site na ito ang bawat palagay, kaya nakikita ang epekto ng pagbabago nito sa halip na nakatago. Saklaw ng gabay na ito ang mga palagay na pinakamadalas magpabago sa sagot.
 
-## Pagtingin sa appreciation bilang pangako
+## Pagturing sa pagtaas ng halaga bilang pangako
 
-Ang pinakamabigat na kamalian, dahil gumagana ito sa iisang direksyon. Ang
-paghambing na umaasa na tumataas ang bahay ng 3% kada taon at iniiwan ang
-pagkakataong bumagsak ay nagbibigay ng sagot na hindi totoo sa kaso na
-pinakamahalaga.
+Ito ang pinakamabigat na pagkakamali, dahil iisa ang direksyon nito. Ang paghahambing na nagpapalagay na tataas ang bahay nang 3 porsyento bawat taon at hindi isinasama ang posibilidad ng pagbaba ay nagbibigay ng sagot na hindi totoo sa kasong pinakamahalaga.
 
-Ang numero ay isang assumption, at ang makatotohanan ay maaaring suportahan ng
-datos: ang Federal Reserve Bank of St. Louis ay naglalathala ng long-run house
-price indices na makatotohanang simula para sa calibration. Ngunit napakalaki
-ang agwat sa pagitan ng maganda at masamang dekada, at ganap na magkaiba ang
-aritmetika ng limang taong horizon sa aritmetika ng tatlumpung taon.
+Palagay ang numero, at ang makatwirang palagay ay masusuportahan ng datos: naglalathala ang Federal Reserve Bank of St. Louis ng pangmatagalang index ng presyo ng bahay na makatwirang panimula para sa pagtatakda nito. Ngunit napakalaki ng agwat sa pagitan ng magaganda at masasamang dekada, at ang aritmetika ng limang taong abot-tanaw ay ganap na naiiba sa aritmetika ng tatlumpung taon.
 
-Ang solusyon ay patakbuhin ang kalkulasyon nang higit sa isang beses: na may
-appreciation ng zero, pagkatapos na positibo, pagkatapos na negatibo. Kung ganap
-na nagbago ang sagot, ang sagot ay talagang hindi tungkol sa rent versus buying.
-Tungkol ito sa forecast ng presyo ng bahay.
+Ang lunas ay gawin ang pagkalkula nang higit sa isang beses: na zero ang pagtaas ng halaga, pagkatapos ay positibo, pagkatapos ay negatibo. Kung lubos na nagbabago ang sagot, hindi talaga ito tungkol sa pag-upa o pagbili. Tungkol ito sa hula sa presyo ng bahay.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="rent-vs-buy-calculator-explained" locale={frontmatter.locale} />
 </div>
-## Nakalimutang ang pag-aari ay may patuloy na gastos
+## Pagkalimot na may tuloy-tuloy na gastos ang pagmamay-ari
 
-Ang pag-upa ay isang numero. Ang pag-aari ay isang mortgage payment, kasama ang
-property tax, kasama ang insurance, kasama ang HOA, at kasama ang maintenance.
+Iisang numero ang upa. Ang pagmamay-ari ay bayad sa mortgage, dagdag ang buwis sa ari-arian, insurance, HOA at pagpapanatili.
 
-Ang maintenance ang kadalasang naipapaliban, dahil ito ay hindi kasama ng may
-kalakip na bill. Ang mga bubong, appliance, water heater, at paint ay hindi
-lumalabas sa anumang statement, at hindi rin lumalabas sa isang comparison na
-nagilista lamang ng mortgage at tax.
+Ang pagpapanatili ang madalas makaligtaan, dahil ito ang hindi dumarating na may kasamang bill. Ang bubong, mga appliance, water heater at pintura ay hindi lumalabas sa anumang statement, at wala rin sila sa paghahambing na mortgage at buwis lamang ang nakalista.
 
-Ang tamang pagtingin ay isang porsyento ng purchase price kada taon, na ilalagay
-bilang malinaw na numero upang pag-isipan. Ang porsyento ng presyo ay hindi
-isang pahayag tungkol sa isang partikular na bahay; ito ay isang pangkalahatang
-panukat ng pagkaluma ng isang gusali.
+Ang tamang paraan ay isang porsyento ng presyo ng pagbili bawat taon, na ipinapasok bilang tahasang numero na mapagtatalunan. Ang porsyento ng presyo ay hindi pahayag tungkol sa isang partikular na bahay; magaspang na pamalit ito sa katotohanang tumatanda ang isang gusali.
 
-## Pag-iwan ng down payment sa comparison
+## Hindi pagsama sa paunang bayad sa paghahambing
 
-Ang down payment ay cash na lumalabas sa savings account. Ang isang kumpletong
-comparison ay nagtatanong kung ano ang sana ay makukuha ng cash na iyon kung
-hindi ito ilalagay sa down payment, at iniucompare ang resulta sa kung ano ang
-naiulat ng paglalagay nito sa bahay.
+Ang paunang bayad ay perang lumalabas sa savings account. Itinatanong ng kumpletong paghahambing kung magkano sana ang kinita ng perang iyon, at inihahambing iyon sa naibunga ng paglalagay nito sa bahay.
 
-Hindi ito ginagawa ng karamihan sa simpleng comparison, at malaki ang
-naipinapaliban. Ang twenty-percent down payment sa isang $450,000 na bahay ay
-$90,000 — pera na nawawala sa savings para sa tagal ng panahon, at pera na ang
-iba pang gamit ay bahagi ng desisyon.
+Hindi ito ginagawa ng karamihan sa mga simpleng paghahambing, at malaki ang pagkukulang. Ang dalawampung porsyentong paunang bayad sa bahay na $450,000 ay $90,000: perang wala na sa ipon sa buong panahon, at perang ang alternatibong gamit ay bahagi ng desisyon.
 
-Hindi rin ninyo ito ginagawa ang rent versus buy calculator sa site na ito.
-Iniuulat nito ang cash outlay at ang equity na nabuo, na siyang bahagi ng
-comparison na maipatatumpad ng aritmetika. Ang iba ay pasya tungkol sa return.
+Hindi rin isinasama ng kalkulador ng upa o pagbili sa site na ito ang kita sa paunang bayad. Iniuulat nito ang perang inilabas at ang naipong equity, na siyang bahagi ng paghahambing na kayang matiyak ng aritmetika. Ang natitira ay paghuhusga tungkol sa kita.
 
 
 <div class="guide-inline-figure">
   <GuideIllustration slug="monthly-payment-vs-total-cost-mortgage" locale={frontmatter.locale} />
 </div>
-## Paggamit ng pinakamataas na rent at pinakamataas na presyo
+## Paggamit ng nakaanunsyong upa at nakaanunsyong presyo
 
-Ang mga rent at presyo ay sinasabi sa paraang nagpapabuti sa isang bahagi ng
-comparison. Ang isang gusali na may magandang apartment at isang masamang gusali
-na limang minuto ay maaaring magkaroon ng parehong buwanang rent; ang isang
-bahay na may magandang kusina at isang bahay na may masamang bubong ay maaaring
-magkaroon ng parehong presyo. Ipinapakita ng comparison na sila ay maaaring
-palitan, ngunit hindi sila.
+Ipinapahayag ang mga upa at presyo sa paraang pumapabor sa isang panig ng paghahambing. Ang gusaling may magandang apartment at ang masamang gusali na limang minuto ang layo ay maaaring may parehong buwanang upa; ang bahay na may magandang kusina at ang bahay na may sirang bubong ay maaaring may parehong presyo. Itinuturing silang magkapalit ng paghahambing, ngunit hindi sila ganoon.
 
-## Pagkumpara sa isang horizon na hindi tumutugma sa plano
+## Paghahambing sa abot-tanaw na hindi tugma sa plano
 
-Ang thirty-year horizon ay masamang assumption para sa isang taong inaasahang
-lilipat sa pagtatapos ng apat na taon, at ang four-year horizon naman ay
-masamang assumption para sa isang taong bumabuy para manatili. Ang horizon ang
-pinakamakapangyarihan na salakay sa buong comparison pagkatapos ng appreciation
-input, dahil ang upfront cost ng pagbili ay iniamortize sa mga taong nakatira
-ka.
+Hindi angkop na palagay ang tatlumpung taong abot-tanaw para sa taong inaasahang lilipat sa loob ng apat na taon, at hindi rin angkop ang apat na taong abot-tanaw para sa taong bumibili upang manatili. Ang abot-tanaw ang pinakamalakas na salik sa buong paghahambing kasunod ng input ng pagtaas ng halaga, dahil hinahati ang paunang gastos ng pagbili sa mga taon ng iyong pananatili.
 
-Ang pagpapatakbo ng kalkulasyon sa limang taon at tatlong pung taon, na may
-lahat ng iba pang bagay na pareho, ay malinaw na ipinapakita ito.
+Malinaw itong makikita kapag ginawa ang pagkalkula sa limang taon at sa tatlumpung taon, habang pareho ang lahat ng iba pa.
 
-## Paghahambing ng buwanang numero sa halip na kabuuan
+## Paghahambing ng buwanang numero sa halip na ng kabuuan
 
-Ang buwanang comparison ay parehong pagkakamali na lumalabas sa mga comparison
-ng mortgage. Ang $2,400 na rent laban sa $2,150 na ownership cost ay nagpapakit
-ng mas mahal ang pag-upa, at maaari itong true, buwan-buwan. Sa buong horizon,
-kapag kasama ang equity, maaaring magkaiba ang pagkakasunod. Ang crossover month
-ay umiiral dahil eksaktong magkaiba ang buwanang sagot at kabuuang sagot sa
-mahabang panahon.
+Ang buwanang paghahambing ay ang parehong pagkakamaling lumalabas sa paghahambing ng mortgage. Ang upa na $2,400 laban sa gastos ng pagmamay-ari na $2,150 ay nagpapamukhang mas mahal ang pag-upa, at maaaring totoo iyon buwan-buwan. Sa buong abot-tanaw, kapag isinama ang equity, maaaring iba ang pagkakasunod. Umiiral ang buwan ng crossover dahil mahabang panahong hindi nagtutugma ang buwanang sagot at ang kabuuang sagot.
 
-## Pagpapaliban ng exit
+## Hindi pagpansin sa pag-alis
 
-May dalawang landas ang bawat isa ay may isa, at magkaiba ang mga ito. May
-deposit, panahon ng abiso, at gastos ng paglipat ang pag-upa. May mga gastos sa
-pagbebenta, merkado na maaaring mas mahina kaysa dati, at mortgage na kailangang
-bayaran o ipunin ang susunod na bumibili ang pag-aari.
+Pareho silang may paraan ng pag-alis, at magkaiba ang mga ito. Sa pag-upa ay may deposito, panahon ng abiso at gastos sa paglipat. Sa pagmamay-ari ay may gastos sa pagbebenta, merkadong maaaring mas mahina kaysa dati, at mortgage na kailangang bayaran nang buo o akuin ng susunod na mamimili.
 
-Binabawasan ng calculator ang equity sa dulo ng panahon para sa mga gastos sa
-pagbebenta, dahil totoong numero ang mga ito at madalas mahalaga: ang natitira
-sa iyo pagkatapos ng sale ay ang halaga ng bahay minus ang balde na owing minus
-ang gastos mismo ng sale. Hindi nito Modellu ang panganib ng pagbebenta sa mas
-mahinang merkado, dahil usapin ito ng hinaharap, hindi ng aritmetika.
+Ibinabawas ng kalkulador ang mga gastos sa pagbebenta sa equity sa dulo ng abot-tanaw, dahil tunay at madalas na malaki ang halagang ito: ang naiiwan sa iyo pagkatapos ng pagbebenta ay ang halaga ng bahay bawas ang natitirang utang at bawas ang mismong gastos ng pagbebenta. Hindi nito sinasaklaw ang panganib ng pagbebenta sa mas mahinang merkado, na tungkol sa hinaharap sa halip na sa aritmetika.
 
-## Practical na pagkakasunod ng mga hakbang
+## Isang praktikal na pagkakasunod ng mga hakbang
 
-Kung totoo ang paghahain mo ng paghahambing, karaniwang inilalantad ng
-pagkakasunod na ito ang mga assumption na mahalaga:
+Kung seryoso mong ginagawa ang paghahambing, karaniwang inilalantad ng pagkakasunod na ito ang mga palagay na mahalaga:
 
-1. Kunin ang aktuwal na presyo, aktuwal na upa, aktuwal na tax rate, at aktuwal
-   na insurance quote para sa mga partikular na property.
-2. Patakbuhin ang kalkulasyon gamit ang patag na presyo ng bahay, at itala ang
-   crossover.
-3. Patakbuhin itong muli na may negatibong pagbabago ng presyo, at muli na may
-   positibong pagbabago.
-4. Patakbuhin ito sa iyong malamang na horizon at sa thirty years.
-5. Tingnan kung gaano kalayo ang gumagalaw na crossover month sa mga run na
-   iyon. Kung malayo ito, nakasalalay ang desisyon sa mga assumption kaysa sa
-   aritmetika, at dapat malaman ito bago magpasya ang sinuman.
+1. Kunin ang aktwal na presyo, ang aktwal na upa, ang aktwal na rate ng buwis at ang aktwal na quote ng insurance para sa mga partikular na ari-arian.
+2. Gawin ang pagkalkula na hindi nagbabago ang presyo ng bahay, at itala ang crossover.
+3. Gawin itong muli na may negatibong pagbabago sa presyo, at muli na may positibo.
+4. Gawin ito sa malamang mong abot-tanaw at sa tatlumpung taon.
+5. Tingnan kung gaano kalaki ang paggalaw ng buwan ng crossover sa mga pagkalkulang iyon. Kung malaki ang paggalaw nito, nakasalalay ang desisyon sa mga palagay sa halip na sa aritmetika, at mahalagang malaman iyon bago gumawa ng anumang konklusyon.
