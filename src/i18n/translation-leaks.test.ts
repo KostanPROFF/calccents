@@ -20,6 +20,21 @@ describe('translated interface text', () => {
     }
   });
 
+  it('has no internal key or English word glued into a translated word', () => {
+    // "jurosLockerados", "وأرصدة_statesCredits": a lower-case word run into a capitalised one, or a code key.
+    // Placeholders such as {reviewerName} and the names below are not text.
+    const names = /\b(JavaScript|AdSense|LinkedIn|YouTube)\b/g;
+    for (const name of files.filter((n) => n !== 'en.ts')) {
+      lines(name).forEach((line, i) => {
+        for (const [, value] of line.matchAll(/'((?:[^'\\]|\\.)*)'/g)) {
+          if (/^[\w.-]+$/.test(value)) continue; // an identifier such as 'socialSecurity', not prose
+          const text = value.replace(/\{[^}]*\}/g, '').replace(names, '');
+          assert.doesNotMatch(text, /[a-zà-ỹ\u0600-\u06FF]{3,}[A-Z][a-z]{3,}|_[a-z]+[A-Z]/, `${name}:${i + 1}`);
+        }
+      });
+    }
+  });
+
   it('has no English word glued onto an Arabic word', () => {
     // A one-letter prefix (و, ب, ل, ف, ك) before a name such as وMedicare is normal Arabic.
     lines('ar.ts').forEach((line, i) => {

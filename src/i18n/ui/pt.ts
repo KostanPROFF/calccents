@@ -906,7 +906,7 @@ export const pt = {
       title: 'Calculadora de Juros Compostos com Contribuições Mensais',
       description:
         "Projete um saldo com contribuições regulares, escolha a frequência de capitalização e veja o resultado em dólares de hoje após a inflação. Fórmulas apresentadas.",
-      short: 'Saldo, contribuições, jurosLockerados e o valor ajustado pela inflação.',
+      short: 'Saldo, contribuições, juros ganhos e o valor ajustado pela inflação.',
       category: 'Investimentos',
       methodNote:
         'A projeção é calculada um período de cada vez, portanto a tabela anual é produzida pela mesma aritmética que gera o valor final.',
