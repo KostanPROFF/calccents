@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../AdSlot.astro';
 import Faq from '../Faq.astro';
 import SourceList from '../SourceList.astro';
-import { getSite } from '../../config/site.ts';
+import { getSite, OG_IMAGE_PATH } from '../../config/site.ts';
 import { personLinks } from '../../config/people.ts';
 import { getUi } from '../../i18n/ui/index.ts';
 import { formatDate, localePath, type Locale } from '../../i18n/locales.ts';
@@ -52,18 +52,32 @@ const siblings = (await getTranslatedGuides(locale)).map((entry) => ({
 }));
 const relatedGuides = relatedGuidesFor({ ...data, slug }, siblings);
 
+/**
+ * The profiles of a person, or nothing.
+ *
+ * An empty `sameAs` says nothing and some validators report it, so a person
+ * without profiles is described without the field rather than with `[]`.
+ */
+const sameAs = (name: string) => {
+  const links = personLinks(name).map((link) => link.href);
+  return links.length > 0 ? { sameAs: links } : {};
+};
+
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: data.title,
   description: data.description,
+  // Google recommends an image for an Article. The guides have no picture of
+  // their own, so this is the site's link preview card, 1200 by 630.
+  image: [new URL(OG_IMAGE_PATH, site.origin).toString()],
   datePublished: data.date.toISOString(),
   dateModified: data.lastReviewed.toISOString(),
   inLanguage: site.lang,
   author: {
     '@type': 'Person',
     name: data.author,
-    sameAs: personLinks(data.author).map((link) => link.href),
+    ...sameAs(data.author),
   },
   publisher: {
     '@type': 'Organization',
@@ -78,7 +92,7 @@ const article = {
         reviewedBy: {
           '@type': 'Person',
           name: data.reviewedBy,
-          sameAs: personLinks(data.reviewedBy).map((link) => link.href),
+          ...sameAs(data.reviewedBy),
         },
       }
     : {}),

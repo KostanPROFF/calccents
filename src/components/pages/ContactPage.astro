@@ -15,7 +15,17 @@ const site = getSite(locale);
 const ui = getUi(locale);
 const copy = ui.contact;
 
-const emailLine = fill(copy.emailLine, { email: site.email });
+/*
+ * The address as a working mailto link.
+ *
+ * Cloudflare's Email Address Obfuscation rewrites a bare address on the edge
+ * into a /cdn-cgi/l/email-protection link, and on this page that link came
+ * out without its hash and led to a 404. The email_off comments are
+ * Cloudflare's own way to leave a part of the page alone, so the reader gets
+ * a plain mailto link that opens their mail app.
+ */
+const emailLink = `<!--email_off--><a href="mailto:${site.email}">${site.email}</a><!--/email_off-->`;
+const emailLine = fill(copy.emailLine, { email: emailLink });
 ---
 
 <Base

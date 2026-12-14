@@ -45,13 +45,9 @@ const webSite = {
   inLanguage: site.lang,
 };
 
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.name,
-  url: site.origin,
-  logo: new URL('/favicon.svg', site.origin).toString(),
-};
+// The Organization is described once, by the layout, on every page. The home
+// page used to add a second, shorter one, which left two unrelated
+// organizations on the same page.
 
 /*
  * The questions people put to the home page, answered on it. The same items
@@ -75,7 +71,7 @@ const faqPage = {
   socialDescription={ui.home.socialDescription}
   path={localePath(locale, '/')}
   locale={locale}
-  jsonLd={[webSite, organization, faqPage]}
+  jsonLd={[webSite, faqPage]}
 >
   <section class="hero-section">
     <div class="hero-grid-bg" aria-hidden="true"></div>

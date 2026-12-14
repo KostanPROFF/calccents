@@ -1,5 +1,5 @@
 ---
-import { getSite } from '../config/site.ts';
+import { getSite, OG_IMAGE_PATH } from '../config/site.ts';
 import { getUi } from '../i18n/ui/index.ts';
 import { alternates, DEFAULT_LOCALE, LOCALE_META, localePath, type Locale } from '../i18n/locales.ts';
 import Nav from '../components/Nav.astro';
@@ -55,14 +55,8 @@ const ui = getUi(locale);
 
 const canonical = new URL(path, site.origin).toString();
 
-/**
- * The link preview card, rendered from scripts/og-image.html.
- *
- * Social apps cache the image by its address, so the version goes up each
- * time the card is redrawn; otherwise links shared before keep the old card.
- */
-const OG_IMAGE_VERSION = 2;
-const ogImage = new URL(`/og-image.png?v=${OG_IMAGE_VERSION}`, site.origin).toString();
+/** The link preview card. See `OG_IMAGE_PATH` for why it carries a version. */
+const ogImage = new URL(OG_IMAGE_PATH, site.origin).toString();
 
 /**
  * The title in the browser tab and in search results.
@@ -101,7 +95,9 @@ const organization = {
   description: site.description,
   foundingDate: site.founded,
   email: site.email,
-  logo: new URL('/favicon.svg', site.origin).toString(),
+  // Google reads a logo as a raster image, so this is the 180px PNG of the
+  // same mark rather than the SVG favicon.
+  logo: new URL('/apple-touch-icon.png', site.origin).toString(),
   sameAs: [site.repository, ...site.author.links.map((link) => link.href)],
 };
 

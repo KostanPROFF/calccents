@@ -108,6 +108,9 @@ const softwareApplication = {
   operatingSystem: 'Any',
   url: new URL(path, site.origin).toString(),
   isAccessibleForFree: true,
+  // The calculator is free. Google asks for an offer on a SoftwareApplication,
+  // so the price is stated as zero rather than left out.
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   publisher: {
     '@type': 'Organization',
     name: site.name,
