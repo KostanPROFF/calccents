@@ -82,6 +82,16 @@ export const SITE = {
   cloudflareBeaconToken: 'd7eea760851f48348f05f7a316598dc0',
 } as const;
 
+/**
+ * The link preview card, rendered from scripts/og-image.html.
+ *
+ * Social apps cache the image by its address, so the version goes up each
+ * time the card is redrawn; otherwise links shared before keep the old card.
+ * The guides use the same card as the image of their Article structured data.
+ */
+const OG_IMAGE_VERSION = 2;
+export const OG_IMAGE_PATH = `/og-image.png?v=${OG_IMAGE_VERSION}`;
+
 export type NavItem = { href: string; label: string };
 
 /**
