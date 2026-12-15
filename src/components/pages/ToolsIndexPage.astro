@@ -4,9 +4,11 @@ import AdSlot from '../AdSlot.astro';
 import ToolGlyph from '../visuals/ToolGlyph.astro';
 import { tileHue } from '../visuals/toolGlyphs.ts';
 import { getTools } from '../../config/tools.ts';
+import { breadcrumbList } from '../../config/breadcrumbs.ts';
 import { getUi } from '../../i18n/ui/index.ts';
 import { localePath, type Locale } from '../../i18n/locales.ts';
 import { getGuides } from '../../i18n/guides.ts';
+import { getSite } from '../../config/site.ts';
 
 interface Props {
   locale: Locale;
@@ -14,11 +16,21 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = getUi(locale);
+const site = getSite(locale);
 const tools = getTools(locale);
 
 const guides = await getGuides(locale);
 const countFor = (slug: string) =>
   guides.filter((guide) => guide.data.relatedTools.includes(slug)).length;
+
+/** The trail the page shows above the heading: home and the calculators. */
+const breadcrumbs = breadcrumbList(
+  [
+    { name: ui.ui.home, path: localePath(locale, '/') },
+    { name: ui.nav.tools, path: localePath(locale, '/tools/') },
+  ],
+  site.origin,
+);
 ---
 
 <Base
@@ -26,6 +38,7 @@ const countFor = (slug: string) =>
   description={ui.toolsIndex.description}
   path={localePath(locale, '/tools/')}
   locale={locale}
+  jsonLd={[breadcrumbs]}
 >
   <div class="container">
     <div class="page-head">

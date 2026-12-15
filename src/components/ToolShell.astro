@@ -26,10 +26,13 @@ import RentVsBuyCalculator from './tools/RentVsBuyCalculator.astro';
 import CompoundInterestCalculator from './tools/CompoundInterestCalculator.astro';
 import { getSite } from '../config/site.ts';
 import { getTool, type ToolSlug } from '../config/tools.ts';
+import { breadcrumbList } from '../config/breadcrumbs.ts';
 import { getUi } from '../i18n/ui/index.ts';
 import { formatDate, localePath, type Locale } from '../i18n/locales.ts';
 import { getGuides, guideHref, guideSlug } from '../i18n/guides.ts';
 import { guideSlugsForTool } from '../config/relatedContent.ts';
+import RentVsBuyLocation from './tools/RentVsBuyLocation.astro';
+import MortgagePaymentExamples from './tools/MortgagePaymentExamples.astro';
 
 interface Props {
   slug: ToolSlug;
@@ -124,6 +127,19 @@ const faqPage = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
+
+/**
+ * The same trail the page shows above the heading: home, calculators and
+ * this calculator. Nothing is added that the reader cannot see.
+ */
+const breadcrumbs = breadcrumbList(
+  [
+    { name: ui.ui.home, path: localePath(locale, '/') },
+    { name: ui.nav.tools, path: localePath(locale, '/tools/') },
+    { name: tool.name, path },
+  ],
+  site.origin,
+);
 ---
 
 <Base
@@ -131,7 +147,7 @@ const faqPage = {
   description={tool.description}
   path={path}
   locale={locale}
-  jsonLd={[softwareApplication, faqPage]}
+  jsonLd={[softwareApplication, faqPage, breadcrumbs]}
 >
   <div class="container">
     <div class="page-head">
@@ -158,6 +174,19 @@ const faqPage = {
     <div class="tool-layout">
       <Calculator locale={locale} />
     </div>
+
+    {
+      /*
+       * The location and the worked payment tables answer searches made in
+       * the United States, about US state figures, so they are written in
+       * English only — the same rule the state pages follow.
+       */
+      slug === 'rent-vs-buy' && locale === 'en' && <RentVsBuyLocation />
+    }
+
+    {
+      slug === 'mortgage-payment' && locale === 'en' && <MortgagePaymentExamples />
+    }
 
     <section class="section-sm">
       <h2>{ui.ui.howThisIsCalculated}</h2>

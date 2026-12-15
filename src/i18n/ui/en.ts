@@ -647,7 +647,7 @@ export const en = {
   tool: {
     'mortgage-payment': {
       name: 'Mortgage Payment Calculator',
-      title: 'Mortgage Calculator: Monthly Payment, Taxes and Insurance',
+      title: 'Mortgage Payment Calculator: Taxes, Insurance and HOA',
       description:
         'Free mortgage calculator: the monthly payment with property tax, insurance and HOA (PITI), a full amortization schedule, and what extra payments save.',
       short: 'Monthly principal and interest, the full payment with tax and insurance (PITI), the amortization schedule and the effect of extra payments.',
@@ -740,6 +740,14 @@ export const en = {
           q: 'Does the calculator account for inflation?',
           a: 'No. Every figure is in the dollars you entered. A mortgage payment in 30 years is a much smaller share of income than the same payment today, and none of the numbers on this page adjust for that.',
         },
+        {
+          q: 'What is the monthly payment on a $400,000 house with 20% down?',
+          a: 'At a 6.5% rate over 30 years the loan is $320,000, and the monthly principal and interest is $2,023. The interest over the life of the loan is $408,141 on top of that. Property tax, home insurance and any HOA fee sit on top of the payment, so the amount paid each month is higher.',
+        },
+        {
+          q: 'How much does the interest rate change the monthly payment?',
+          a: 'On a $450,000 home with 20% down, the monthly principal and interest is $2,044 at 5.5% and $2,517 at 7.5%. That is $473 a month, and $170,329 more interest over the loan. The table on this page gives the payment at every rate in that range.',
+        },
       ],
       sources: [
         {
@@ -770,9 +778,9 @@ export const en = {
 
     'rent-vs-buy': {
       name: 'Rent vs Buy Calculator',
-      title: 'Rent vs Buy Calculator: When Does Buying Break Even?',
+      title: 'Rent vs Buy Calculator by Location: Real Cost Compared',
       description:
-        'Compare renting and buying a home month by month: monthly cost, upfront cash, equity built and the break-even month where owning overtakes renting.',
+        'Compare renting and buying in your city: the monthly cost, the upfront cash, the equity built and the break-even month where owning overtakes renting.',
       short: 'Monthly cost, upfront outlay, equity build-up and the crossover month.',
       category: 'Home',
       methodNote:

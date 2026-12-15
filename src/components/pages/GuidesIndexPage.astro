@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../AdSlot.astro';
 import { getSite } from '../../config/site.ts';
+import { breadcrumbList } from '../../config/breadcrumbs.ts';
 import { getUi, fill } from '../../i18n/ui/index.ts';
 import { LOCALE_META, localePath, type Locale } from '../../i18n/locales.ts';
 import { getGuides, guideHref } from '../../i18n/guides.ts';
@@ -36,6 +37,15 @@ function badgeFor(related: string[], group: (typeof groups)[number]): ToolSlug {
 const byGroup = groups
   .map((group) => ({ group, guides: guides.filter((guide) => guide.data.group === group) }))
   .filter((entry) => entry.guides.length > 0);
+
+/** The trail the page shows above the heading: home and the guides. */
+const breadcrumbs = breadcrumbList(
+  [
+    { name: ui.ui.home, path: localePath(locale, '/') },
+    { name: ui.nav.guides, path: localePath(locale, '/guides/') },
+  ],
+  site.origin,
+);
 ---
 
 <Base
@@ -43,6 +53,7 @@ const byGroup = groups
   description={fill(ui.guidesIndex.description, guideCountValues(locale, guides.length))}
   path={localePath(locale, '/guides/')}
   locale={locale}
+  jsonLd={[breadcrumbs]}
 >
   <div class="container">
     <div class="page-head">

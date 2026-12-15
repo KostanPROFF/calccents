@@ -21,6 +21,7 @@ import StateLinks from '../../../components/StateLinks.astro';
 import MortgageCalculator from '../../../components/tools/MortgageCalculator.astro';
 import { getSite } from '../../../config/site.ts';
 import { getTool } from '../../../config/tools.ts';
+import { breadcrumbList } from '../../../config/breadcrumbs.ts';
 import { getUi } from '../../../i18n/ui/index.ts';
 import { formatDate, localePath } from '../../../i18n/locales.ts';
 import { formatCurrency } from '../../../lib/calc/money.ts';
@@ -116,21 +117,15 @@ const faqPage = {
   })),
 };
 
-const breadcrumbs = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
+const breadcrumbs = breadcrumbList(
+  [
     { name: ui.ui.home, path: localePath(locale, '/') },
     { name: ui.nav.tools, path: localePath(locale, '/tools/') },
     { name: tool.name, path: localePath(locale, '/tools/mortgage-payment/') },
     { name: page.name, path },
-  ].map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.name,
-    item: new URL(item.path, site.origin).toString(),
-  })),
-};
+  ],
+  site.origin,
+);
 ---
 
 <Base
