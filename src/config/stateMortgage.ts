@@ -67,6 +67,19 @@ export interface StatePaymentRow {
   readonly totalMonthly: number;
 }
 
+/**
+ * The page title, before the site name.
+ *
+ * The site name adds twelve characters, and a full title past seventy is cut
+ * in search results and reported as too long by site audits. The three
+ * longest names (North Carolina, South Carolina, Washington, DC) drop the
+ * brackets around the year to stay under it; every other state keeps them.
+ */
+function pageTitle(name: string): string {
+  const title = `${name} Mortgage Calculator with Property Tax (2026)`;
+  return title.length <= 58 ? title : `${name} Mortgage Calculator with Property Tax 2026`;
+}
+
 export interface StateMortgagePage {
   /** The two-letter code. */
   readonly code: string;
@@ -156,7 +169,7 @@ function buildPage(state: State, all: readonly State[]): StateMortgagePage {
     higherCount: others.filter((other) => other.propertyTaxRate > rate).length,
     example: paymentAt(EXAMPLE.homePrice, rate),
     table: TABLE_PRICES.map((price) => paymentAt(price, rate)),
-    title: `${name} Mortgage Calculator with Property Tax (2026)`,
+    title: pageTitle(name),
     description: describe(name, rateLabel),
   };
 }

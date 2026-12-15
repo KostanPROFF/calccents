@@ -222,7 +222,7 @@ export const vi = {
   toolsIndex: {
     title: 'Máy tính tài chính miễn phí',
     description:
-      'Sáu máy tính miễn phí: khoản trả góp thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ. Mỗi máy tính đều hiển thị công thức.',
+      'Sáu máy tính miễn phí: thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ. Mỗi máy tính đều hiển thị công thức.',
     heading: 'Máy tính tài chính miễn phí',
     lede: 'Mỗi máy tính đều hiển thị công thức được sử dụng, liệt kê các giả định đằng sau kết quả và nêu rõ những gì nó không thực hiện. Không kết quả nào yêu cầu địa chỉ email hay đăng ký tài khoản.',
     whatTheseAre: 'Các công cụ này là gì',
@@ -632,7 +632,7 @@ export const vi = {
       name: 'Công cụ tính thanh toán thế chấp',
       title: 'Công cụ tính thanh toán thế chấp với lịch trả nợ',
       description:
-        'Tính toán khoản thanh toán thế chấp hàng tháng, tổng chi phí PITI và lịch trả nợ đầy đủ của bạn. Xem từng đô la tiền lãi và cách các khoản thanh toán thêm giúp thay đổi ngày tất toán.',
+        'Tính khoản trả thế chấp hằng tháng, tổng chi phí PITI và lịch trả nợ đầy đủ. Xem từng đô la tiền lãi và tác động của các khoản trả thêm.',
       short: 'Tiền gốc và lãi hàng tháng, tổng khoản trả gồm thuế và bảo hiểm (PITI), lịch trình khấu hao và ảnh hưởng của các khoản thanh toán thêm.',
       category: 'Trang chủ',
       methodNote:
@@ -755,7 +755,7 @@ export const vi = {
       name: 'Công cụ tính Thuê hay Mua',
       title: 'Công cụ tính Thuê hay Mua: So sánh chi phí thực tế',
       description:
-        'So sánh việc thuê và sở hữu dựa trên các con số: chi phí hàng tháng, khoản chi ban đầu, vốn chủ sở hữu và tháng mà hai phương án giao nhau. Không đưa ra kết luận, chỉ có các phép tính.',
+        'So sánh thuê và sở hữu nhà bằng các con số: chi phí hằng tháng, khoản chi ban đầu, vốn chủ sở hữu và tháng hai phương án giao nhau. Không phán xét.',
       short: 'Chi phí hàng tháng, khoản chi ban đầu, tích lũy vốn chủ sở hữu và tháng giao nhau.',
       category: 'Trang chủ',
       methodNote:
@@ -905,7 +905,7 @@ export const vi = {
       name: 'Máy tính Lãi suất Kép',
       title: 'Máy tính Lãi suất Kép với các khoản đóng góp hàng tháng',
       description:
-        "Dự tính số dư với các khoản đóng góp định kỳ, chọn tần suất gộp lãi và xem kết quả theo giá trị đô la ngày nay sau khi đã điều chỉnh lạm phát. Các công thức được hiển thị.",
+        "Dự tính số dư với các khoản đóng góp định kỳ, chọn tần suất gộp lãi và xem kết quả theo giá trị đô la ngày nay sau lạm phát. Công thức được hiển thị.",
       short: 'Số dư, các khoản đóng góp, tiền lãi kiếm được và giá trị đã điều chỉnh theo lạm phát.',
       category: 'Đầu tư',
       methodNote:
@@ -1038,7 +1038,7 @@ export const vi = {
       name: 'Máy tính lương thực nhận',
       title: 'Máy tính lương thực nhận cho năm thuế 2026',
       description:
-        'Tính toán số tiền còn lại từ tiền lương sau khi trừ thuế thu nhập liên bang, An sinh xã hội, Medicare và thuế tiểu bang, cho bất kỳ kỳ trả lương nào, với mọi khoản khấu trừ được hiển thị.',
+        'Tính số tiền còn lại từ lương sau thuế thu nhập liên bang, An sinh xã hội, Medicare và thuế tiểu bang, cho bất kỳ kỳ trả lương nào.',
       short: 'Số tiền lương còn lại sau khi trừ thuế liên bang, thuế lương và thuế tiểu bang.',
       category: 'Tiền lương',
       methodNote:
@@ -1189,7 +1189,7 @@ export const vi = {
       name: 'Công cụ tính Thuế Thu nhập Liên bang',
       title: 'Công cụ tính Thuế Thu nhập Liên bang cho Năm Thuế 2026',
       description:
-        'Tính thuế thu nhập liên bang năm 2026 dựa trên thu nhập trong năm, với thuế tiểu bang được tính từ các khung thuế, tình trạng khai thuế, khoản khấu trừ của tiểu bang đó, cùng với thuế suất hiệu dụng và thuế suất biên được hiển thị song song.',
+        'Tính thuế thu nhập liên bang năm 2026 cùng thuế của tiểu bang bạn, tình trạng khai thuế và khoản khấu trừ, với thuế suất hiệu dụng và biên song song.',
       short: 'Thuế thu nhập liên bang và tiểu bang trên thu nhập trong năm, với cả hai mức thuế suất được hiển thị.',
       category: 'Tiền lương',
       methodNote:
@@ -1342,9 +1342,9 @@ export const vi = {
 
     'debt-payoff': {
       name: 'Công cụ Tính toán Trả nợ',
-      title: 'Công cụ Tính toán Trả nợ: Phương pháp Avalanche và Snowball',
+      title: 'Công cụ tính trả nợ: phương pháp Avalanche và Snowball',
       description:
-        'So sánh việc trả nhiều khoản nợ cùng lúc: chỉ trả mức tối thiểu, theo thứ tự avalanche và theo thứ tự snowball, cùng với số tháng để hết nợ và số tiền lãi tiết kiệm được.',
+        'So sánh trả nhiều khoản nợ cùng lúc: chỉ trả tối thiểu, theo avalanche hoặc snowball, cùng số tháng để hết nợ và số tiền lãi tiết kiệm được.',
       short: 'Trả nhiều khoản nợ cùng lúc và so sánh thứ tự ưu tiên.',
       category: 'Khoản nợ',
       methodNote:

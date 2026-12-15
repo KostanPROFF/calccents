@@ -222,7 +222,7 @@ export const pt = {
   toolsIndex: {
     title: 'Calculadoras Financeiras Gratuitas',
     description:
-      'Seis calculadoras gratuitas: parcela da hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal e quitação de dívidas. Cada uma mostra sua fórmula.',
+      'Seis calculadoras gratuitas: hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda e dívidas. Cada uma mostra sua fórmula.',
     heading: 'Calculadoras financeiras gratuitas',
     lede: 'Cada calculadora mostra a fórmula que utiliza, lista as premissas por trás do resultado e declara claramente o que não faz. Nenhum resultado pede endereço de e-mail ou cadastro.',
     whatTheseAre: 'O que são estas ferramentas',
@@ -235,7 +235,7 @@ export const pt = {
   guidesIndex: {
     title: 'Guias',
     description:
-      '{guides} sobre a aritmética de hipotecas, alugar ou comprar, juros compostos, salário, imposto de renda e dívidas, cada um com sua fórmula, suas premissas e suas fontes.',
+      '{guides} sobre hipotecas, alugar ou comprar, juros compostos, salário, imposto de renda e dívidas, cada um com sua fórmula, premissas e fontes.',
     heading: 'Guias',
     lede: 'Explicações detalhadas da aritmética e das premissas por trás das calculadoras. Cada guia mostra a fórmula, contém links para as fontes primárias e traz uma data de revisão.',
     missingHeading: 'Faltando algo?',
@@ -632,7 +632,7 @@ export const pt = {
       name: 'Calculadora de Pagamento de Hipoteca',
       title: 'Calculadora de Pagamento de Hipoteca com Amortização',
       description:
-        'Calcule seu pagamento mensal de hipoteca, o custo total PITI e o cronograma completo de amortização. Veja cada dólar de juros e como pagamentos extras alteram a data de quitação.',
+        'Calcule a parcela mensal da hipoteca, o custo PITI e a tabela de amortização. Veja cada dólar de juros e quanto os pagamentos extras antecipam a quitação.',
       short: 'Principal e juros mensais, o pagamento completo com impostos e seguro (PITI), cronograma de amortização e o efeito de pagamentos extras.',
       category: 'Início',
       methodNote:
@@ -755,7 +755,7 @@ export const pt = {
       name: 'Calculadora de Alugar vs. Comprar',
       title: 'Calculadora de Alugar vs. Comprar: Compare o Custo Real',
       description:
-        'Compare alugar e comprar com base nos números: custo mensal, desembolso inicial, patrimônio líquido e o mês em que os dois caminhos se cruzam. Sem veredito, apenas a aritmética.',
+        'Compare alugar e comprar com números: custo mensal, desembolso inicial, patrimônio e o mês em que os dois caminhos se cruzam. Sem veredito.',
       short: 'Custo mensal, desembolso inicial, formação de patrimônio e o mês de cruzamento.',
       category: 'Início',
       methodNote:
@@ -905,7 +905,7 @@ export const pt = {
       name: 'Calculadora de Juros Compostos',
       title: 'Calculadora de Juros Compostos com Contribuições Mensais',
       description:
-        "Projete um saldo com contribuições regulares, escolha a frequência de capitalização e veja o resultado em dólares de hoje após a inflação. Fórmulas apresentadas.",
+        "Projete um saldo com aportes regulares, escolha a frequência de capitalização e veja o resultado em dólares de hoje após a inflação. Fórmulas à vista.",
       short: 'Saldo, contribuições, juros ganhos e o valor ajustado pela inflação.',
       category: 'Investimentos',
       methodNote:
@@ -1038,7 +1038,7 @@ export const pt = {
       name: 'Calculadora de Salário Líquido',
       title: 'Calculadora de Salário Líquido para o Ano Fiscal de 2026',
       description:
-        'Descubra quanto resta de um salário após o imposto federal de renda, a seguridade social, o Medicare e o estadual, para qualquer período de pagamento, com cada desconto exibido.',
+        'Descubra quanto sobra do salário após imposto federal, Social Security, Medicare e imposto estadual, em qualquer período de pagamento, com cada desconto.',
       short: 'Quanto resta de um salário após os impostos federal, folha de pagamento e estadual.',
       category: 'Pagar',
       methodNote:
@@ -1187,9 +1187,9 @@ export const pt = {
 
     'income-tax': {
       name: 'Calculadora de Imposto de Renda Federal',
-      title: 'Calculadora de Imposto de Renda Federal para o Ano Tributário de 2026',
+      title: 'Calculadora de Imposto de Renda Federal 2026',
       description:
-        'Calcule o imposto de renda federal de 2026 sobre um ano de rendimentos, com o imposto estadual calculado com base nas faixas desse estado, na situação de declaração, na dedução e nas alíquotas efetiva e marginal lado a lado.',
+        'Calcule o imposto de renda federal de 2026 com o imposto do seu estado, a situação de declaração e a dedução, e veja as alíquotas efetiva e marginal.',
       short: 'Imposto de renda federal e estadual sobre um ano de rendimentos, com as duas alíquotas exibidas.',
       category: 'Pagar',
       methodNote:
@@ -1344,7 +1344,7 @@ export const pt = {
       name: 'Calculadora de Quitação de Dívidas',
       title: 'Calculadora de Quitação de Dívidas: Avalanche and Snowball',
       description:
-        'Compare a quitação de várias dívidas ao mesmo tempo: somente os pagamentos mínimos, a ordem avalanche e a ordem snowball, com os meses até ficar sem dívidas e os juros economizados.',
+        'Compare a quitação de várias dívidas ao mesmo tempo: só mínimos, avalanche ou snowball, com os meses até zerar as dívidas e os juros economizados.',
       short: 'Quite várias dívidas ao mesmo tempo e compare as ordens.',
       category: 'Dívida',
       methodNote:

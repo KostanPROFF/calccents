@@ -379,7 +379,7 @@ export const en = {
   sourcesPage: {
     title: 'Sources',
     description:
-      'Every primary source this site relies on for its figures and its methods, and why each one is here.',
+      'Every primary source this site relies on for its tax, mortgage and interest figures and for its methods, with a note on why each one is listed here.',
     heading: 'Sources',
     lede: 'Every figure on this site comes from one of the organizations below, or from arithmetic the site shows in full. Nothing is quoted from a blog post, a summary or a secondary retelling.',
     whyHeading: 'Why a source list exists',
