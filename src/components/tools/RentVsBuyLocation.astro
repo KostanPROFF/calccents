@@ -1,0 +1,207 @@
+---
+/**
+ * The location block on the rent versus buy page.
+ *
+ * The comparison on this page is the same arithmetic in every city: two
+ * ledgers run side by side, one for the rent and one for the ownership,
+ * and the month where the second falls below the first. What a place
+ * changes is the three numbers that go into those ledgers — the property
+ * tax rate, the mortgage rate and the rent. This block says where each of
+ * them comes from, and works the same comparison through four states, so
+ * the size of the effect is visible rather than asserted.
+ *
+ * The figures are worked out at build time with the same functions the
+ * calculator runs in the browser, and from the same state table the state
+ * mortgage pages read. A number printed here is therefore a number the
+ * calculator would produce from the same inputs, and the state it names is
+ * a state whose own page carries the same rate.
+ */
+import { STATES } from '../../lib/data/states.ts';
+import { compareRentAndBuy } from '../../lib/calc/rentVsBuy.ts';
+import { formatCurrency } from '../../lib/calc/money.ts';
+import { STATE_MORTGAGE_PAGES, stateMortgagePath } from '../../config/stateMortgage.ts';
+
+/**
+ * The states the comparison is worked through.
+ *
+ * Four states with four different property tax rates, all of them large
+ * markets, and each of them with a page of its own under the mortgage
+ * calculator.
+ */
+const WORKED_STATES = ['CA', 'NY', 'TX', 'NJ'] as const;
+
+/**
+ * The calculator's own starting numbers.
+ *
+ * Every one of them is the value the form opens with, so the example
+ * below is the comparison a reader sees before touching anything.
+ */
+const EXAMPLE = {
+  homePrice: 450_000,
+  downPercent: 20,
+  ratePercent: 6.5,
+  termYears: 30,
+  monthlyRent: 2_400,
+  rentersInsuranceMonthly: 20,
+  insuranceAnnual: 1_800,
+  monthlyHoa: 0,
+  maintenancePercent: 1,
+  appreciationPercent: 3,
+  closingPercent: 2.5,
+  sellingPercent: 6,
+  horizonYears: 5,
+} as const;
+
+const statePages = new Map(STATE_MORTGAGE_PAGES.map((page) => [page.code, page]));
+
+const worked = WORKED_STATES.map((code) => {
+  const state = STATES[code];
+  const page = statePages.get(code);
+  if (!state || !page) {
+    throw new Error(`no state page for ${code}`);
+  }
+  const result = compareRentAndBuy({
+    homePrice: EXAMPLE.homePrice,
+    downPaymentPercent: EXAMPLE.downPercent,
+    mortgageRatePercent: EXAMPLE.ratePercent,
+    mortgageTermYears: EXAMPLE.termYears,
+    monthlyRent: EXAMPLE.monthlyRent,
+    annualPropertyTaxPercent: state.propertyTaxRate,
+    annualInsurance: EXAMPLE.insuranceAnnual,
+    monthlyHoa: EXAMPLE.monthlyHoa,
+    annualMaintenancePercent: EXAMPLE.maintenancePercent,
+    annualAppreciationPercent: EXAMPLE.appreciationPercent,
+    sellingCostPercent: EXAMPLE.sellingPercent,
+    closingCostPercent: EXAMPLE.closingPercent,
+    rentersInsuranceMonthly: EXAMPLE.rentersInsuranceMonthly,
+    horizonYears: EXAMPLE.horizonYears,
+    startDate: new Date('2027-01-01T00:00:00Z'),
+  });
+  return {
+    name: page.name,
+    path: stateMortgagePath(page),
+    rateLabel: state.propertyTaxRate.toFixed(2),
+    taxMonthly: (EXAMPLE.homePrice * state.propertyTaxRate) / 100 / 12,
+    ownershipMonthly: result.monthlyOwnership,
+    crossover: result.breakEvenMonth,
+  };
+});
+
+/** The two ends of the four rates, used to size the effect of the tax. */
+const widest = worked.reduce((widestRow, row) =>
+  row.taxMonthly > widestRow.taxMonthly ? row : widestRow,
+);
+const narrowest = worked.reduce((narrowestRow, row) =>
+  row.taxMonthly < narrowestRow.taxMonthly ? row : narrowestRow,
+);
+const taxGap = widest.taxMonthly - narrowest.taxMonthly;
+---
+
+<section class="section-sm">
+  <h2>Rent vs buy by location: the three numbers a city changes</h2>
+  <div class="prose" style="margin-top: var(--space-4);">
+    <p>
+      The arithmetic on this page is the same in every city: two ledgers run
+      side by side, one for the rent and one for the ownership, and the month
+      where the second falls below the first. What a place changes is the
+      three numbers that go into those ledgers — the property tax rate, the
+      mortgage rate and the rent.
+    </p>
+    <p>
+      The property tax rate is the one of the three the page can fill in. When
+      the network can work out which state the request came from, the field
+      is filled with that state's average effective property tax rate: the
+      tax actually paid as a share of home value across the state, published
+      by the Tax Foundation for 2026 from the American Community Survey 2024
+      five-year estimate. The field stays editable, because property tax is
+      set by the county, the city and the school district, and the rate in
+      one jurisdiction is usually different from the rate in the next.
+    </p>
+    <p>
+      The mortgage rate is local too, and this page quotes none. The form
+      starts at {EXAMPLE.ratePercent}% for a {EXAMPLE.termYears}-year fixed
+      loan, which is the figure the worked example below uses. The rate a
+      lender quotes depends on the borrower's credit, the size of the loan
+      and the market on the day, and the number that belongs in the field is
+      the one on a Loan Estimate.
+    </p>
+    <p>
+      The rent is the input no published table can fill in: it is what the
+      same kind of home costs to rent in that place, and what a lease there
+      actually includes. Everything else on this page is a rate that can be
+      read from a table, so the location enters the comparison through those
+      three numbers and nothing else.
+    </p>
+  </div>
+
+  <h3 style="margin-top: var(--space-8);">The same comparison in four states</h3>
+  <div class="prose" style="margin-top: var(--space-4);">
+    <p>
+      Every input below is the one the form opens with: a
+      {' '}{formatCurrency(EXAMPLE.homePrice, 0)} home, {EXAMPLE.downPercent}% down,
+      a {EXAMPLE.ratePercent}% rate for {EXAMPLE.termYears} years,
+      {' '}{formatCurrency(EXAMPLE.monthlyRent, 0)} a month in rent,
+      {' '}{formatCurrency(EXAMPLE.insuranceAnnual, 0)} a year of home insurance,
+      no HOA, a {EXAMPLE.maintenancePercent}% maintenance allowance and a
+      {' '}{EXAMPLE.horizonYears}-year comparison. The only thing that changes from
+      row to row is the property tax rate the state carries.
+    </p>
+  </div>
+  <div class="table-wrap" style="margin-top: var(--space-5);">
+    <table class="table">
+      <caption
+        class="text-sm text-muted"
+        style="caption-side: bottom; text-align: left; padding-top: var(--space-3);"
+      >
+        The same comparison in four states. The monthly cost of owning is the
+        mortgage payment, the property tax, the insurance and the maintenance
+        allowance. The crossover is the first month where the net cost of
+        owning falls below the rent paid over the same period.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Property tax rate</th>
+          <th scope="col">Tax a month</th>
+          <th scope="col">Owning a month</th>
+          <th scope="col">Crossover</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          worked.map((row) => (
+            <tr>
+              <td>
+                <a href={row.path}>{row.name}</a>
+              </td>
+              <td>{row.rateLabel}%</td>
+              <td>{formatCurrency(row.taxMonthly, 0)}</td>
+              <td>{formatCurrency(row.ownershipMonthly, 0)}</td>
+              <td>
+                {row.crossover === null
+                  ? `Not within ${EXAMPLE.horizonYears} years`
+                  : `Month ${row.crossover}`}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="prose" style="margin-top: var(--space-5);">
+    <p>
+      The gap between {narrowest.name} and {widest.name} is
+      {' '}{formatCurrency(taxGap, 0)} a month on the same house, and that is the
+      whole of what a location changes here: the rest is arithmetic. It is
+      enough to move the crossover out of the {EXAMPLE.horizonYears}-year
+      window altogether.
+    </p>
+    <p>
+      Each state name in the table links to its own page under the mortgage
+      calculator, which opens with that state's average property tax rate
+      filled in and works the payment out at five home prices. The general
+      <a href="/tools/mortgage-payment/">mortgage payment calculator</a>
+      lists all of them.
+    </p>
+  </div>
+</section>

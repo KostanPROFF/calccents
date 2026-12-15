@@ -1,0 +1,179 @@
+---
+/**
+ * The worked payment tables on the mortgage calculator page.
+ *
+ * The search this page answers is a question about a number: what is the
+ * monthly payment on a home at this price, at this rate. A calculator
+ * answers it for one set of inputs at a time, so the page also prints the
+ * answer for a grid of them — the price against the rate, and the four
+ * parts the payment is made of.
+ *
+ * Every figure is worked out at build time by `src/lib/calc/mortgage.ts`,
+ * the same code the calculator runs in the browser, so the table and the
+ * calculator cannot disagree.
+ */
+import { buildAmortization } from '../../lib/calc/mortgage.ts';
+import { formatCurrency } from '../../lib/calc/money.ts';
+
+/** The prices the grid covers. */
+const PRICES = [250_000, 350_000, 450_000, 600_000, 800_000] as const;
+
+/** The rates the grid covers. */
+const RATES = [5.5, 6.0, 6.5, 7.0, 7.5] as const;
+
+/**
+ * The assumptions the grid holds still.
+ *
+ * They are the form's own starting values, so the corner of the table the
+ * reader lands on is the figure the calculator shows before anything is
+ * typed.
+ */
+const EXAMPLE = {
+  downPercent: 20,
+  termYears: 30,
+  homePrice: 450_000,
+  ratePercent: 6.5,
+  propertyTaxPercent: 1.1,
+  insuranceAnnual: 1_800,
+  hoaMonthly: 0,
+  startDate: new Date('2027-01-01T00:00:00Z'),
+} as const;
+
+/** The monthly principal and interest at each price and rate. */
+const grid = PRICES.map((homePrice) => ({
+  homePrice,
+  payments: RATES.map((rate) => {
+    const result = buildAmortization({
+      principal: homePrice * (1 - EXAMPLE.downPercent / 100),
+      annualRatePercent: rate,
+      termYears: EXAMPLE.termYears,
+      propertyTaxAnnual: 0,
+      homeownersInsuranceAnnual: 0,
+      hoaMonthly: 0,
+      extraMonthlyPayment: 0,
+      startDate: EXAMPLE.startDate,
+    });
+    return result.monthlyPrincipalAndInterest;
+  }),
+}));
+
+/** The four parts of the payment, at the form's own starting values. */
+const loan = EXAMPLE.homePrice * (1 - EXAMPLE.downPercent / 100);
+const propertyTaxAnnual = EXAMPLE.homePrice * (EXAMPLE.propertyTaxPercent / 100);
+const worked = buildAmortization({
+  principal: loan,
+  annualRatePercent: EXAMPLE.ratePercent,
+  termYears: EXAMPLE.termYears,
+  propertyTaxAnnual,
+  homeownersInsuranceAnnual: EXAMPLE.insuranceAnnual,
+  hoaMonthly: EXAMPLE.hoaMonthly,
+  extraMonthlyPayment: 0,
+  startDate: EXAMPLE.startDate,
+});
+
+const parts = [
+  { label: 'Principal and interest', value: worked.monthlyPrincipalAndInterest },
+  { label: 'Property tax', value: propertyTaxAnnual / 12 },
+  { label: 'Home insurance', value: EXAMPLE.insuranceAnnual / 12 },
+  { label: 'HOA', value: EXAMPLE.hoaMonthly },
+];
+---
+
+<section class="section-sm">
+  <h2>The monthly payment at a range of prices and rates</h2>
+  <div class="prose" style="margin-top: var(--space-4);">
+    <p>
+      The payment on a given price is one formula with two inputs in it, so
+      the table below holds everything else still: {EXAMPLE.downPercent}% down,
+      a {EXAMPLE.termYears}-year fixed loan, and principal and interest only.
+      Property tax, insurance and any HOA fee are added on top of that
+      figure, and the calculator above shows them one by one.
+    </p>
+  </div>
+  <div class="table-wrap" style="margin-top: var(--space-5);">
+    <table class="table">
+      <caption
+        class="text-sm text-muted"
+        style="caption-side: bottom; text-align: left; padding-top: var(--space-3);"
+      >
+        The monthly principal and interest on a {EXAMPLE.termYears}-year fixed
+        loan with {EXAMPLE.downPercent}% down. Property tax, insurance and HOA
+        are not in these figures.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Home price</th>
+          {RATES.map((rate) => <th scope="col">{rate.toFixed(1)}%</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          grid.map((row) => (
+            <tr>
+              <td>{formatCurrency(row.homePrice, 0)}</td>
+              {row.payments.map((payment) => (
+                <td>{formatCurrency(payment, 0)}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top: var(--space-8);">What the monthly payment is made of</h3>
+  <div class="prose" style="margin-top: var(--space-4);">
+    <p>
+      The figure the form opens with is a {formatCurrency(EXAMPLE.homePrice, 0)} home
+      with {EXAMPLE.downPercent}% down, a {EXAMPLE.ratePercent}% rate for
+      {' '}{EXAMPLE.termYears} years, {EXAMPLE.propertyTaxPercent}% property tax and
+      {' '}{formatCurrency(EXAMPLE.insuranceAnnual, 0)} a year of home insurance.
+      That breaks down into the four parts below, and the tax is the one that
+      moves from state to state.
+    </p>
+  </div>
+  <div class="table-wrap" style="margin-top: var(--space-5);">
+    <table class="table">
+      <caption
+        class="text-sm text-muted"
+        style="caption-side: bottom; text-align: left; padding-top: var(--space-3);"
+      >
+        The monthly payment at the calculator's own starting values.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Part</th>
+          <th scope="col">A month</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          parts.map((part) => (
+            <tr>
+              <td>{part.label}</td>
+              <td>{formatCurrency(part.value, 0)}</td>
+            </tr>
+          ))
+        }
+        <tr>
+          <td>Total monthly payment</td>
+          <td>{formatCurrency(worked.monthlyPiti, 0)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose" style="margin-top: var(--space-5);">
+    <p>
+      Over those {EXAMPLE.termYears} years the payment covers
+      {' '}{formatCurrency(worked.totalInterest, 0)} of interest on top of the
+      {' '}{formatCurrency(loan, 0)} borrowed. Property tax, insurance and the HOA
+      fee carry on after the loan is paid off; the interest does not.
+    </p>
+    <p>
+      Every state has a page of its own with that state's average property
+      tax rate filled in and the payment worked out at five home prices: the
+      <a href="/tools/mortgage-payment/">mortgage payment calculator</a>
+      lists all of them.
+    </p>
+  </div>
+</section>
