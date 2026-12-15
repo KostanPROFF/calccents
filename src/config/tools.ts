@@ -56,11 +56,13 @@ export interface ToolDefinition {
  *
  * The dates are per tool, not per site: the three pay and tax calculators
  * were built against the 2026 tax figures and checked on the day those
- * figures were read, while the three older ones were checked earlier.
+ * figures were read, the two home calculators were re-checked on the day
+ * their worked examples were added and every figure in them was run through
+ * an independent calculation, and the others keep the day they were checked.
  */
 const META: Record<ToolSlug, { group: ToolGroup; reviewedOn: Date }> = {
-  'mortgage-payment': { group: 'home', reviewedOn: new Date('2026-10-20T00:00:00Z') },
-  'rent-vs-buy': { group: 'home', reviewedOn: new Date('2026-10-20T00:00:00Z') },
+  'mortgage-payment': { group: 'home', reviewedOn: new Date('2026-12-15T00:00:00Z') },
+  'rent-vs-buy': { group: 'home', reviewedOn: new Date('2026-12-15T00:00:00Z') },
   'compound-interest': { group: 'investing', reviewedOn: new Date('2026-10-20T00:00:00Z') },
   'net-pay': { group: 'pay', reviewedOn: new Date('2026-10-23T00:00:00Z') },
   'income-tax': { group: 'pay', reviewedOn: new Date('2026-10-23T00:00:00Z') },
