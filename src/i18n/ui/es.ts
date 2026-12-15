@@ -199,7 +199,7 @@ export const es = {
   toolsIndex: {
     title: 'Calculadoras financieras gratuitas',
     description:
-      'Seis calculadoras gratuitas: pago de hipoteca, alquilar o comprar, interés compuesto, sueldo neto, impuesto federal sobre la renta y pago de deudas. Cada una muestra su fórmula.',
+      'Seis calculadoras gratuitas: hipoteca, alquilar o comprar, interés compuesto, sueldo neto, impuesto sobre la renta y deudas. Cada una muestra su fórmula.',
     heading: 'Calculadoras financieras gratuitas',
     lede: 'Cada calculadora muestra la fórmula que usa, enumera los supuestos que hay detrás del resultado y dice con claridad lo que no hace. Ningún resultado pide una dirección de correo ni una cuenta.',
     whatTheseAre: 'Qué son estas herramientas',
@@ -212,7 +212,7 @@ export const es = {
   guidesIndex: {
     title: 'Guías',
     description:
-      '{guides} sobre la aritmética de la hipoteca, el alquiler frente a la compra, el interés compuesto, el sueldo, el impuesto sobre la renta y las deudas, cada una con su fórmula, sus supuestos y sus fuentes.',
+      '{guides} sobre hipotecas, alquilar o comprar, interés compuesto, sueldo, impuesto sobre la renta y deudas, cada una con su fórmula, sus supuestos y sus fuentes.',
     heading: 'Guías',
     lede: 'Explicaciones a fondo de la aritmética y de los supuestos que hay detrás de las calculadoras. Cada guía muestra la fórmula, enlaza con las fuentes primarias e incluye una fecha de revisión.',
     missingHeading: '¿Falta algo?',
@@ -604,7 +604,7 @@ export const es = {
       name: 'Calculadora de pago de hipoteca',
       title: 'Calculadora de pago de hipoteca con amortización',
       description:
-        'Calcula tu pago mensual de hipoteca, el coste total PITI y el cuadro completo de amortización. Mira cada dólar de intereses y cómo los pagos adicionales adelantan la fecha de cancelación.',
+        'Calcula tu pago mensual de hipoteca, el coste PITI y el cuadro de amortización. Mira cada dólar de intereses y cuánto adelantan los pagos extra.',
       short: 'Capital e intereses mensuales, el pago completo con impuestos y seguro (PITI), cuadro de amortización y el efecto de los pagos adicionales.',
       category: 'Vivienda',
       methodNote:
@@ -727,7 +727,7 @@ export const es = {
       name: 'Calculadora de alquiler o compra',
       title: 'Calculadora de alquiler o compra: compara el coste real',
       description:
-        'Compara el alquiler y la propiedad con los números: coste mensual, desembolso inicial, patrimonio y el mes en que se cruzan los dos caminos. Sin veredicto, solo la aritmética.',
+        'Compara alquilar y comprar con números: coste mensual, desembolso inicial, patrimonio y el mes en que se cruzan los dos caminos. Sin veredicto.',
       short: 'Coste mensual, desembolso inicial, acumulación de patrimonio y mes de equilibrio.',
       category: 'Vivienda',
       methodNote:
@@ -875,9 +875,9 @@ export const es = {
 
     'compound-interest': {
       name: 'Calculadora de interés compuesto',
-      title: 'Calculadora de interés compuesto con aportaciones mensuales',
+      title: 'Calculadora de interés compuesto con aportes mensuales',
       description:
-        'Proyecta un saldo con aportaciones periódicas, elige la frecuencia de capitalización y mira el resultado en dólares de hoy tras la inflación. Fórmulas a la vista.',
+        'Proyecta un saldo con aportaciones periódicas, elige la capitalización y mira el resultado en dólares de hoy tras la inflación. Fórmulas a la vista.',
       short: 'Saldo, aportaciones, intereses ganados y valor ajustado por la inflación.',
       category: 'Inversión',
       methodNote:
@@ -1011,7 +1011,7 @@ export const es = {
       name: 'Calculadora de salario neto',
       title: 'Calculadora de salario neto para el ejercicio fiscal 2026',
       description:
-        'Calcula lo que queda de un salario después del impuesto federal sobre la renta, el Social Security, el Medicare y el impuesto estatal, para cualquier periodo de pago, con cada deducción a la vista.',
+        'Calcula cuánto queda del sueldo tras el impuesto federal, Social Security, Medicare y el impuesto estatal, para cualquier periodo de pago.',
       short: 'Lo que queda de un salario tras el impuesto federal, las cargas sociales y el impuesto estatal.',
       category: 'Nómina',
       methodNote:
@@ -1157,9 +1157,9 @@ export const es = {
 
     'income-tax': {
       name: 'Calculadora del impuesto federal sobre la renta',
-      title: 'Calculadora del impuesto federal sobre la renta para el ejercicio fiscal 2026',
+      title: 'Calculadora del impuesto federal sobre la renta 2026',
       description:
-        'Calcula el impuesto federal sobre la renta de 2026 de un año de ingresos, con el impuesto estatal calculado a partir de los brackets de ese propio estado, el estado civil, la deducción y las tasas efectiva y marginal, uno al lado del otro.',
+        'Calcula el impuesto federal sobre la renta de 2026 con el impuesto de tu estado, el estado civil y la deducción, y ve las tasas efectiva y marginal juntas.',
       short:
         'Impuesto federal y estatal sobre la renta de un año de ingresos, con ambas tasas a la vista.',
       category: 'Impuestos',
@@ -1310,9 +1310,9 @@ export const es = {
 
     'debt-payoff': {
       name: 'Calculadora de amortización de deudas',
-      title: 'Calculadora de amortización de deudas: Avalancha y bola de nieve',
+      title: 'Calculadora de pago de deudas: avalancha y bola de nieve',
       description:
-        'Compara la amortización de varias deudas a la vez: solo los pagos mínimos, el orden Avalancha y el orden bola de nieve, con los meses hasta quedar libre de deudas y el interés ahorrado.',
+        'Compara cómo pagar varias deudas a la vez: solo mínimos, avalancha o bola de nieve, con los meses hasta quedar libre de deudas y el interés ahorrado.',
       short: 'Amortiza varias deudas a la vez y compara el orden.',
       category: 'Deuda',
       methodNote:

@@ -222,7 +222,7 @@ export const tl = {
   toolsIndex: {
     title: 'Mga libreng financial calculator',
     description:
-      'Anim na libreng calculator: hulog sa mortgage, upa o bili, compound interest, take-home pay, federal income tax at pagbabayad ng utang. Ipinapakita ng bawat isa ang formula nito.',
+      'Anim na libreng calculator: mortgage, upa o bili, compound interest, take-home pay, federal income tax at utang. Ipinapakita ng bawat isa ang formula nito.',
     heading: 'Mga libreng financial calculator',
     lede: 'Ipinapakita ng bawat calculator ang formula na ginagamit nito, nakalista ang mga assumption sa likod ng resulta, at malinaw na sinasabi kung ano ang hindi nito ginagawa. Walang resultang humihingi ng email address o ng account.',
     whatTheseAre: 'Ano ang mga tool na ito',
@@ -567,7 +567,7 @@ export const tl = {
   terms: {
     title: 'Mga tuntunin',
     description:
-      'Ang mga tuntunin kung saan inilalathala ang site na ito, ang saklaw at hindi saklaw ng mga calculator nito, at ang mga limitasyon ng kung ano ang maaari nitong ipangako.',
+      'Ang mga tuntunin kung saan inilalathala ang site na ito, ang saklaw at hindi saklaw ng mga calculator nito, at ang hangganan ng maaari nitong ipangako.',
     heading: 'Mga tuntunin ng paggamit',
     lede: 'Malinaw na tuntunin para sa isang site na naglalathala ng kalkulasyon sa halip na mga rekomendasyon.',
     providesHeading: 'Ang ibinibigay ng site na ito',
@@ -632,7 +632,7 @@ export const tl = {
       name: 'Calculator ng Pagbayad ng Mortgage',
       title: 'Calculator ng Pagbayad ng Mortgage na may Amortization',
       description:
-        'Kalkulahin ang iyong buwanang pagbayad ng mortgage, kabuuang PITI na gastos, at buong amortization schedule. Tingnan ang bawat dolyar ng interest at kung paano binabago ng karagdagang bayad ang petsa ng pagkabayad ng loan.',
+        'Kalkulahin ang buwanang bayad sa mortgage, ang kabuuang PITI at amortization schedule. Tingnan ang bawat dolyar ng interes at epekto ng dagdag na bayad.',
       short: 'Buwanang principal at interes, ang buong bayad kasama ang tax at insurance (PITI), iskedyul ng amortisasyon at epekto ng karagdagang bayad.',
       category: 'Bahay',
       methodNote:
@@ -755,7 +755,7 @@ export const tl = {
       name: 'Calculator ng Pag-upa o Pagbili',
       title: 'Rent vs Buy Calculator: Ihambing ang tunay na gastos',
       description:
-        'Ihambing ang pag-upa at pagbili batay sa mga numero: buwanang gastos, unang bayad, equity at ang buwan kung kailan nagtatagpo ang dalawang landas. Walang payo, aritmetika lang ito.',
+        'Ihambing ang pag-upa at pagbili sa mga numero: buwanang gastos, unang bayad, equity at ang buwan kung kailan nagtatagpo ang dalawang landas. Walang hatol.',
       short: 'Buwanang gastos, unang bayad, pagtatipon ng equity at ang crossover month.',
       category: 'Bahay',
       methodNote:
@@ -903,9 +903,9 @@ export const tl = {
 
     'compound-interest': {
       name: 'Calculator ng Compound Interest',
-      title: 'Calculator ng Compound Interest na may Buwanang Kontribusyon',
+      title: 'Compound Interest Calculator na may Buwanang Kontribusyon',
       description:
-        "Tantiyahin ang magiging balanse na may regular na kontribusyon, piliin ang dalas ng pag-compound, at tingnan ang resulta sa dolyar ngayon pagkatapos ng inflation. Ipinapakita ang mga formula.",
+        "Tantiyahin ang balanse na may regular na kontribusyon, piliin ang dalas ng pag-compound at tingnan ang resulta sa dolyar ngayon pagkatapos ng inflation.",
       short: 'Balanse, kontribusyon, kinitang interes at halagang naka-adjust sa inflation.',
       category: 'Pamumuhunan',
       methodNote:
@@ -1038,7 +1038,7 @@ export const tl = {
       name: 'Calculator ng Take-Home Pay',
       title: 'Take-Home Pay Calculator para sa 2026 Tax Year',
       description:
-        'Kalkulahin kung magkano ang natitira sa sahod pagkatapos ng federal income tax, Social Security, Medicare at state tax, para sa kahit anong panahon ng sahod, at ipakita ang bawat deduction.',
+        'Kalkulahin kung magkano ang natitira sa sahod pagkatapos ng federal income tax, Social Security, Medicare at state tax, para sa anumang panahon ng sahod.',
       short: 'Ang natitira sa sahod pagkatapos ng pederal na buwis, payroll tax, at buwis sa estado.',
       category: 'Sahod',
       methodNote:
@@ -1189,7 +1189,7 @@ export const tl = {
       name: 'Calculator ng Federal Income Tax',
       title: 'Federal Income Tax Calculator para sa 2026 Tax Year',
       description:
-        'Kalkulahin ang 2026 federal income tax sa isang taon ng kita, kasama ang state tax na nakalkula mula sa sariling brackets ng estadong iyon, filing status, deduction, at ang effective at marginal rates na magkasama sa isang display.',
+        'Kalkulahin ang 2026 federal income tax kasama ang state tax ng iyong estado, filing status at deduction, at ang effective at marginal rates nang magkatabi.',
       short: 'Federal at state income tax sa isang taon ng kita, kasama ang dalawang rate.',
       category: 'Sahod',
       methodNote:
@@ -1344,7 +1344,7 @@ export const tl = {
       name: 'Calculator ng Pagbabayad ng Utang',
       title: 'Debt Payoff Calculator: Avalanche at Snowball',
       description:
-        'Ihambing ang pagbabayad ng ilang utang nang sabay: minimum lamang, avalanche order at snowball order, kasama ang mga buwan bago maging debt-free at ang interes na matitipid.',
+        'Ihambing ang pagbabayad ng ilang utang nang sabay: minimum lang, avalanche o snowball, kasama ang mga buwan bago maging debt-free at ang matitipid na interes.',
       short: 'Bayaran ang ilang utang nang sabay at ihambing ang pagkakasunod-sunod.',
       category: 'Utang',
       methodNote:
