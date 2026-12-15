@@ -41,6 +41,17 @@ export const SITE = {
     name: REVIEWER.name,
     links: REVIEWER.links,
   },
+  /**
+   * The profiles of the site itself, as opposed to the people behind it.
+   *
+   * They go into the `sameAs` of the organization, which is how a search
+   * engine ties the site to the same publisher elsewhere. Only profiles that
+   * exist and that the site controls belong here.
+   */
+  profiles: [
+    'https://www.linkedin.com/company/calccents/',
+    'https://www.crunchbase.com/organization/calccents',
+  ] as readonly string[],
   /** The public repository, mentioned on the about and editorial pages. */
   repository: 'https://github.com/KostanPROFF/calccents',
   /**
@@ -81,6 +92,16 @@ export const SITE = {
    */
   cloudflareBeaconToken: 'd7eea760851f48348f05f7a316598dc0',
 } as const;
+
+/**
+ * The link preview card, rendered from scripts/og-image.html.
+ *
+ * Social apps cache the image by its address, so the version goes up each
+ * time the card is redrawn; otherwise links shared before keep the old card.
+ * The guides use the same card as the image of their Article structured data.
+ */
+const OG_IMAGE_VERSION = 2;
+export const OG_IMAGE_PATH = `/og-image.png?v=${OG_IMAGE_VERSION}`;
 
 export type NavItem = { href: string; label: string };
 
