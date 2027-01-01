@@ -26,6 +26,16 @@ export const TOOL_GLYPHS: Record<ToolSlug, Glyph> = {
     to: '#6fc8ff',
     paths: ['M3 10.5 12 3l9 7.5', 'M5.5 9v11h13V9', 'M10 20v-5.5h4V20'],
   },
+  'amortization-calculator': {
+    from: '#8fa8ff',
+    to: '#5ce0d0',
+    paths: [
+      'M4 20h16',
+      'M4 20V6',
+      'M7.5 15.5 12 12l3 2 4.5-6',
+      'M19.5 8v3h-3',
+    ],
+  },
   'rent-vs-buy': {
     from: '#4fd8f0',
     to: '#5cf2c0',
@@ -61,6 +71,25 @@ export const TOOL_GLYPHS: Record<ToolSlug, Glyph> = {
       'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
       'M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z',
       'M12 12h.01',
+    ],
+  },
+  'debt-snowball': {
+    from: '#ffc46b',
+    to: '#ff9a5c',
+    paths: [
+      'M12 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
+      'M10.5 8.5 6 12l1.5 2 2-1v6',
+      'M14 10.5 18 14l-1.8 1.8',
+      'M9 19.5h6',
+    ],
+  },
+  'debt-avalanche': {
+    from: '#ff9f6b',
+    to: '#ff5f7a',
+    paths: [
+      'M3 17h18',
+      'M5 17 10.5 8l3.5 4 5-8',
+      'M15 4h4v4',
     ],
   },
 };

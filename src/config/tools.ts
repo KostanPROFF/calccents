@@ -15,11 +15,14 @@ import type { Locale } from '../i18n/locales.ts';
 
 export const TOOL_SLUGS = [
   'mortgage-payment',
+  'amortization-calculator',
   'rent-vs-buy',
   'compound-interest',
   'net-pay',
   'income-tax',
   'debt-payoff',
+  'debt-snowball',
+  'debt-avalanche',
 ] as const;
 
 export type ToolSlug = (typeof TOOL_SLUGS)[number];
@@ -62,12 +65,41 @@ export interface ToolDefinition {
  */
 const META: Record<ToolSlug, { group: ToolGroup; reviewedOn: Date }> = {
   'mortgage-payment': { group: 'home', reviewedOn: new Date('2026-12-15T00:00:00Z') },
+  'amortization-calculator': { group: 'home', reviewedOn: new Date('2027-01-01T00:00:00Z') },
   'rent-vs-buy': { group: 'home', reviewedOn: new Date('2026-12-15T00:00:00Z') },
   'compound-interest': { group: 'investing', reviewedOn: new Date('2026-10-20T00:00:00Z') },
   'net-pay': { group: 'pay', reviewedOn: new Date('2026-10-23T00:00:00Z') },
   'income-tax': { group: 'pay', reviewedOn: new Date('2026-10-23T00:00:00Z') },
   'debt-payoff': { group: 'debt', reviewedOn: new Date('2026-10-23T00:00:00Z') },
+  'debt-snowball': { group: 'debt', reviewedOn: new Date('2027-01-01T00:00:00Z') },
+  'debt-avalanche': { group: 'debt', reviewedOn: new Date('2027-01-01T00:00:00Z') },
 };
+
+/**
+ * The calculators a page points at.
+ *
+ * The three debt pages answer the same question from different ends: the
+ * payoff calculator compares the two orders, and each of the two order
+ * pages works one of them through. The amortization page and the mortgage
+ * payment calculator read the same schedule, one as a payment with tax and
+ * insurance and one as the loan on its own.
+ *
+ * The links are declared here rather than written into a page so that the
+ * same list serves every language, and so a calculator that is added later
+ * is linked from the pages that already cover the same ground.
+ */
+export const RELATED_TOOLS: Partial<Record<ToolSlug, readonly ToolSlug[]>> = {
+  'mortgage-payment': ['amortization-calculator'],
+  'amortization-calculator': ['mortgage-payment'],
+  'debt-payoff': ['debt-snowball', 'debt-avalanche'],
+  'debt-snowball': ['debt-avalanche', 'debt-payoff'],
+  'debt-avalanche': ['debt-snowball', 'debt-payoff'],
+};
+
+/** The calculators this one points at, in the order they are shown. */
+export function relatedToolsFor(slug: ToolSlug): readonly ToolSlug[] {
+  return RELATED_TOOLS[slug] ?? [];
+}
 
 /**
  * The glyph that marks a calculator on a card.
@@ -160,6 +192,21 @@ const AGENT: Record<ToolSlug, { name: string; description: string }> = {
     name: 'plan_debt_payoff',
     description:
       'Builds a month-by-month payoff schedule for several debts under the avalanche and snowball orders from each balance, interest rate and minimum payment plus an extra monthly payment, and reports the payoff date and total interest of each order.',
+  },
+  'debt-snowball': {
+    name: 'plan_debt_snowball',
+    description:
+      'Builds a month-by-month payoff schedule for several debts under the snowball order, which sends every spare dollar to the smallest balance first, from each balance, interest rate and minimum payment plus an extra monthly payment, and reports the months to debt-free and the total interest.',
+  },
+  'debt-avalanche': {
+    name: 'plan_debt_avalanche',
+    description:
+      'Builds a month-by-month payoff schedule for several debts under the avalanche order, which sends every spare dollar to the highest interest rate first, from each balance, interest rate and minimum payment plus an extra monthly payment, and reports the months to debt-free and the total interest.',
+  },
+  'amortization-calculator': {
+    name: 'build_amortization_schedule',
+    description:
+      'Builds the amortization schedule of a fixed-rate loan from the loan amount, the annual interest rate, the term in years and an optional extra monthly principal payment, and reports the monthly payment, the total interest and the principal, interest and remaining balance of every year.',
   },
 };
 

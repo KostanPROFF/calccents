@@ -44,11 +44,14 @@ export const tl = {
     siteHeading: 'Website',
     calculators: {
       'mortgage-payment': 'Bayad sa mortgage',
+      'amortization-calculator': 'Iskedyul ng amortisasyon',
       'rent-vs-buy': 'Upa o pagbili',
       'compound-interest': 'Compound interest',
       'net-pay': 'Netong sahod',
       'income-tax': 'Pederal na buwis sa kita',
       'debt-payoff': 'Pagbabayad ng utang',
+      'debt-snowball': 'Snowball',
+      'debt-avalanche': 'Avalanche',
     },
     links: {
       guides: 'Mga gabay',
@@ -87,6 +90,7 @@ export const tl = {
     sourcesNote: 'Ito ang mga pangunahing pinagmulan ng mga datos at paraang ginamit sa gabay na ito.',
     calculatorsBehindThisGuide: 'Mga calculator sa likod ng gabay na ito',
     relatedGuides: 'Iba pang gabay sa paksang ito',
+    relatedCalculators: 'Mga kaugnay na kalkulador',
     published: 'Nailathala',
     lastReviewed: 'Huling sinuri',
     reviewedBy: 'Sinuri ni',
@@ -197,6 +201,9 @@ export const tl = {
     netPay: 'Isang bar ng gross pay na nahati sa take-home pay at mga deductions na kinuha rito',
     incomeTax: 'Isang stack ng mga bracket ng buwis, mas malaki ang bawat isa kaysa sa nasa ibaba',
     debtPayoff: 'Dalawang set ng mga bar, isa para sa bawat pagkakasunod-sunod ng pagbabayad ng mga utang',
+    amortizationSchedule: 'Balanse ng loan na bumababa sa paglipas ng panahon, kasama ang interes at prinsipal',
+    debtSnowball: 'Apat na balanse sa isang hanay, ang pinakamaliit ang unang tinutukoy',
+    debtAvalanche: 'Apat na balanse sa isang hanay, ang pinakamahal ang unang tinutukoy',
   },
 
   heroVisual: {
@@ -1452,6 +1459,290 @@ export const tl = {
         {
           slug: 'debt-payoff-calculator-explained',
           title: 'Paano gumagana ang pagbabayad ng ilang utang',
+        },
+      ],
+    },
+
+    'debt-snowball': {
+      name: 'Kalkulador ng Snowball sa Utang',
+      title: 'Kalkulador ng snowball: mas maliit na balanse muna',
+      description:
+        'Kalkulador ng snowball sa utang: bawat sobrang piso ay napupunta sa pinakamaliit na balanse muna, kasama ang mga buwan hanggang mabayaran ang lahat at ang interes.',
+      short: 'Bayaran muna ang pinakamaliit na balanse, kasama ang mga buwan hanggang wala nang utang.',
+      category: 'Utang',
+      methodNote:
+        'Ang modelo ay ang buwan-buwang simulation na gamit ng site sa bawat pagkakasunod-sunod ng bayad. Ang snowball ay isa sa dalawang order; pinapatakbo ng kalkulador ng pagbabayad ng utang ang parehong mga utang sa dalawa.',
+      fields: {
+        debtName: 'Utang',
+        balance: 'Balanse',
+        rate: 'Rate ng interes',
+        minimum: 'Minimum na bayad',
+        addDebt: 'Magdagdag ng utang',
+        removeDebt: 'Alisin ang utang na ito',
+        extraPayment: 'Karagdagang bayad kada buwan',
+        extraPaymentHint: 'sa ibabaw ng bawat minimum na bayad',
+      },
+      result: {
+        headlineLabel: 'Natipid na interes kumpara sa minimum lamang',
+        monthsToFree: 'Mga buwan hanggang maging debt-free',
+        totalInterest: 'Kabuuang interes',
+        totalPaid: 'Kabuuang bayad',
+        minimumOnly: 'Minimum lamang',
+        minimumsNeverCover: 'Hindi kailanman nababayaran',
+        minimumsNeverCoverNote:
+          'Hindi bababa sa isa sa mga utang na ito ang may buwanang interes na mas malaki kaysa sa bayad, kaya lumalaki ang balanse nito sa halip na lumiit. Ang isang takbo na hindi kailanman nakakapagbayad ng mga utang ay walang tapos na iskedyul, kaya walang ipinapakita na buwan at walang interes: ang mga numerong iyon ay naglalarawan sa pagtatapos ng simulation at hindi sa mga utang.',
+        note: 'Ang order na snowball, sa mga utang at karagdagang bayad na inilagay mo.',
+      },
+      resultNote:
+        'Pareho ang mga utang at pareho ang karagdagang bayad sa dalawang linya. Ang tanging nagbabago ay kung saan napupunta ang sobrang pera.',
+      chart: {
+        title: 'Ang balanse sa order na snowball',
+        note: 'Hindi isinama ang takbo na hindi kailanman nakakapagbayad ng mga utang: lumalaki ang balanse nito sa halip na lumiliit. Ang linya para sa dagdag na bayad ay umaabot sa zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Snowball' },
+          { key: 'minimumOnly', label: 'Minimum lamang' },
+        ],
+      },
+      formula:
+        'interes ng buwan = balanse sa simula ng buwan × taunang rate ÷ 12; bawat bukas na utang ay kumukuha ng sariling minimum na bayad; ang natitira ay napupunta sa pinakamaliit na balanse, at pagkatapos itong mabayaran ay sa susunod',
+      method: [
+        'Ang kalkulasyon ay simulation buwan-buwan. Sa simula ng bawat buwan, sinisingil ang interes sa balanse at idinadagdag ito. Ang perang magagamit sa buwang iyon ay ang kabuuan ng lahat ng minimum na bayad at ang karagdagang bayad na inilagay sa kaliwa.',
+        'Sa snowball, ang sobrang pera ay napupunta sa utang na may pinakamaliit na balanse. Binabayaran muna ng bayad ang interes ng buwang iyon at ang natitira ang nagpapababa sa balanse. Kapag nabayaran na ang utang, ang minimum na bayad nito ay sumasama sa perang napupunta sa susunod na pinakamaliit na balanse, kaya hindi bumababa ang perang lumalabas sa account bawat buwan.',
+        'Iyan ang buong pagkakaiba nito sa order na avalanche: parehong buwanang kabuuan, ibang utang lang ang pinupuntahan. Naabot ng pinakamaliit na balanse ang zero nang mas maaga, at ang interes sa buong plano ay mas mataas kaysa sa avalanche sa parehong mga numero.',
+      ],
+      limits: [
+        'Hindi nito isinasama ang mga variable na rate. Ang credit card na may variable na rate ay nagbabago ng interes habang gumagalaw ang index, at ipinapalagay ng iskedyul na nakasulat dito na nananatiling pareho ang rate na inilagay.',
+        'Hindi nito isinasama ang mga bayarin: ang mga late fee, balance transfer fee at taunang bayarin sa card ay wala sa kabuuan.',
+        'Kada buwan nito sinisingil ang interes. Ang credit card na nagko-compound araw-araw ay may bahagyang mas malaking interes sa isang taon, at karaniwang bahagyang mas mataas ang totoong halaga sa balanse ng card kaysa sa ipinapakita rito.',
+        'Hindi nito isinasama ang pagbabago sa minimum na bayad, na kung minsan ay binabawasan ng nagpapautang kapag nahihirapan ang nangungutang at kung minsan ay itinataas kapag bumababa ang balanse.',
+      ],
+      faq: [
+        {
+          q: 'Ano ang order na snowball?',
+          a: 'Bawat utang ay kumukuha ng sariling minimum na bayad, at ang sobrang pera ay napupunta sa utang na may pinakamaliit na balanse hanggang mabayaran ito. Pagkatapos, ang minimum na bayad nito ay sumasama sa perang napupunta sa susunod na pinakamaliit na balanse.',
+        },
+        {
+          q: 'Bakit mas maagang nababayaran ng snowball ang isang utang?',
+          a: 'Dahil ang sobrang pera ay nakatuon sa balanse na pinakakonting piso ang kailangan bago mawala. Naabot ng pinakamaliit na utang ang zero sa mga unang buwan, at ang bayad na dating napupunta doon ay libre na para sa susunod.',
+        },
+        {
+          q: 'Magkano ang mas mahal ng snowball kumpara sa avalanche?',
+          a: 'Mas mataas ang kabuuang interes, sa parehong mga utang at parehong karagdagang bayad. Hinihinto muna ng sobrang pera ang pinakamaliit na balanse at hindi ang pinakamahal na utang, kaya nagpapatuloy ang mamahaling interes sa daan. Ipinapakita ng kalkulador ng pagbabayad ng utang ang pagkakaiba ng dalawang takbo sa dolyar.',
+        },
+        {
+          q: 'Paano kinakalkula ang interes dito?',
+          a: 'Sa balanse sa simula ng bawat buwan, gamit ang taunang rate na hinati sa labindalawa, at idinadagdag ito sa balanse. Pagkatapos, ang mga bayad ay napupunta muna sa interes na iyon at pagkatapos sa prinsipal.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Magtanong sa CFPB, mga tanong at sagot ng mga consumer',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Mga tool para sa credit card at gabay para sa mga consumer',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Paano gumagana ang pagbabayad ng ilang utang',
+        },
+      ],
+    },
+
+    'debt-avalanche': {
+      name: 'Kalkulador ng Avalanche sa Utang',
+      title: 'Kalkulador ng avalanche: pinakamataas na interes muna',
+      description:
+        'Kalkulador ng avalanche sa utang: bawat sobrang piso ay napupunta sa pinakamataas na rate ng interes muna, kasama ang mga buwan hanggang mabayaran ang lahat at ang natipid na interes.',
+      short: 'Bayaran muna ang pinakamataas na rate ng interes, kasama ang natipid na interes.',
+      category: 'Utang',
+      methodNote:
+        'Ang modelo ay ang buwan-buwang simulation na gamit ng site sa bawat pagkakasunod-sunod ng bayad. Ang avalanche ay isa sa dalawang order; pinapatakbo ng kalkulador ng pagbabayad ng utang ang parehong mga utang sa dalawa.',
+      fields: {
+        debtName: 'Utang',
+        balance: 'Balanse',
+        rate: 'Rate ng interes',
+        minimum: 'Minimum na bayad',
+        addDebt: 'Magdagdag ng utang',
+        removeDebt: 'Alisin ang utang na ito',
+        extraPayment: 'Karagdagang bayad kada buwan',
+        extraPaymentHint: 'sa ibabaw ng bawat minimum na bayad',
+      },
+      result: {
+        headlineLabel: 'Natipid na interes kumpara sa minimum lamang',
+        monthsToFree: 'Mga buwan hanggang maging debt-free',
+        totalInterest: 'Kabuuang interes',
+        totalPaid: 'Kabuuang bayad',
+        minimumOnly: 'Minimum lamang',
+        minimumsNeverCover: 'Hindi kailanman nababayaran',
+        minimumsNeverCoverNote:
+          'Hindi bababa sa isa sa mga utang na ito ang may buwanang interes na mas malaki kaysa sa bayad, kaya lumalaki ang balanse nito sa halip na lumiit. Ang isang takbo na hindi kailanman nakakapagbayad ng mga utang ay walang tapos na iskedyul, kaya walang ipinapakita na buwan at walang interes: ang mga numerong iyon ay naglalarawan sa pagtatapos ng simulation at hindi sa mga utang.',
+        note: 'Ang order na avalanche, sa mga utang at karagdagang bayad na inilagay mo.',
+      },
+      resultNote:
+        'Pareho ang mga utang at pareho ang karagdagang bayad sa dalawang linya. Ang tanging nagbabago ay kung saan napupunta ang sobrang pera.',
+      chart: {
+        title: 'Ang balanse sa order na avalanche',
+        note: 'Hindi isinama ang takbo na hindi kailanman nakakapagbayad ng mga utang: lumalaki ang balanse nito sa halip na lumiliit. Ang linya para sa dagdag na bayad ay umaabot sa zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Avalanche' },
+          { key: 'minimumOnly', label: 'Minimum lamang' },
+        ],
+      },
+      formula:
+        'interes ng buwan = balanse sa simula ng buwan × taunang rate ÷ 12; bawat bukas na utang ay kumukuha ng sariling minimum na bayad; ang natitira ay napupunta sa pinakamataas na rate ng interes, at pagkatapos itong mabayaran ay sa susunod',
+      method: [
+        'Ang kalkulasyon ay simulation buwan-buwan. Sa simula ng bawat buwan, sinisingil ang interes sa balanse at idinadagdag ito. Ang perang magagamit sa buwang iyon ay ang kabuuan ng lahat ng minimum na bayad at ang karagdagang bayad na inilagay sa kaliwa.',
+        'Sa avalanche, ang sobrang pera ay napupunta sa utang na may pinakamataas na rate ng interes. Binabayaran muna ng bayad ang interes ng buwang iyon at ang natitira ang nagpapababa sa balanse. Kapag nabayaran na ang utang, ang minimum na bayad nito ay sumasama sa perang napupunta sa susunod na pinakamataas na rate, kaya hindi bumababa ang perang lumalabas sa account bawat buwan.',
+        'Napili ang order na ito para ihinto muna ang pinakamahal na interes, kaya sa parehong mga utang at parehong karagdagang bayad, mas mababa ang interes ng avalanche sa dalawang order. Hindi nito naabot ang zero sa isang balanse nang kasing aga ng snowball, at ipinapakita ng kalkulador ang mga buwan sa pareho.',
+      ],
+      limits: [
+        'Hindi nito isinasama ang mga variable na rate. Ang credit card na may variable na rate ay nagbabago ng interes habang gumagalaw ang index, at ipinapalagay ng iskedyul na nakasulat dito na nananatiling pareho ang rate na inilagay.',
+        'Hindi nito isinasama ang mga bayarin: ang mga late fee, balance transfer fee at taunang bayarin sa card ay wala sa kabuuan.',
+        'Kada buwan nito sinisingil ang interes. Ang credit card na nagko-compound araw-araw ay may bahagyang mas malaking interes sa isang taon, at karaniwang bahagyang mas mataas ang totoong halaga sa balanse ng card kaysa sa ipinapakita rito.',
+        'Hindi nito isinasama ang pagbabago sa minimum na bayad, na kung minsan ay binabawasan ng nagpapautang kapag nahihirapan ang nangungutang at kung minsan ay itinataas kapag bumababa ang balanse.',
+      ],
+      faq: [
+        {
+          q: 'Ano ang order na avalanche?',
+          a: 'Bawat utang ay kumukuha ng sariling minimum na bayad, at ang sobrang pera ay napupunta sa utang na may pinakamataas na rate ng interes hanggang mabayaran ito. Pagkatapos, ang minimum na bayad nito ay sumasama sa perang napupunta sa susunod na pinakamataas na rate.',
+        },
+        {
+          q: 'Bakit mas mababa ang interes ng avalanche?',
+          a: 'Dahil ang sobrang pera ay dumadapo sa balanseng pinakamahal ang singil bawat buwan. Bawat piso ng prinsipal na inaalis sa balanseng iyon ay pumipigil sa pinakamataas na rate sa plano, kaya mas kaunti ang interes na naipon sa buong panahon ng mga utang.',
+        },
+        {
+          q: 'Magkano ang natitipid ng avalanche kumpara sa minimum lamang?',
+          a: 'Ipinapakita ng kalkulador ang pagkakaiba ng takbo ng avalanche at ng parehong mga utang na binabayaran lamang ng minimum. Halaga ito sa dolyar para sa mga numerong inilagay mo, at blangko ito kapag hindi kayang bayaran ng minimum ang mga utang.',
+        },
+        {
+          q: 'Paano kinakalkula ang interes dito?',
+          a: 'Sa balanse sa simula ng bawat buwan, gamit ang taunang rate na hinati sa labindalawa, at idinadagdag ito sa balanse. Pagkatapos, ang mga bayad ay napupunta muna sa interes na iyon at pagkatapos sa prinsipal.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Magtanong sa CFPB, mga tanong at sagot ng mga consumer',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Mga tool para sa credit card at gabay para sa mga consumer',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Paano gumagana ang pagbabayad ng ilang utang',
+        },
+      ],
+    },
+
+    'amortization-calculator': {
+      name: 'Kalkulador ng Amortisasyon',
+      title: 'Kalkulador ng amortisasyon: iskedyul ng loan kada taon',
+      description:
+        'Kalkulador ng amortisasyon: ang buwanang bayad sa isang loan na may nakapirming rate, ang kabuuang interes, at ang prinsipal, interes at natitirang balanse sa bawat taon.',
+      short: 'Ang buwanang bayad, kabuuang interes at iskedyul kada taon ng isang loan.',
+      category: 'Bahay',
+      methodNote:
+        'Ang bayad, iskedyul at epekto ng karagdagang bayad sa prinsipal ay nakasaad sa ibaba. Ang loan lang ang isinasama ng pahinang ito: wala rito ang property tax, insurance at HOA.',
+      fields: {
+        loanAmount: 'Halaga ng loan',
+        interestRate: 'Rate ng interes',
+        annualFixed: 'taunan, nakapirmi',
+        loanTerm: 'Termino ng loan',
+        extraPrincipal: 'Karagdagang bayad sa prinsipal',
+        perMonth: 'kada buwan',
+        firstPayment: 'Unang bayad',
+        month: 'buwan',
+      },
+      terms: {
+        years: (n: number) => `${n} taon`,
+      },
+      table: {
+        heading: 'Ang iskedyul, taon sa taon',
+        year: 'Taon',
+        principal: 'Prinsipal',
+        interest: 'Interes',
+        balance: 'Balanse',
+      },
+      result: {
+        headlineLabel: 'Buwanang bayad (prinsipal at interes)',
+        totalInterest: 'Kabuuang interes',
+        totalPaid: 'Kabuuang bayad',
+        paidOff: 'Bayad na ang loan',
+        note: 'Ang bayad, interes at balanse, gamit ang mga numerong inilagay mo.',
+      },
+      resultNote:
+        'Palitan ang anumang field at muling binubuo ang iskedyul habang nagta-type ka. Sa pahinang ito isinasagawa ang pagkalkula; walang ipinapadala sa kahit saan.',
+      chart: {
+        title: 'Ang balanse at ang interes, taon sa taon',
+        note: 'Bumababa ang balanse habang nababayaran ang loan, at bumababa rin ang interes na sinisingil bawat taon.',
+        xAxis: 'years',
+        series: [
+          { key: 'balance', label: 'Balanse' },
+          { key: 'interest', label: 'Interes na binayaran' },
+        ],
+      },
+      formula: 'M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)',
+      method: [
+        'Ang buwanang bayad sa iskedyul ay mula sa karaniwang pormula ng amortisasyon, ang pormulang ginagamit din ng nagpapautang:',
+        'Ang P ay ang halagang inutang, ang r ay ang taunang rate na hinati sa labindalawa, at ang n ay ang termino sa mga buwan. Mula sa isang numerong iyon, binubuo ang iskedyul buwan-buwan: sinisingil ang interes sa balanseng natitira sa simula ng buwan, at ang natitira ng bayad pagkatapos ng interes ay nagpapababa sa balanse.',
+        'Pinagsasama ng talahanayan ang mga buwan sa mga taon. Bawat hilera ay isang taon ng mga bayad: ang prinsipal na napunta sa balanse, ang interes na sinisingil, at ang balanseng natitira sa katapusan ng taon.',
+        'Ang karagdagang buwanang bayad ay napupunta sa prinsipal, kaya binabawasan nito ang balanseng pagsisingilan ng interes sa susunod na buwan. Nananatili ang bayad sa iskedyul, mas maagang matatapos ang loan, at bumababa ang kabuuang interes.',
+      ],
+      limits: [
+        'Nakapirming rate lamang ang isinasama nito. Ang loan na may variable na rate o credit line ay nagbabago ng interes habang gumagalaw ang index, at ipinapalagay ng iskedyul na ito na nananatiling pareho ang rate na inilagay.',
+        'Ang loan lang ang saklaw nito. Ang property tax, insurance sa bahay at HOA ay mga gastos sa tabi ng loan at wala sa mga numerong ito.',
+        'Hindi kasama ang mga bayarin: ang origination charge, points, closing cost at late fee ay wala sa kabuuan.',
+        'Ipinapalagay nito ang isang bayad bawat buwan na walang laktaw o atraso, at rate na hindi nagbabago bago mabayaran ang loan.',
+      ],
+      faq: [
+        {
+          q: 'Ano ang iskedyul ng amortisasyon?',
+          a: 'Ito ang loan na nakasulat bayad sa bawat bayad: magkano sa bawat bayad ang interes, magkano ang nagpapababa sa balanse, at ano ang natitira pagkatapos. Ang talahanayan sa pahinang ito ay ang parehong iskedyul na pinagsama kada taon.',
+        },
+        {
+          q: 'Paano kinakalkula ang buwanang bayad?',
+          a: 'Gamit ang karaniwang pormula ng amortisasyon: M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1), kung saan ang P ay ang halagang inutang, ang r ay ang buwanang rate at ang n ay ang bilang ng mga bayad. Pantay ang bayad; ang paghahati lang nito sa interes at prinsipal ang nagbabago.',
+        },
+        {
+          q: 'Bakit halos interes ang mga unang bayad?',
+          a: 'Dahil sinisingil ang interes sa balanseng natitira sa simula ng buwan, at sa unang taon ang balanseng iyon ay malapit sa buong loan. Kaya kinukuha ng interes ang malaking bahagi ng bayad at maliit ang prinsipal, at nagpapalitan sila sa paglipas ng termino.',
+        },
+        {
+          q: 'Magkano ang buwanang bayad sa loan na $320,000 sa 6.5% sa loob ng 30 taon?',
+          a: 'Ito ay $2,022.62 kada buwan, at ang interes sa buong panahon ng loan ay $408,140.64. Sa kabuuan, $728,140.64 ang ibinabalik para sa $320,000 na inutang.',
+        },
+        {
+          q: 'Ano ang nangyayari sa huling bayad?',
+          a: 'Ang binilog na buwanang bayad ay nag-iiwan ng ilang sentimo sa dulo ng termino, kaya inaayos ang huling bayad para magsara ang loan sa eksaktong zero. Ganito rin inaayos ng nagpapautang ang huling bayad.',
+        },
+        {
+          q: 'Ang karagdagang bayad ba ay nagpapaikli ng loan o nagpapababa ng bayad?',
+          a: 'Nagpapaikli ito ng loan. Ang sobra ay napupunta sa prinsipal, kaya mas maliit ang balanseng pagsisingilan ng interes sa susunod na buwan habang nananatiling pareho ang bayad sa iskedyul. Mas maagang matatapos ang loan at bumababa ang kabuuang interes.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Paano kalkulahin ang bayad sa mortgage',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-calculate-my-mortgage-payment-en-144/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'how-to-read-an-amortization-schedule',
+          title: 'Paano Basahin ang Iskedyul ng Amortisasyon',
+        },
+        {
+          slug: 'how-mortgage-amortization-works',
+          title: 'Paano Gumagana ang Amortisasyon ng Mortgage',
         },
       ],
     },

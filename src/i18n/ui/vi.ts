@@ -44,11 +44,14 @@ export const vi = {
     siteHeading: 'Trang web',
     calculators: {
       'mortgage-payment': 'Khoản thanh toán thế chấp',
+      'amortization-calculator': 'Lịch phân bổ khoản vay',
       'rent-vs-buy': 'Thuê hay mua',
       'compound-interest': 'Lãi kép',
       'net-pay': 'Thu nhập thực nhận',
       'income-tax': 'Thuế thu nhập liên bang',
       'debt-payoff': 'Trả nợ',
+      'debt-snowball': 'Tuyết lăn',
+      'debt-avalanche': 'Phân tuyến',
     },
     links: {
       guides: 'Hướng dẫn',
@@ -87,6 +90,7 @@ export const vi = {
     sourcesNote: 'Đây là các nguồn chính đằng sau các con số và phương pháp trong hướng dẫn này.',
     calculatorsBehindThisGuide: 'Các công cụ tính toán đằng sau hướng dẫn này',
     relatedGuides: 'Các hướng dẫn khác cùng chủ đề',
+    relatedCalculators: 'Công cụ tính toán liên quan',
     published: 'Đã xuất bản',
     lastReviewed: 'Xem xét lần cuối',
     reviewedBy: 'Được xem xét bởi',
@@ -197,6 +201,9 @@ export const vi = {
     netPay: 'Một thanh biểu thị tổng thu nhập được chia thành thu nhập thực nhận và các khoản khấu trừ từ đó',
     incomeTax: 'Một chồng các khung thuế, mỗi khung rộng hơn khung bên trên nó',
     debtPayoff: 'Hai bộ biểu đồ cột, mỗi bộ cho một thứ tự thanh toán nợ khác nhau',
+    amortizationSchedule: 'Số dư khoản vay giảm dần theo thời gian, bên cạnh là tiền lãi và tiền gốc',
+    debtSnowball: 'Bốn số dư xếp hàng, số dư nhỏ nhất được đánh dấu trước',
+    debtAvalanche: 'Bốn số dư xếp hàng, số dư lãi cao nhất được đánh dấu trước',
   },
 
   heroVisual: {
@@ -1452,6 +1459,290 @@ export const vi = {
         {
           slug: 'debt-payoff-calculator-explained',
           title: 'Cách thức hoạt động của việc thanh toán nhiều khoản nợ',
+        },
+      ],
+    },
+
+    'debt-snowball': {
+      name: 'Công cụ tính nợ theo tuyết lăn',
+      title: 'Tính nợ theo tuyết lăn: trả khoản nhỏ nhất trước',
+      description:
+        'Công cụ tính nợ theo tuyết lăn: mỗi đồng dư dả dồn vào khoản nợ nhỏ nhất trước, kèm số tháng để hết nợ và tiền lãi mà thứ tự này phải trả.',
+      short: 'Trả khoản nợ nhỏ nhất trước, kèm số tháng đến khi hết nợ.',
+      category: 'Khoản nợ',
+      methodNote:
+        'Mô hình là mô phỏng từng tháng mà trang dùng cho mọi thứ tự trả nợ. Tuyết lăn là một trong các thứ tự đó; công cụ tính trả nợ chạy cùng bộ nợ theo cả hai thứ tự.',
+      fields: {
+        debtName: 'Khoản nợ',
+        balance: 'Số dư',
+        rate: 'Lãi suất',
+        minimum: 'Khoản thanh toán tối thiểu',
+        addDebt: 'Thêm một khoản nợ',
+        removeDebt: 'Xóa khoản nợ này',
+        extraPayment: 'Khoản thanh toán hàng tháng bổ sung',
+        extraPaymentHint: 'ngoài mỗi khoản thanh toán tối thiểu',
+      },
+      result: {
+        headlineLabel: 'Tiền lãi tiết kiệm so với chỉ trả tối thiểu',
+        monthsToFree: 'Số tháng để trả hết nợ',
+        totalInterest: 'Tổng tiền lãi',
+        totalPaid: 'Tổng số tiền đã trả',
+        minimumOnly: 'Chỉ thanh toán tối thiểu',
+        minimumsNeverCover: 'Không bao giờ trả hết nợ',
+        minimumsNeverCoverNote:
+          'Ít nhất một trong các khoản nợ này bị tính lãi hàng tháng nhiều hơn số tiền bạn thanh toán, vì vậy số dư nợ sẽ tăng thay vì giảm. Một phương án không bao giờ trả hết nợ sẽ không có lịch trình hoàn tất, do đó nó không hiển thị số tháng và số tiền lãi: những con số đó sẽ mô tả kết thúc của quá trình mô phỏng thay vì các khoản nợ.',
+        note: 'Thứ tự tuyết lăn, trên các khoản nợ và khoản trả thêm bạn đã nhập.',
+      },
+      resultNote:
+        'Hai đường dùng cùng các khoản nợ và cùng khoản trả thêm. Điều duy nhất thay đổi là tiền dư đi vào khoản nào.',
+      chart: {
+        title: 'Số dư theo thứ tự tuyết lăn',
+        note: 'Phương án không bao giờ trả hết nợ bị loại bỏ: số dư của nó tăng thay vì giảm. Đường của khoản thanh toán thêm chạm mức 0.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Tuyết lăn' },
+          { key: 'minimumOnly', label: 'Chỉ thanh toán tối thiểu' },
+        ],
+      },
+      formula:
+        'lãi của tháng = số dư đầu tháng × lãi suất năm ÷ 12; mỗi khoản nợ còn mở nhận khoản thanh toán tối thiểu của nó; phần còn lại dồn vào khoản nợ nhỏ nhất, trả xong thì sang khoản kế tiếp',
+      method: [
+        'Phép tính là mô phỏng từng tháng. Vào đầu mỗi tháng, lãi được tính trên số dư và cộng vào số dư. Số tiền có trong tháng là tổng của mọi khoản thanh toán tối thiểu cộng với khoản trả thêm nhập ở bên trái.',
+        'Theo tuyết lăn, tiền dư đi vào khoản nợ có số dư nhỏ nhất. Khoản thanh toán trước hết trả lãi của tháng đó rồi dùng phần còn lại để giảm số dư. Khi khoản nợ đó hết, khoản thanh toán tối thiểu của nó nhập vào tiền đi tới khoản nợ nhỏ kế tiếp, nên số tiền rời tài khoản mỗi tháng không giảm.',
+        'Đó là toàn bộ khác biệt so với thứ tự phân tuyến: cùng một tổng tiền mỗi tháng, nhưng nhắm vào khoản nợ khác. Khoản nhỏ nhất về tới 0 sớm hơn, còn tiền lãi của cả kế hoạch cao hơn mức phân tuyến tính trên cùng các con số.',
+      ],
+      limits: [
+        'Công cụ không mô phỏng lãi suất thả nổi. Thẻ tín dụng có lãi suất thả nổi sẽ thay đổi tiền lãi khi chỉ số thay đổi, còn lịch trình ở đây giả định lãi suất giữ nguyên như mức đã nhập.',
+        'Công cụ không mô phỏng các loại phí: phí trả chậm, phí chuyển đổi số dư và phí thường niên của thẻ không được tính vào tổng số.',
+        'Công cụ tính lãi hàng tháng. Thẻ tín dụng tính lãi kép hàng ngày sẽ phát sinh thêm một chút tiền lãi trong năm, và con số thực tế trên số dư thẻ thường cao hơn một chút so với con số này.',
+        'Công cụ không mô phỏng thay đổi của khoản thanh toán tối thiểu, loại mà bên cho vay đôi khi giảm khi người vay gặp khó khăn và đôi khi tăng khi số dư giảm.',
+      ],
+      faq: [
+        {
+          q: 'Thứ tự tuyết lăn là gì?',
+          a: 'Mỗi khoản nợ nhận khoản thanh toán tối thiểu của nó, còn tiền dư dồn vào khoản nợ có số dư nhỏ nhất cho tới khi khoản đó hết. Sau đó khoản thanh toán tối thiểu của nó nhập vào tiền đi tới khoản nhỏ kế tiếp, và cứ thế theo danh sách.',
+        },
+        {
+          q: 'Vì sao tuyết lăn trả hết một khoản nợ sớm hơn?',
+          a: 'Vì tiền dư nhắm vào số dư cần ít đồng nhất để xóa. Khoản nợ nhỏ nhất về 0 ngay trong những tháng đầu, và khoản thanh toán dành cho nó được giải phóng cho khoản kế tiếp.',
+        },
+        {
+          q: 'Tuyết lăn tốn bao nhiêu so với phân tuyến?',
+          a: 'Nhiều tiền lãi hơn trên cùng các khoản nợ và cùng khoản trả thêm. Tiền dư dừng khoản nhỏ nhất trước chứ không dừng khoản đắt nhất, nên tiền lãi đắt vẫn tiếp tục được tính trong lúc đó. Công cụ tính trả nợ in ra chênh lệch giữa hai lần chạy bằng đô la.',
+        },
+        {
+          q: 'Tiền lãi ở đây được tính thế nào?',
+          a: 'Trên số dư vào đầu mỗi tháng, theo lãi suất năm chia cho mười hai, và được cộng vào số dư. Các khoản thanh toán sau đó trả lãi trước rồi mới tới gốc.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, câu hỏi và câu trả lời của người tiêu dùng',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Các công cụ thẻ tín dụng và hướng dẫn cho người tiêu dùng',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Cách thức hoạt động của việc thanh toán nhiều khoản nợ',
+        },
+      ],
+    },
+
+    'debt-avalanche': {
+      name: 'Công cụ tính nợ theo phân tuyến',
+      title: 'Tính nợ theo phân tuyến: trả lãi cao nhất trước',
+      description:
+        'Công cụ tính nợ theo phân tuyến: mỗi đồng dư dả dồn vào khoản nợ lãi cao nhất trước, kèm số tháng để hết nợ và tiền lãi mà thứ tự này tiết kiệm.',
+      short: 'Trả khoản nợ lãi cao nhất trước, kèm tiền lãi mà thứ tự này tiết kiệm.',
+      category: 'Khoản nợ',
+      methodNote:
+        'Mô hình là mô phỏng từng tháng mà trang dùng cho mọi thứ tự trả nợ. Phân tuyến là một trong các thứ tự đó; công cụ tính trả nợ chạy cùng bộ nợ theo cả hai thứ tự.',
+      fields: {
+        debtName: 'Khoản nợ',
+        balance: 'Số dư',
+        rate: 'Lãi suất',
+        minimum: 'Khoản thanh toán tối thiểu',
+        addDebt: 'Thêm một khoản nợ',
+        removeDebt: 'Xóa khoản nợ này',
+        extraPayment: 'Khoản thanh toán hàng tháng bổ sung',
+        extraPaymentHint: 'ngoài mỗi khoản thanh toán tối thiểu',
+      },
+      result: {
+        headlineLabel: 'Tiền lãi tiết kiệm so với chỉ trả tối thiểu',
+        monthsToFree: 'Số tháng để trả hết nợ',
+        totalInterest: 'Tổng tiền lãi',
+        totalPaid: 'Tổng số tiền đã trả',
+        minimumOnly: 'Chỉ thanh toán tối thiểu',
+        minimumsNeverCover: 'Không bao giờ trả hết nợ',
+        minimumsNeverCoverNote:
+          'Ít nhất một trong các khoản nợ này bị tính lãi hàng tháng nhiều hơn số tiền bạn thanh toán, vì vậy số dư nợ sẽ tăng thay vì giảm. Một phương án không bao giờ trả hết nợ sẽ không có lịch trình hoàn tất, do đó nó không hiển thị số tháng và số tiền lãi: những con số đó sẽ mô tả kết thúc của quá trình mô phỏng thay vì các khoản nợ.',
+        note: 'Thứ tự phân tuyến, trên các khoản nợ và khoản trả thêm bạn đã nhập.',
+      },
+      resultNote:
+        'Hai đường dùng cùng các khoản nợ và cùng khoản trả thêm. Điều duy nhất thay đổi là tiền dư đi vào khoản nào.',
+      chart: {
+        title: 'Số dư theo thứ tự phân tuyến',
+        note: 'Phương án không bao giờ trả hết nợ bị loại bỏ: số dư của nó tăng thay vì giảm. Đường của khoản thanh toán thêm chạm mức 0.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Phân tuyến' },
+          { key: 'minimumOnly', label: 'Chỉ thanh toán tối thiểu' },
+        ],
+      },
+      formula:
+        'lãi của tháng = số dư đầu tháng × lãi suất năm ÷ 12; mỗi khoản nợ còn mở nhận khoản thanh toán tối thiểu của nó; phần còn lại dồn vào khoản nợ lãi cao nhất, trả xong thì sang khoản kế tiếp',
+      method: [
+        'Phép tính là mô phỏng từng tháng. Vào đầu mỗi tháng, lãi được tính trên số dư và cộng vào số dư. Số tiền có trong tháng là tổng của mọi khoản thanh toán tối thiểu cộng với khoản trả thêm nhập ở bên trái.',
+        'Theo phân tuyến, tiền dư đi vào khoản nợ có lãi suất cao nhất. Khoản thanh toán trước hết trả lãi của tháng đó rồi dùng phần còn lại để giảm số dư. Khi khoản nợ đó hết, khoản thanh toán tối thiểu của nó nhập vào tiền đi tới lãi suất cao kế tiếp, nên số tiền rời tài khoản mỗi tháng không giảm.',
+        'Thứ tự này được chọn để dừng tiền lãi đắt nhất trước, nên trên cùng các khoản nợ và cùng khoản trả thêm, phân tuyến tính ít lãi hơn trong hai thứ tự. Nó không xóa một số dư sớm như tuyết lăn, và công cụ hiển thị số tháng trong cả hai trường hợp.',
+      ],
+      limits: [
+        'Công cụ không mô phỏng lãi suất thả nổi. Thẻ tín dụng có lãi suất thả nổi sẽ thay đổi tiền lãi khi chỉ số thay đổi, còn lịch trình ở đây giả định lãi suất giữ nguyên như mức đã nhập.',
+        'Công cụ không mô phỏng các loại phí: phí trả chậm, phí chuyển đổi số dư và phí thường niên của thẻ không được tính vào tổng số.',
+        'Công cụ tính lãi hàng tháng. Thẻ tín dụng tính lãi kép hàng ngày sẽ phát sinh thêm một chút tiền lãi trong năm, và con số thực tế trên số dư thẻ thường cao hơn một chút so với con số này.',
+        'Công cụ không mô phỏng thay đổi của khoản thanh toán tối thiểu, loại mà bên cho vay đôi khi giảm khi người vay gặp khó khăn và đôi khi tăng khi số dư giảm.',
+      ],
+      faq: [
+        {
+          q: 'Thứ tự phân tuyến là gì?',
+          a: 'Mỗi khoản nợ nhận khoản thanh toán tối thiểu của nó, còn tiền dư dồn vào khoản nợ có lãi suất cao nhất cho tới khi khoản đó hết. Sau đó khoản thanh toán tối thiểu của nó nhập vào tiền đi tới lãi suất cao kế tiếp, và cứ thế theo danh sách.',
+        },
+        {
+          q: 'Vì sao phân tuyến tốn ít tiền lãi hơn?',
+          a: 'Vì tiền dư rơi vào số dư bị tính giá cao nhất mỗi tháng. Mỗi đô la gốc lấy khỏi số dư đó dừng mức lãi cao nhất trong kế hoạch, nên tiền lãi tích lại ít hơn trong suốt thời gian còn nợ.',
+        },
+        {
+          q: 'Phân tuyến tiết kiệm bao nhiêu so với chỉ trả tối thiểu?',
+          a: 'Công cụ in ra chênh lệch giữa lần chạy phân tuyến và cùng các khoản nợ đó chỉ trả tối thiểu. Đó là con số bằng đô la cho các số bạn đã nhập, và ô này để trống khi các khoản thanh toán tối thiểu không thể trả hết nợ.',
+        },
+        {
+          q: 'Tiền lãi ở đây được tính thế nào?',
+          a: 'Trên số dư vào đầu mỗi tháng, theo lãi suất năm chia cho mười hai, và được cộng vào số dư. Các khoản thanh toán sau đó trả lãi trước rồi mới tới gốc.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, câu hỏi và câu trả lời của người tiêu dùng',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Các công cụ thẻ tín dụng và hướng dẫn cho người tiêu dùng',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Cách thức hoạt động của việc thanh toán nhiều khoản nợ',
+        },
+      ],
+    },
+
+    'amortization-calculator': {
+      name: 'Công cụ tính phân bổ khoản vay',
+      title: 'Tính phân bổ khoản vay: lịch trả nợ theo từng năm',
+      description:
+        'Công cụ tính phân bổ khoản vay lãi suất cố định: khoản trả hàng tháng, tổng tiền lãi, và tiền gốc, tiền lãi cùng số dư còn lại của từng năm.',
+      short: 'Khoản trả hàng tháng, tổng tiền lãi và lịch phân bổ theo năm của một khoản vay.',
+      category: 'Trang chủ',
+      methodNote:
+        'Khoản trả, lịch và tác dụng của gốc trả thêm được trình bày ở dưới. Trang này tính riêng khoản vay: thuế bất động sản, bảo hiểm và phí HOA không nằm trong đó.',
+      fields: {
+        loanAmount: 'Số tiền vay',
+        interestRate: 'Lãi suất',
+        annualFixed: 'hàng năm, cố định',
+        loanTerm: 'Thời hạn khoản vay',
+        extraPrincipal: 'Gốc bổ sung',
+        perMonth: 'mỗi tháng',
+        firstPayment: 'Khoản thanh toán đầu tiên',
+        month: 'tháng',
+      },
+      terms: {
+        years: (n: number) => `${n} năm`,
+      },
+      table: {
+        heading: 'Lịch trả nợ theo từng năm',
+        year: 'Năm',
+        principal: 'Tiền gốc',
+        interest: 'Tiền lãi',
+        balance: 'Số dư',
+      },
+      result: {
+        headlineLabel: 'Khoản trả hàng tháng (gốc và lãi)',
+        totalInterest: 'Tổng tiền lãi',
+        totalPaid: 'Tổng số tiền đã trả',
+        paidOff: 'Đã thanh toán xong',
+        note: 'Khoản trả, tiền lãi và số dư, dựa trên các con số bạn đã nhập.',
+      },
+      resultNote:
+        'Thay đổi bất kỳ trường nào và lịch được dựng lại ngay khi bạn nhập. Phép tính chạy trong trang này; không có gì được gửi đi đâu.',
+      chart: {
+        title: 'Số dư và tiền lãi, theo từng năm',
+        note: 'Số dư giảm dần khi khoản vay được trả, và tiền lãi của từng năm cũng giảm theo.',
+        xAxis: 'years',
+        series: [
+          { key: 'balance', label: 'Số dư' },
+          { key: 'interest', label: 'Tiền lãi đã trả' },
+        ],
+      },
+      formula: 'M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)',
+      method: [
+        'Khoản trả hàng tháng theo lịch đến từ công thức phân bổ tiêu chuẩn, cùng công thức bên cho vay dùng:',
+        'P là số tiền vay, r là lãi suất năm chia cho mười hai, và n là thời hạn tính theo tháng. Từ con số đó, lịch được dựng từng tháng: lãi tính trên số dư còn lại vào đầu tháng, và phần còn lại của khoản trả sau tiền lãi sẽ giảm số dư.',
+        'Bảng gom các tháng thành từng năm. Mỗi dòng là một năm trả nợ: phần gốc đã trả, tiền lãi đã tính, và số dư còn lại vào cuối năm.',
+        'Khoản trả thêm hàng tháng đi vào gốc, nên làm giảm số dư mà tiền lãi của tháng sau tính trên đó. Khoản trả theo lịch giữ nguyên, khoản vay kết thúc sớm hơn, và tổng tiền lãi giảm.',
+      ],
+      limits: [
+        'Công cụ chỉ mô phỏng lãi suất cố định. Khoản vay lãi suất thả nổi hoặc hạn mức tín dụng thay đổi tiền lãi theo chỉ số, còn lịch này giả định lãi suất giữ nguyên như mức đã nhập.',
+        'Nó chỉ bao gồm khoản vay. Thuế bất động sản, bảo hiểm nhà và phí HOA là những chi phí bên cạnh khoản vay và không có trong các con số này.',
+        'Không gồm các loại phí: phí khởi tạo, điểm chiết khấu, chi phí ký kết và phí trả chậm đều không có trong tổng số.',
+        'Giả định mỗi tháng trả đúng hạn, không thiếu kỳ nào, và lãi suất không thay đổi trước khi khoản vay được trả xong.',
+      ],
+      faq: [
+        {
+          q: 'Lịch phân bổ khoản vay là gì?',
+          a: 'Đó là khoản vay viết ra theo từng kỳ trả: bao nhiêu trong mỗi kỳ là lãi, bao nhiêu giảm số dư, và sau đó còn lại bao nhiêu. Bảng trên trang này là cùng lịch đó, gom theo năm.',
+        },
+        {
+          q: 'Khoản trả hàng tháng được tính thế nào?',
+          a: 'Bằng công thức phân bổ tiêu chuẩn: M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1), trong đó P là số tiền vay, r là lãi suất tháng và n là số kỳ trả. Khoản trả cố định; chỉ phần chia giữa lãi và gốc thay đổi.',
+        },
+        {
+          q: 'Vì sao các kỳ trả đầu hầu như là lãi?',
+          a: 'Vì lãi được tính trên số dư còn lại vào đầu tháng, và trong năm đầu số dư đó gần bằng toàn bộ khoản vay. Do đó lãi chiếm phần lớn khoản trả và phần gốc rất nhỏ; hai phần này đổi chỗ cho nhau dần trong suốt thời hạn.',
+        },
+        {
+          q: 'Khoản vay $320,000 với lãi suất 6.5% trong 30 năm thì mỗi tháng trả bao nhiêu?',
+          a: 'Là $2,022.62 mỗi tháng, và tiền lãi trong suốt thời hạn là $408,140.64. Tổng cộng trả lại $728,140.64 cho khoản vay $320,000.',
+        },
+        {
+          q: 'Kỳ trả cuối cùng có gì khác?',
+          a: 'Khoản trả làm tròn để lại vài xu vào cuối thời hạn, nên kỳ trả cuối được điều chỉnh để khoản vay khép lại đúng bằng 0. Bên cho vay cũng điều chỉnh kỳ trả cuối theo cách đó.',
+        },
+        {
+          q: 'Khoản trả thêm làm ngắn thời hạn hay giảm khoản trả?',
+          a: 'Làm ngắn thời hạn. Phần thêm đi vào gốc, nên số dư mà tiền lãi tháng sau tính trên đó nhỏ hơn trong khi khoản trả theo lịch giữ nguyên. Khoản vay kết thúc sớm hơn và tổng tiền lãi giảm.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Cách tính khoản thanh toán thế chấp',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-calculate-my-mortgage-payment-en-144/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'how-to-read-an-amortization-schedule',
+          title: 'Cách đọc lịch trả góp',
+        },
+        {
+          slug: 'how-mortgage-amortization-works',
+          title: 'Cách phân bổ khoản vay tái tợn hoạt động',
         },
       ],
     },
