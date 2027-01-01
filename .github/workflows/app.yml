@@ -1,0 +1,81 @@
+name: Mobile app
+
+# The app carries the website's own pages, so a change to them changes the
+# app. It is built on request and whenever the app itself is touched.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'capacitor.config.json'
+      - 'scripts/build-app.ts'
+      - 'scripts/app-html.ts'
+      - 'src/components/app/**'
+      - 'src/config/appBuild.ts'
+      - 'src/layouts/Base.astro'
+      - '.github/workflows/app.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the pages and copy them into the app
+        run: pnpm app:sync
+      - name: Build the APK
+        working-directory: mobile/android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: calccents-android
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      - name: Open the app in an emulator
+        run: bash mobile/smoke-android.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots-android
+          path: shots/
+          retention-days: 14
+
+  ios:
+    name: iPhone
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the pages and copy them into the app
+        run: pnpm app:sync
+      - name: Build and open the app in a simulator
+        run: bash mobile/smoke-ios.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots-ios
+          path: shots/
+          retention-days: 14

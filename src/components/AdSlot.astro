@@ -19,6 +19,7 @@
  * "slot" therefore loses ad slots on some pages and keeps them on others,
  * which is a very expensive kind of quiet.
  */
+import { IS_APP } from '../config/appBuild.ts';
 import { SITE } from '../config/site.ts';
 
 interface Props {
@@ -38,7 +39,7 @@ const slotIds = {
 // brackets from a copied placeholder) makes Google ignore the unit, so it
 // is stripped here rather than trusted.
 const slotId = (slotIds[placement] ?? '').replace(/\D/g, '');
-const enabled = Boolean(slotId);
+const enabled = Boolean(slotId) && !IS_APP;
 ---
 
 {/*

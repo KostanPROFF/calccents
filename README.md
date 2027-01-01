@@ -97,6 +97,33 @@ scripts/
 └─ og-image.html           the source of the social card
 ```
 
+## Mobile app
+
+The same calculators and guides ship as an app for Android and iPhone, built
+with Capacitor. The pages travel inside the app, so it works offline. The
+website's ads, analytics, badges and structured data are left out of it:
+Google does not allow AdSense inside an application, only AdMob.
+
+```bash
+pnpm app:sync                                  # build dist-app/ and copy it into both projects
+cd mobile/android && ./gradlew assembleDebug   # an installable APK; needs the Android SDK and JDK 21
+open mobile/ios/App/App.xcodeproj              # needs a Mac with Xcode
+```
+
+- `src/config/appBuild.ts` is the switch; `src/components/app/` holds the tab
+  bar and the link to the phone's status bar.
+- `scripts/build-app.ts` builds the pages, rewrites the links for a place
+  with no web server and checks the result.
+- `.github/workflows/app.yml` builds both apps, opens them in an emulator and
+  a simulator and uploads the APK and the screenshots.
+- A release for Google Play is `./gradlew bundleRelease` with
+  `CALCCENTS_KEYSTORE`, `CALCCENTS_KEYSTORE_PASSWORD`, `CALCCENTS_KEY_ALIAS`
+  and `CALCCENTS_KEY_PASSWORD` set. Keep that key outside the repository:
+  updates have to be signed with the same one. Raise `versionCode` in
+  `mobile/android/app/build.gradle` for every upload.
+- Capacitor stays on 8 while the repository runs on Node 22; Capacitor 9
+  needs Node 24.
+
 ## Languages
 
 The site is published in English, Russian, Spanish, Chinese, Korean,

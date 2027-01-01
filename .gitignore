@@ -4,6 +4,7 @@ node_modules/
 
 # build output
 dist/
+dist-app/
 .astro/
 .output/
 
@@ -31,3 +32,5 @@ coverage/
 .superdesign/tmp/
 .superdesign/*.json
 __pycache__/
+shots/
+build-ios/
