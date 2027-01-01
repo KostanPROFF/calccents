@@ -8,6 +8,9 @@ mkdir -p shots
 SDK="${ANDROID_HOME:?}"
 TOOLS="$SDK/cmdline-tools/latest/bin"
 IMAGE='system-images;android-36;google_apis;x86_64'
+# avdmanager and the emulator look in different places on the GitHub runner.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
 
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
@@ -17,6 +20,8 @@ sudo udevadm trigger --name-match=kvm
 (yes || true) | "$TOOLS/sdkmanager" --install "$IMAGE" emulator platform-tools >/dev/null
 echo no | "$TOOLS/avdmanager" create avd -n smoke -k "$IMAGE" -d pixel_7 --force
 emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >shots/emulator.log 2>&1 &
+sleep 5
+kill -0 $! || { cat shots/emulator.log >&2; exit 1; }
 
 timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
