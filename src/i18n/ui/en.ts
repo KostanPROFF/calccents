@@ -56,11 +56,14 @@ export const en = {
     siteHeading: 'Site',
     calculators: {
       'mortgage-payment': 'Mortgage payment',
+      'amortization-calculator': 'Amortization schedule',
       'rent-vs-buy': 'Rent vs buy',
       'compound-interest': 'Compound interest',
       'net-pay': 'Take-home pay',
       'income-tax': 'Federal income tax',
       'debt-payoff': 'Debt payoff',
+      'debt-snowball': 'Debt snowball',
+      'debt-avalanche': 'Debt avalanche',
     },
     links: {
       guides: 'Guides',
@@ -99,6 +102,7 @@ export const en = {
     sourcesNote: 'These are the primary sources behind the figures and the method in this guide.',
     calculatorsBehindThisGuide: 'Calculators behind this guide',
     relatedGuides: 'More guides on this topic',
+    relatedCalculators: 'Related calculators',
     published: 'Published',
     lastReviewed: 'Last reviewed',
     reviewedBy: 'Reviewed by',
@@ -138,7 +142,7 @@ export const en = {
       'Free mortgage, rent-vs-buy, interest, paycheck, tax and debt calculators. Every formula shown.',
     eyebrow: 'Financial calculators',
     heading: 'Know the number before you decide',
-    lede: 'Calccents is a free set of six financial calculators — mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff — with guides that explain the arithmetic behind them. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
+    lede: 'Calccents is a free set of nine financial calculators — mortgage payment, amortization schedule, rent versus buy, compound interest, take-home pay, federal income tax, debt payoff, debt snowball and debt avalanche — with guides that explain the arithmetic behind them. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
     cta: 'Browse the calculators',
     calculatorsEyebrow: 'The calculators',
     calculatorsHeading: 'Which calculators can you use here?',
@@ -178,7 +182,7 @@ export const en = {
     faq: [
       {
         q: 'What is Calccents?',
-        a: 'Calccents is a free website of six financial calculators (mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff) and the guides that explain the arithmetic behind them. Each tool shows its formula, its assumptions and its sources.',
+        a: 'Calccents is a free website of nine financial calculators (mortgage payment, amortization schedule, rent versus buy, compound interest, take-home pay, federal income tax, debt payoff, debt snowball and debt avalanche) and the guides that explain the arithmetic behind them. Each tool shows its formula, its assumptions and its sources.',
       },
       {
         q: 'Do the calculators cost anything or need an account?',
@@ -214,6 +218,9 @@ export const en = {
     netPay: 'A bar of gross pay split into take-home pay and the deductions taken from it',
     incomeTax: 'A stack of tax brackets, each one wider than the one above it',
     debtPayoff: 'Two sets of bars, one for each order the debts can be cleared in',
+    amortizationSchedule: 'A loan balance falling over time, with the interest paid and the principal alongside it',
+    debtSnowball: 'Four balances in a row, with the smallest one picked out first',
+    debtAvalanche: 'Four balances in a row, with the most expensive one picked out first',
   },
 
   heroVisual: {
@@ -239,7 +246,7 @@ export const en = {
   toolsIndex: {
     title: 'Free Financial Calculators: Mortgage, Paycheck, Tax, Debt',
     description:
-      'Six free calculators: mortgage payment with taxes, rent vs buy, compound interest, 2026 take-home pay, income tax and debt payoff. Each shows its formula.',
+      'Nine free calculators: mortgage, amortization, rent vs buy, compound interest, take-home pay, income tax and debt payoff. Each shows its formula.',
     heading: 'Free financial calculators',
     lede: 'Each calculator shows the formula it uses, lists the assumptions behind the result, and states plainly what it does not do. No result asks for an email address, and none of it needs an account.',
     whatTheseAre: 'What these tools are',
@@ -280,7 +287,7 @@ export const en = {
     lede: '{name} publishes financial calculators and the explanations behind them. It is a small site with a narrow purpose: produce a number you can check, and show you the working that produced it.',
     isHeading: 'What this site is',
     isBody: [
-      'Six calculators, {guides}, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt, income tax and take-home pay.',
+      'Nine calculators, {guides}, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage and for a loan schedule, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt in either order, income tax and take-home pay.',
       'The site is funded by display advertising, and that shapes how it is built. Pages load quickly and carry little JavaScript, so a calculator answers as fast on an old phone as on a desktop. No calculator asks for an email address, and no result is gated.',
     ],
     isNotHeading: 'What this site is not',
@@ -618,7 +625,7 @@ export const en = {
     title: 'Page not found',
     description: 'That page does not exist on this site. Here is where everything actually lives.',
     heading: 'Page not found',
-    lede: 'That URL does not exist here. Everything the site publishes is one of the three calculators, the guides behind them, or the pages that explain where the numbers come from.',
+    lede: 'That URL does not exist here. Everything the site publishes is one of the nine calculators, the guides behind them, or the pages that explain where the numbers come from.',
     calculators: {
       title: 'Calculators',
       text: 'Mortgage payment, rent versus buying, compound interest.',
@@ -1481,6 +1488,289 @@ export const en = {
       ],
     },
 
+    'debt-snowball': {
+      name: 'Debt Snowball Calculator',
+      title: 'Debt Snowball Calculator: Smallest Balance First',
+      description:
+        'Free debt snowball calculator: every spare dollar goes to the smallest balance first, with the months to debt-free and the interest the order costs.',
+      short: 'Clear the smallest balance first and see the months to debt-free.',
+      category: 'Debt',
+      methodNote:
+        'The model is the month-by-month simulation the site uses for every payoff order. The snowball is one order; the payoff calculator runs the same debts through both.',
+      fields: {
+        debtName: 'Debt',
+        balance: 'Balance',
+        rate: 'Interest rate',
+        minimum: 'Minimum payment',
+        addDebt: 'Add a debt',
+        removeDebt: 'Remove this debt',
+        extraPayment: 'Extra monthly payment',
+        extraPaymentHint: 'on top of every minimum payment',
+      },
+      result: {
+        headlineLabel: 'Interest saved against the minimums',
+        monthsToFree: 'Months to debt-free',
+        totalInterest: 'Total interest',
+        totalPaid: 'Total paid',
+        minimumOnly: 'Minimums only',
+        minimumsNeverCover: 'Never paid off',
+        minimumsNeverCoverNote:
+          'At least one of these debts is charged more interest in a month than the payments cover, so that balance grows instead of falling. A run that never clears the debts has no finished schedule, so it reports no months and no interest: those figures would describe the end of the simulation rather than the debts.',
+        note: 'The snowball order, on the debts and the extra payment you entered.',
+      },
+      resultNote:
+        'Both lines use the same debts and the same extra payment. The only thing that changes is where the extra money goes.',
+      chart: {
+        title: 'The balance under the snowball order',
+        note: 'A run that never clears the debts is left out: its balance grows instead of falling. The line for the extra payment reaches zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Snowball' },
+          { key: 'minimumOnly', label: 'Minimums only' },
+        ],
+      },
+      formula:
+        'interest for the month = balance at the start of the month × annual rate ÷ 12; every open debt takes its own minimum payment; whatever is left goes to the smallest balance, then to the next smallest once it is cleared',
+      method: [
+        'The calculation is a month-by-month simulation. At the start of each month the interest is charged on the balance and added to it. The money available that month is the sum of every minimum payment plus the extra payment entered on the left.',
+        'Under the snowball the extra money goes to the debt with the smallest balance. The payment covers that month\'s interest first and reduces the balance with what is left. When the debt is cleared its minimum payment joins the money going to the next smallest balance, so the amount leaving the account every month never falls.',
+        'That is the whole difference from the avalanche order: the same monthly total, aimed at a different debt. The smallest balance reaches zero sooner, and the interest over the whole plan is higher than the avalanche charges on the same numbers.',
+      ],
+      limits: [
+        'It does not model variable rates. A credit card on a variable rate changes the interest as the index moves, and the schedule here assumes the rate stays where it was typed.',
+        'It does not model fees: late fees, balance transfer fees and annual card fees are not in the total.',
+        'It charges interest monthly. A credit card that compounds daily charges a little more over the year, and the real figure on a card balance is usually slightly higher than this one.',
+        'It does not model a change in the minimum payments, which lenders sometimes lower for hardship and sometimes raise as the balance falls.',
+      ],
+      faq: [
+        {
+          q: 'What is the snowball order?',
+          a: 'Every debt takes its own minimum payment, and the extra money goes to the debt with the smallest balance until it is cleared. Its minimum then joins the money going to the next smallest balance, and so on down the list.',
+        },
+        {
+          q: 'Why does the snowball clear a debt sooner?',
+          a: 'Because the extra money is aimed at the balance that takes the fewest dollars to clear. The smallest debt reaches zero in the earliest months, and the payment that was going to it is then free to work on the next one.',
+        },
+        {
+          q: 'What does the snowball cost compared with the avalanche?',
+          a: 'More in total interest, on the same debts and the same extra payment. The extra money stops the smallest balance first rather than the most expensive one, so more of the expensive interest is charged along the way. The payoff calculator prints the gap between the two runs in dollars.',
+        },
+        {
+          q: 'How is the interest calculated here?',
+          a: 'On the balance at the start of each month, at the annual rate divided by twelve, and it is added to the balance. Payments then go to that interest first and to the principal afterwards.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, consumer questions and answers',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Credit card tools and consumer guidance',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'How paying off several debts works',
+        },
+      ],
+    },
+
+    'debt-avalanche': {
+      name: 'Debt Avalanche Calculator',
+      title: 'Debt Avalanche Calculator: Highest Interest Rate First',
+      description:
+        'Free debt avalanche calculator: every spare dollar goes to the highest interest rate first, with the months to debt-free and the interest the order saves.',
+      short: 'Clear the highest interest rate first and see the interest it saves.',
+      category: 'Debt',
+      methodNote:
+        'The model is the month-by-month simulation the site uses for every payoff order. The avalanche is one order; the payoff calculator runs the same debts through both.',
+      fields: {
+        debtName: 'Debt',
+        balance: 'Balance',
+        rate: 'Interest rate',
+        minimum: 'Minimum payment',
+        addDebt: 'Add a debt',
+        removeDebt: 'Remove this debt',
+        extraPayment: 'Extra monthly payment',
+        extraPaymentHint: 'on top of every minimum payment',
+      },
+      result: {
+        headlineLabel: 'Interest saved against the minimums',
+        monthsToFree: 'Months to debt-free',
+        totalInterest: 'Total interest',
+        totalPaid: 'Total paid',
+        minimumOnly: 'Minimums only',
+        minimumsNeverCover: 'Never paid off',
+        minimumsNeverCoverNote:
+          'At least one of these debts is charged more interest in a month than the payments cover, so that balance grows instead of falling. A run that never clears the debts has no finished schedule, so it reports no months and no interest: those figures would describe the end of the simulation rather than the debts.',
+        note: 'The avalanche order, on the debts and the extra payment you entered.',
+      },
+      resultNote:
+        'Both lines use the same debts and the same extra payment. The only thing that changes is where the extra money goes.',
+      chart: {
+        title: 'The balance under the avalanche order',
+        note: 'A run that never clears the debts is left out: its balance grows instead of falling. The line for the extra payment reaches zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Avalanche' },
+          { key: 'minimumOnly', label: 'Minimums only' },
+        ],
+      },
+      formula:
+        'interest for the month = balance at the start of the month × annual rate ÷ 12; every open debt takes its own minimum payment; whatever is left goes to the highest interest rate, then to the next highest once it is cleared',
+      method: [
+        'The calculation is a month-by-month simulation. At the start of each month the interest is charged on the balance and added to it. The money available that month is the sum of every minimum payment plus the extra payment entered on the left.',
+        'Under the avalanche the extra money goes to the debt with the highest interest rate. The payment covers that month\'s interest first and reduces the balance with what is left. When the debt is cleared its minimum payment joins the money going to the next highest rate, so the amount leaving the account every month never falls.',
+        'The order is chosen to stop the most expensive interest first, so on the same debts and the same extra payment the avalanche charges the least interest of the two. It does not clear a balance as early as the snowball does, and the calculator shows the months either way.',
+      ],
+      limits: [
+        'It does not model variable rates. A credit card on a variable rate changes the interest as the index moves, and the schedule here assumes the rate stays where it was typed.',
+        'It does not model fees: late fees, balance transfer fees and annual card fees are not in the total.',
+        'It charges interest monthly. A credit card that compounds daily charges a little more over the year, and the real figure on a card balance is usually slightly higher than this one.',
+        'It does not model a change in the minimum payments, which lenders sometimes lower for hardship and sometimes raise as the balance falls.',
+      ],
+      faq: [
+        {
+          q: 'What is the avalanche order?',
+          a: 'Every debt takes its own minimum payment, and the extra money goes to the debt with the highest interest rate until it is cleared. Its minimum then joins the money going to the next highest rate, and so on down the list.',
+        },
+        {
+          q: 'Why does the avalanche cost less in interest?',
+          a: 'Because the extra money lands on the balance that is charged the most per month. Every dollar of principal taken off that balance stops the highest rate in the plan, so less interest accrues over the life of the debts.',
+        },
+        {
+          q: 'How much does the avalanche save against the minimums?',
+          a: 'The calculator prints the difference between the avalanche run and the same debts paid at the minimums only. It is a dollar figure for the numbers you entered, and it is left empty when the minimums do not clear the debts at all.',
+        },
+        {
+          q: 'How is the interest calculated here?',
+          a: 'On the balance at the start of each month, at the annual rate divided by twelve, and it is added to the balance. Payments then go to that interest first and to the principal afterwards.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, consumer questions and answers',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Credit card tools and consumer guidance',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'How paying off several debts works',
+        },
+      ],
+    },
+
+    'amortization-calculator': {
+      name: 'Amortization Calculator',
+      title: 'Amortization Calculator: Loan Schedule by Year',
+      description:
+        'Free amortization calculator: the monthly payment on a fixed-rate loan, the total interest, and the principal, interest and balance left for every year.',
+      short: 'The monthly payment, the total interest and the year-by-year schedule of one loan.',
+      category: 'Home',
+      methodNote:
+        'The payment, the schedule and the effect of an extra principal payment are set out below. The page models the loan on its own: property tax, insurance and HOA are not part of it.',
+      fields: {
+        loanAmount: 'Loan amount',
+        interestRate: 'Interest rate',
+        annualFixed: 'annual, fixed',
+        loanTerm: 'Loan term',
+        extraPrincipal: 'Extra principal',
+        perMonth: 'per month',
+        firstPayment: 'First payment',
+        month: 'month',
+      },
+      terms: {
+        years: (n: number) => `${n} ${n === 1 ? 'year' : 'years'}`,
+      },
+      table: {
+        heading: 'The schedule, year by year',
+        year: 'Year',
+        principal: 'Principal',
+        interest: 'Interest',
+        balance: 'Balance',
+      },
+      result: {
+        headlineLabel: 'Monthly payment (principal & interest)',
+        totalInterest: 'Total interest',
+        totalPaid: 'Total paid',
+        paidOff: 'Paid off',
+        note: 'The payment, the interest and the balance, using the numbers you entered.',
+      },
+      resultNote:
+        'Change a field and the schedule is rebuilt as you type. The arithmetic runs in this page; nothing is sent anywhere.',
+      chart: {
+        title: 'The balance and the interest, year by year',
+        note: 'The balance falls as the loan is paid down, and the interest charged each year falls with it.',
+        xAxis: 'years',
+        series: [
+          { key: 'balance', label: 'Balance' },
+          { key: 'interest', label: 'Interest paid' },
+        ],
+      },
+      formula: 'M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)',
+      method: [
+        'The scheduled monthly payment comes from the standard amortization formula, the one a lender uses:',
+        'P is the amount borrowed, r is the annual rate divided by twelve, and n is the term in months. From that one figure the schedule is built month by month: interest is charged on the balance still outstanding at the start of the month, and whatever is left of the payment after that interest reduces the balance.',
+        'The table groups the months into years. Each row is one year of payments: the principal that went to the balance, the interest charged, and the balance still outstanding at the end of the year.',
+        'An extra monthly payment goes to principal, so it lowers the balance the next month\'s interest is charged on. The scheduled payment stays where it is, the loan ends earlier, and the total interest falls.',
+      ],
+      limits: [
+        'It models a fixed rate only. A variable-rate loan or a line of credit changes its interest as the index moves, and this schedule assumes the rate stays where it was typed.',
+        'It covers the loan alone. Property tax, homeowners insurance and an HOA fee are costs beside the loan and are not in these figures.',
+        'It does not include fees: origination charges, points, closing costs and late fees are not in the total.',
+        'It assumes a payment every month without a missed or late one, and a rate that does not change before the loan is paid off.',
+      ],
+      faq: [
+        {
+          q: 'What is an amortization schedule?',
+          a: 'It is the loan written out payment by payment: how much of each payment is interest, how much reduces the balance, and what is left after it. The table on this page is the same schedule grouped into years.',
+        },
+        {
+          q: 'How is the monthly payment worked out?',
+          a: 'It is the standard amortization formula: M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1), where P is the amount borrowed, r is the monthly rate and n is the number of payments. The payment is level; only its split between interest and principal changes.',
+        },
+        {
+          q: 'Why is so much of the early payment interest?',
+          a: 'Interest is charged on the balance outstanding at the start of the month, and in the first year that balance is close to the whole loan. So interest takes most of the payment and the principal portion is small, and the two swap round over the term.',
+        },
+        {
+          q: 'What is the monthly payment on a $320,000 loan at 6.5% for 30 years?',
+          a: 'It is $2,022.62 a month, and the interest over the life of the loan is $408,140.64. That is $728,140.64 paid back in all, on top of the $320,000 borrowed.',
+        },
+        {
+          q: 'What happens to the last payment?',
+          a: 'A rounded monthly payment leaves a few cents outstanding at the end of the term, so the final payment is adjusted to close the loan at exactly zero. Lenders adjust the last payment the same way.',
+        },
+        {
+          q: 'Does an extra payment shorten the loan or lower the payment?',
+          a: 'It shortens the loan. The extra goes to principal, so the balance the next month\'s interest is charged on is smaller while the scheduled payment stays the same. The loan ends earlier and the total interest falls.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — How to calculate a mortgage payment',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-calculate-my-mortgage-payment-en-144/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'how-to-read-an-amortization-schedule',
+          title: 'How to read an amortization schedule',
+        },
+        {
+          slug: 'how-mortgage-amortization-works',
+          title: 'How mortgage amortization works',
+        },
+      ],
+    },
   },
 };
 

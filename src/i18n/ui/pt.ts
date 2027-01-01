@@ -44,11 +44,14 @@ export const pt = {
     siteHeading: 'Site',
     calculators: {
       'mortgage-payment': 'Pagamento de hipoteca',
+      'amortization-calculator': 'Tabela de amortização',
       'rent-vs-buy': 'Alugar ou comprar',
       'compound-interest': 'Juros compostos',
       'net-pay': 'Salário líquido',
       'income-tax': 'Imposto de renda federal',
       'debt-payoff': 'Quitação de dívidas',
+      'debt-snowball': 'Bola de neve',
+      'debt-avalanche': 'Avalanche',
     },
     links: {
       guides: 'Guias',
@@ -87,6 +90,7 @@ export const pt = {
     sourcesNote: 'Estas são as fontes primárias por trás dos números e do método neste guia.',
     calculatorsBehindThisGuide: 'Calculadoras relacionadas a este guia',
     relatedGuides: 'Mais guias sobre o tema',
+    relatedCalculators: 'Outras calculadoras',
     published: 'Publicado',
     lastReviewed: 'Última revisão',
     reviewedBy: 'Revisado por',
@@ -121,7 +125,7 @@ export const pt = {
       'Calculadoras grátis de hipoteca, aluguel, juros, salário, impostos e dívidas. Todas as fórmulas à vista.',
     eyebrow: 'Calculadoras financeiras',
     heading: 'Saiba o número antes de decidir',
-    lede: 'O Calccents reúne seis calculadoras financeiras gratuitas — pagamento da hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal e quitação de dívidas — e guias que explicam a aritmética por trás delas. Cada fórmula é escrita, cada premissa pertence a você e nenhuma página diz o que fazer com o resultado.',
+    lede: 'O Calccents reúne nove calculadoras financeiras gratuitas — pagamento da hipoteca, tabela de amortização, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal, quitação de dívidas, bola de neve e avalanche — e guias que explicam a aritmética por trás delas. Cada fórmula é escrita, cada premissa pertence a você e nenhuma página diz o que fazer com o resultado.',
     cta: 'Navegar pelas calculadoras',
     calculatorsEyebrow: 'As calculadoras',
     calculatorsHeading: 'Quais calculadoras o site oferece?',
@@ -161,7 +165,7 @@ export const pt = {
     faq: [
       {
         q: 'O que é o Calccents?',
-        a: 'O Calccents é um site gratuito com seis calculadoras financeiras (pagamento da hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal e quitação de dívidas) e guias que explicam a aritmética por trás delas. Cada ferramenta mostra a fórmula, as premissas e as fontes.',
+        a: 'O Calccents é um site gratuito com nove calculadoras financeiras (pagamento da hipoteca, tabela de amortização, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal, quitação de dívidas, bola de neve e avalanche) e guias que explicam a aritmética por trás delas. Cada ferramenta mostra a fórmula, as premissas e as fontes.',
       },
       {
         q: 'As calculadoras são pagas ou exigem conta?',
@@ -197,6 +201,9 @@ export const pt = {
     netPay: 'Uma barra de salário bruto dividida em salário líquido e os descontos aplicados a ele',
     incomeTax: 'Uma pilha de faixas de imposto, cada uma mais larga que a de cima',
     debtPayoff: 'Dois conjuntos de barras, um para cada ordem em que as dívidas podem ser quitadas',
+    amortizationSchedule: 'Um saldo de empréstimo caindo ao longo do tempo, com os juros e o principal ao lado',
+    debtSnowball: 'Quatro saldos em fila, com o menor destacado primeiro',
+    debtAvalanche: 'Quatro saldos em fila, com o mais caro destacado primeiro',
   },
 
   heroVisual: {
@@ -222,7 +229,7 @@ export const pt = {
   toolsIndex: {
     title: 'Calculadoras Financeiras Gratuitas',
     description:
-      'Seis calculadoras gratuitas: hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda e dívidas. Cada uma mostra sua fórmula.',
+      'Nove calculadoras gratuitas: hipoteca, amortização, alugar ou comprar, juros compostos, salário líquido, impostos e dívidas. Cada uma mostra sua fórmula.',
     heading: 'Calculadoras financeiras gratuitas',
     lede: 'Cada calculadora mostra a fórmula que utiliza, lista as premissas por trás do resultado e declara claramente o que não faz. Nenhum resultado pede endereço de e-mail ou cadastro.',
     whatTheseAre: 'O que são estas ferramentas',
@@ -263,7 +270,7 @@ export const pt = {
     lede: 'O {name} publica calculadoras financeiras e as explicações por trás delas. É um site pequeno com um propósito restrito: produzir um número que você possa conferir e mostrar o cálculo que o gerou.',
     isHeading: 'O que é este site',
     isBody: [
-      'Seis calculadoras, {guides} e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas, imposto de renda e salário líquido.',
+      'Nove calculadoras, {guides} e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário e para a tabela de um empréstimo, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas nas duas ordens, imposto de renda e salário líquido.',
       'O site é financiado por publicidade gráfica, e isso define como ele é construído. As páginas carregam rápido e usam pouco JavaScript, então uma calculadora responde tão rápido num celular antigo quanto num computador. Nenhuma calculadora pede endereço de e-mail, e nenhum resultado fica bloqueado.',
     ],
     isNotHeading: 'O que este site não é',
@@ -601,7 +608,7 @@ export const pt = {
     title: 'Página não encontrada',
     description: 'Essa página não existe neste site. Aqui está onde tudo realmente se encontra.',
     heading: 'Página não encontrada',
-    lede: 'Essa URL não existe aqui. Tudo o que o site publica são os três calculadores, os guias por trás deles ou as páginas que explicam de onde vêm os números.',
+    lede: 'Essa URL não existe aqui. Tudo o que o site publica são as nove calculadoras, os guias por trás deles ou as páginas que explicam de onde vêm os números.',
     calculators: {
       title: 'Calculadoras',
       text: 'Pagamento de hipoteca, alugar versus comprar, juros compostos.',
@@ -1452,6 +1459,290 @@ export const pt = {
         {
           slug: 'debt-payoff-calculator-explained',
           title: 'Como funciona a quitação de várias dívidas',
+        },
+      ],
+    },
+
+    'debt-snowball': {
+      name: 'Calculadora de bola de neve',
+      title: 'Calculadora de bola de neve: menor saldo primeiro',
+      description:
+        'Calculadora de bola de neve: cada real livre vai para o menor saldo primeiro, com os meses até ficar sem dívidas e os juros que essa ordem custa.',
+      short: 'Quita o menor saldo primeiro, com os meses até ficar sem dívidas.',
+      category: 'Dívida',
+      methodNote:
+        'O modelo é a simulação mês a mês que o site usa para todas as ordens de pagamento. A bola de neve é uma delas; a calculadora de quitação de dívidas roda as mesmas dívidas nas duas ordens.',
+      fields: {
+        debtName: 'Dívida',
+        balance: 'Saldo',
+        rate: 'Taxa de juros',
+        minimum: 'Pagamento mínimo',
+        addDebt: 'Adicionar uma dívida',
+        removeDebt: 'Remover esta dívida',
+        extraPayment: 'Pagamento mensal extra',
+        extraPaymentHint: 'além de todos os pagamentos mínimos',
+      },
+      result: {
+        headlineLabel: 'Juros economizados frente aos mínimos',
+        monthsToFree: 'Meses até ficar sem dívidas',
+        totalInterest: 'Juros totais',
+        totalPaid: 'Total pago',
+        minimumOnly: 'Somente os mínimos',
+        minimumsNeverCover: 'Nunca quitado',
+        minimumsNeverCoverNote:
+          'Pelo menos uma dessas dívidas cobra mais juros em um mês do que os pagamentos quitam, de modo que o saldo aumenta em vez de diminuir. Uma sequência que nunca quita as dívidas não tem cronograma concluído, portanto não informa meses nem juros: esses números descreveriam o fim da simulação, e não as dívidas.',
+        note: 'A ordem de bola de neve, sobre as dívidas e o pagamento extra que você inseriu.',
+      },
+      resultNote:
+        'As duas linhas usam as mesmas dívidas e o mesmo pagamento extra. A única coisa que muda é para onde vai o dinheiro extra.',
+      chart: {
+        title: 'O saldo na ordem de bola de neve',
+        note: 'Uma sequência que nunca quita as dívidas fica de fora: seu saldo aumenta em vez de diminuir. A linha do pagamento extra chega a zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Bola de neve' },
+          { key: 'minimumOnly', label: 'Somente os mínimos' },
+        ],
+      },
+      formula:
+        'juros do mês = saldo no início do mês × taxa anual ÷ 12; cada dívida em aberto recebe o próprio pagamento mínimo; o que sobra vai para o menor saldo e, depois de quitado, para o seguinte',
+      method: [
+        'O cálculo é uma simulação mês a mês. No início de cada mês os juros são cobrados sobre o saldo e somados a ele. O dinheiro disponível no mês é a soma de todos os pagamentos mínimos mais o pagamento extra inserido à esquerda.',
+        'Na bola de neve o dinheiro extra vai para a dívida de menor saldo. O pagamento cobre primeiro os juros daquele mês e reduz o saldo com o que sobra. Quando a dívida é quitada, o pagamento mínimo dela entra no dinheiro que vai para o próximo menor saldo, então o valor que sai da conta todo mês não diminui.',
+        'Essa é toda a diferença em relação à ordem de avalanche: o mesmo total mensal, apontado para outra dívida. O menor saldo chega a zero antes, e os juros do plano inteiro são maiores do que os que a avalanche cobra nos mesmos números.',
+      ],
+      limits: [
+        'Ela não simula taxas variáveis. Um cartão de crédito com taxa variável muda os juros conforme o índice se movimenta, e o cronograma aqui pressupõe que a taxa permanece como foi informada.',
+        'Ela não simula tarifas: tarifas de atraso, de transferência de saldo e anuais do cartão não entram no total.',
+        'Ela cobra juros mensalmente. Um cartão de crédito que compensa diariamente cobra um pouco mais ao longo do ano, e o valor real de um saldo de cartão costuma ser um pouco maior do que este.',
+        'Ela não simula uma mudança nos pagamentos mínimos, que os credores às vezes reduzem por dificuldade financeira e às vezes aumentam conforme o saldo cai.',
+      ],
+      faq: [
+        {
+          q: 'O que é a ordem de bola de neve?',
+          a: 'Cada dívida recebe o próprio pagamento mínimo, e o dinheiro extra vai para a dívida de menor saldo até quitá-la. Depois o pagamento mínimo dela entra no dinheiro que vai para o próximo menor saldo, e assim por diante.',
+        },
+        {
+          q: 'Por que a bola de neve quita uma dívida antes?',
+          a: 'Porque o dinheiro extra é apontado para o saldo que exige menos dinheiro para desaparecer. A menor dívida chega a zero nos primeiros meses, e o pagamento que ia para ela fica livre para a seguinte.',
+        },
+        {
+          q: 'Quanto a bola de neve custa em comparação com a avalanche?',
+          a: 'Mais juros no total, com as mesmas dívidas e o mesmo pagamento extra. O dinheiro extra para o menor saldo primeiro, e não a dívida mais cara, então os juros caros continuam sendo cobrados pelo caminho. A calculadora de quitação de dívidas mostra a diferença entre as duas simulações em dólares.',
+        },
+        {
+          q: 'Como os juros são calculados aqui?',
+          a: 'Sobre o saldo no início de cada mês, à taxa anual dividida por doze, e são somados ao saldo. Os pagamentos vão primeiro para esses juros e depois para o principal.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Perguntas e respostas do CFPB para consumidores',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Ferramentas para cartões de crédito e orientação ao consumidor',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Como funciona a quitação de várias dívidas',
+        },
+      ],
+    },
+
+    'debt-avalanche': {
+      name: 'Calculadora de avalanche',
+      title: 'Calculadora de avalanche: maior juros primeiro',
+      description:
+        'Calculadora de avalanche: cada real livre vai para a maior taxa de juros primeiro, com os meses até ficar sem dívidas e os juros que essa ordem economiza.',
+      short: 'Quita a maior taxa de juros primeiro, com os juros que essa ordem economiza.',
+      category: 'Dívida',
+      methodNote:
+        'O modelo é a simulação mês a mês que o site usa para todas as ordens de pagamento. A avalanche é uma delas; a calculadora de quitação de dívidas roda as mesmas dívidas nas duas ordens.',
+      fields: {
+        debtName: 'Dívida',
+        balance: 'Saldo',
+        rate: 'Taxa de juros',
+        minimum: 'Pagamento mínimo',
+        addDebt: 'Adicionar uma dívida',
+        removeDebt: 'Remover esta dívida',
+        extraPayment: 'Pagamento mensal extra',
+        extraPaymentHint: 'além de todos os pagamentos mínimos',
+      },
+      result: {
+        headlineLabel: 'Juros economizados frente aos mínimos',
+        monthsToFree: 'Meses até ficar sem dívidas',
+        totalInterest: 'Juros totais',
+        totalPaid: 'Total pago',
+        minimumOnly: 'Somente os mínimos',
+        minimumsNeverCover: 'Nunca quitado',
+        minimumsNeverCoverNote:
+          'Pelo menos uma dessas dívidas cobra mais juros em um mês do que os pagamentos quitam, de modo que o saldo aumenta em vez de diminuir. Uma sequência que nunca quita as dívidas não tem cronograma concluído, portanto não informa meses nem juros: esses números descreveriam o fim da simulação, e não as dívidas.',
+        note: 'A ordem de avalanche, sobre as dívidas e o pagamento extra que você inseriu.',
+      },
+      resultNote:
+        'As duas linhas usam as mesmas dívidas e o mesmo pagamento extra. A única coisa que muda é para onde vai o dinheiro extra.',
+      chart: {
+        title: 'O saldo na ordem de avalanche',
+        note: 'Uma sequência que nunca quita as dívidas fica de fora: seu saldo aumenta em vez de diminuir. A linha do pagamento extra chega a zero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Avalanche' },
+          { key: 'minimumOnly', label: 'Somente os mínimos' },
+        ],
+      },
+      formula:
+        'juros do mês = saldo no início do mês × taxa anual ÷ 12; cada dívida em aberto recebe o próprio pagamento mínimo; o que sobra vai para a maior taxa e, depois de quitada, para a seguinte',
+      method: [
+        'O cálculo é uma simulação mês a mês. No início de cada mês os juros são cobrados sobre o saldo e somados a ele. O dinheiro disponível no mês é a soma de todos os pagamentos mínimos mais o pagamento extra inserido à esquerda.',
+        'Na avalanche o dinheiro extra vai para a dívida com a maior taxa de juros. O pagamento cobre primeiro os juros daquele mês e reduz o saldo com o que sobra. Quando a dívida é quitada, o pagamento mínimo dela entra no dinheiro que vai para a próxima maior taxa, então o valor que sai da conta todo mês não diminui.',
+        'A ordem é escolhida para deter os juros mais caros primeiro, então com as mesmas dívidas e o mesmo pagamento extra a avalanche cobra menos juros das duas ordens. Ela não zera um saldo tão cedo quanto a bola de neve, e a calculadora mostra os meses nos dois casos.',
+      ],
+      limits: [
+        'Ela não simula taxas variáveis. Um cartão de crédito com taxa variável muda os juros conforme o índice se movimenta, e o cronograma aqui pressupõe que a taxa permanece como foi informada.',
+        'Ela não simula tarifas: tarifas de atraso, de transferência de saldo e anuais do cartão não entram no total.',
+        'Ela cobra juros mensalmente. Um cartão de crédito que compensa diariamente cobra um pouco mais ao longo do ano, e o valor real de um saldo de cartão costuma ser um pouco maior do que este.',
+        'Ela não simula uma mudança nos pagamentos mínimos, que os credores às vezes reduzem por dificuldade financeira e às vezes aumentam conforme o saldo cai.',
+      ],
+      faq: [
+        {
+          q: 'O que é a ordem de avalanche?',
+          a: 'Cada dívida recebe o próprio pagamento mínimo, e o dinheiro extra vai para a dívida com a maior taxa de juros até quitá-la. Depois o pagamento mínimo dela entra no dinheiro que vai para a próxima maior taxa, e assim por diante.',
+        },
+        {
+          q: 'Por que a avalanche custa menos em juros?',
+          a: 'Porque o dinheiro extra cai no saldo que cobra mais caro por mês. Cada real de principal retirado desse saldo detém a maior taxa do plano, então menos juros se acumulam ao longo da vida das dívidas.',
+        },
+        {
+          q: 'Quanto a avalanche economiza frente aos mínimos?',
+          a: 'A calculadora mostra a diferença entre a simulação de avalanche e essas mesmas dívidas pagas apenas com os mínimos. É um valor em dólares para os números que você inseriu, e fica vazio quando os mínimos não quitam as dívidas.',
+        },
+        {
+          q: 'Como os juros são calculados aqui?',
+          a: 'Sobre o saldo no início de cada mês, à taxa anual dividida por doze, e são somados ao saldo. Os pagamentos vão primeiro para esses juros e depois para o principal.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Perguntas e respostas do CFPB para consumidores',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Ferramentas para cartões de crédito e orientação ao consumidor',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Como funciona a quitação de várias dívidas',
+        },
+      ],
+    },
+
+    'amortization-calculator': {
+      name: 'Calculadora de amortização',
+      title: 'Calculadora de amortização: tabela do empréstimo por ano',
+      description:
+        'Calculadora de amortização: a prestação mensal de um empréstimo a taxa fixa, os juros totais e o principal, os juros e o saldo de cada ano.',
+      short: 'A prestação mensal, os juros totais e a tabela ano a ano de um único empréstimo.',
+      category: 'Início',
+      methodNote:
+        'A prestação, a tabela e o efeito de um pagamento extra de principal estão explicados abaixo. A página modela o empréstimo sozinho: imposto predial, seguro e condomínio não fazem parte dela.',
+      fields: {
+        loanAmount: 'Valor do empréstimo',
+        interestRate: 'Taxa de juros',
+        annualFixed: 'anual, fixa',
+        loanTerm: 'Prazo do empréstimo',
+        extraPrincipal: 'Principal extra',
+        perMonth: 'por mês',
+        firstPayment: 'Primeiro pagamento',
+        month: 'mês',
+      },
+      terms: {
+        years: (n: number) => `${n} ${n === 1 ? 'ano' : 'anos'}`,
+      },
+      table: {
+        heading: 'A tabela, ano a ano',
+        year: 'Ano',
+        principal: 'Principal',
+        interest: 'Juros',
+        balance: 'Saldo',
+      },
+      result: {
+        headlineLabel: 'Prestação mensal (principal e juros)',
+        totalInterest: 'Juros totais',
+        totalPaid: 'Total pago',
+        paidOff: 'Quitado',
+        note: 'A prestação, os juros e o saldo, usando os números que você inseriu.',
+      },
+      resultNote:
+        'Altere qualquer campo e a tabela é reconstruída conforme você digita. O cálculo é executado nesta página; nada é enviado para lugar nenhum.',
+      chart: {
+        title: 'O saldo e os juros, ano a ano',
+        note: 'O saldo cai conforme o empréstimo é pago, e os juros cobrados em cada ano caem junto.',
+        xAxis: 'years',
+        series: [
+          { key: 'balance', label: 'Saldo' },
+          { key: 'interest', label: 'Juros pagos' },
+        ],
+      },
+      formula: 'M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)',
+      method: [
+        'A prestação mensal vem da fórmula padrão de amortização, a mesma que um credor usa:',
+        'P é o valor emprestado, r é a taxa anual dividida por doze e n é o prazo em meses. A partir desse número a tabela é construída mês a mês: os juros são cobrados sobre o saldo em aberto no início do mês, e o que resta da prestação depois desses juros reduz o saldo.',
+        'A tabela agrupa os meses em anos. Cada linha é um ano de pagamentos: o principal que foi para o saldo, os juros cobrados e o saldo ainda em aberto no fim do ano.',
+        'Um pagamento mensal extra vai para o principal, então reduz o saldo sobre o qual os juros do mês seguinte são cobrados. A prestação continua igual, o empréstimo termina antes e os juros totais caem.',
+      ],
+      limits: [
+        'Ela modela apenas taxa fixa. Um empréstimo de taxa variável ou uma linha de crédito muda os juros conforme o índice se movimenta, e esta tabela pressupõe que a taxa permanece como foi informada.',
+        'Ela cobre apenas o empréstimo. Imposto predial, seguro residencial e taxa de condomínio são custos ao lado do empréstimo e não estão nestes números.',
+        'Ela não inclui tarifas: taxa de abertura, pontos, custos de fechamento e tarifas de atraso não entram no total.',
+        'Pressupõe um pagamento todo mês, sem nenhum atrasado ou vencido, e uma taxa que não muda antes de o empréstimo ser quitado.',
+      ],
+      faq: [
+        {
+          q: 'O que é uma tabela de amortização?',
+          a: 'É o empréstimo escrito pagamento por pagamento: quanto de cada prestação são juros, quanto reduz o saldo e o que sobra depois. A tabela desta página é essa mesma, agrupada por anos.',
+        },
+        {
+          q: 'Como a prestação mensal é calculada?',
+          a: 'Pela fórmula padrão de amortização: M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1), em que P é o valor emprestado, r é a taxa mensal e n é o número de pagamentos. A prestação é constante; só muda a divisão entre juros e principal.',
+        },
+        {
+          q: 'Por que os primeiros pagamentos são quase todos juros?',
+          a: 'Porque os juros são cobrados sobre o saldo em aberto no início do mês, e no primeiro ano esse saldo está perto do empréstimo inteiro. Assim os juros levam a maior parte da prestação e a parcela de principal é pequena; ao longo do prazo as duas se invertem.',
+        },
+        {
+          q: 'Qual é a prestação de um empréstimo de $320,000 a 6.5% em 30 anos?',
+          a: 'São $2,022.62 por mês, e os juros ao longo da vida do empréstimo são $408,140.64. No total são devolvidos $728,140.64 pelos $320,000 emprestados.',
+        },
+        {
+          q: 'O que acontece com o último pagamento?',
+          a: 'Uma prestação arredondada deixa alguns centavos em aberto no fim do prazo, então o último pagamento é ajustado para fechar o empréstimo exatamente em zero. Os credores ajustam o último pagamento da mesma forma.',
+        },
+        {
+          q: 'Um pagamento extra encurta o prazo ou reduz a prestação?',
+          a: 'Encurta o prazo. O extra vai para o principal, então o saldo sobre o qual os juros do mês seguinte são cobrados fica menor enquanto a prestação continua igual. O empréstimo termina antes e os juros totais caem.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Como calcular uma prestação de hipoteca',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-calculate-my-mortgage-payment-en-144/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'how-to-read-an-amortization-schedule',
+          title: 'Como ler uma tabela de amortização',
+        },
+        {
+          slug: 'how-mortgage-amortization-works',
+          title: 'Como funciona a amortização de um financiamento imobiliário',
         },
       ],
     },

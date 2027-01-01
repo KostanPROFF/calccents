@@ -36,11 +36,14 @@ const { slug, locale, class: className } = Astro.props;
 /** The key each picture's alt text sits under in the dictionary. */
 const ALT_KEYS = {
   'mortgage-payment': 'mortgagePayment',
+  'amortization-calculator': 'amortizationSchedule',
   'rent-vs-buy': 'rentVsBuy',
   'compound-interest': 'compoundInterest',
   'net-pay': 'netPay',
   'income-tax': 'incomeTax',
   'debt-payoff': 'debtPayoff',
+  'debt-snowball': 'debtSnowball',
+  'debt-avalanche': 'debtAvalanche',
 } as const satisfies Record<ToolSlug, keyof UiDictionary['illustration']>;
 
 const alt = getUi(locale).illustration?.[ALT_KEYS[slug]] ?? '';
@@ -76,6 +79,22 @@ const SCENES: Record<ToolSlug, Scene> = {
       { x: 70, y: 56 },
       { x: 150, y: 78 },
       { x: 196, y: 98 },
+    ],
+  },
+  // The same loan on its own: the balance falls and the interest paid each
+  // year falls with it, with the year columns behind them.
+  'amortization-calculator': {
+    grid: [50, 86, 118],
+    columns: [
+      { x: 112, y: 100, w: 5, h: 40 },
+      { x: 140, y: 108, w: 5, h: 32 },
+      { x: 168, y: 116, w: 5, h: 24 },
+      { x: 196, y: 124, w: 5, h: 16 },
+    ],
+    dots: [
+      { x: 56, y: 52 },
+      { x: 128, y: 66 },
+      { x: 188, y: 96 },
     ],
   },
   // The two costs run past each other; the marker sits where they meet.
@@ -151,6 +170,36 @@ const SCENES: Record<ToolSlug, Scene> = {
       { x: 28, y: 40 },
       { x: 120, y: 60 },
       { x: 212, y: 36 },
+    ],
+  },
+  // The smallest balance first: the shortest bar is the one picked out.
+  'debt-snowball': {
+    grid: [44, 80, 116],
+    columns: [
+      { x: 30, y: 108, w: 4, h: 32 },
+      { x: 84, y: 96, w: 4, h: 44 },
+      { x: 150, y: 84, w: 4, h: 56 },
+      { x: 206, y: 70, w: 4, h: 70 },
+    ],
+    dots: [
+      { x: 36, y: 62 },
+      { x: 120, y: 44 },
+      { x: 198, y: 40 },
+    ],
+  },
+  // The highest rate first: the tallest bar is the one picked out.
+  'debt-avalanche': {
+    grid: [44, 80, 116],
+    columns: [
+      { x: 30, y: 70, w: 4, h: 70 },
+      { x: 84, y: 84, w: 4, h: 56 },
+      { x: 150, y: 96, w: 4, h: 44 },
+      { x: 206, y: 108, w: 4, h: 32 },
+    ],
+    dots: [
+      { x: 34, y: 40 },
+      { x: 118, y: 46 },
+      { x: 196, y: 60 },
     ],
   },
 };
@@ -578,6 +627,144 @@ const fillWideId = nextFigureId(`tool-fill-wide-${slug}`);
             vector-effect="non-scaling-stroke"
           />
           <circle cx="40.5" cy="64" r="3" fill="var(--accent)" />
+        </g>
+      )
+    }
+
+    {
+      slug === 'amortization-calculator' && (
+        <g>
+          {/* The balance left on the loan, falling away. */}
+          <path
+            d="M18 34 C 56 70 96 94 134 112 C 168 126 196 132 222 134 L222 140 L18 140 Z"
+            fill={`url(#${fillId})`}
+          />
+          <path
+            d="M18 34 C 56 70 96 94 134 112 C 168 126 196 132 222 134"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+          {/* The interest charged each year, falling with the balance. */}
+          <path
+            d="M18 60 C 80 74 150 92 222 110"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+          {/* The principal part of the payment, rising as the balance falls. */}
+          <path
+            d="M18 122 C 90 122 160 106 222 84"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1"
+            stroke-dasharray="4 4"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+          <circle cx="134" cy="112" r="3" fill="var(--accent)" />
+        </g>
+      )
+    }
+
+    {
+      slug === 'debt-snowball' && (
+        <g>
+          {/* The order the snowball pays: the shortest balance is first. */}
+          <rect
+            x="30"
+            y="106"
+            width="17"
+            height="34"
+            fill={`url(#${fillId})`}
+            stroke="var(--accent)"
+            stroke-width="1.75"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="62"
+            y="94"
+            width="17"
+            height="46"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="94"
+            y="82"
+            width="17"
+            height="58"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="126"
+            y="68"
+            width="17"
+            height="72"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <circle cx="38.5" cy="102" r="3" fill="var(--accent)" />
+        </g>
+      )
+    }
+
+    {
+      slug === 'debt-avalanche' && (
+        <g>
+          {/* The order the avalanche pays: the priciest balance is first. */}
+          <rect
+            x="30"
+            y="68"
+            width="17"
+            height="72"
+            fill={`url(#${fillId})`}
+            stroke="var(--accent)"
+            stroke-width="1.75"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="62"
+            y="82"
+            width="17"
+            height="58"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="94"
+            y="94"
+            width="17"
+            height="46"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <rect
+            x="126"
+            y="106"
+            width="17"
+            height="34"
+            fill="none"
+            stroke="var(--text-muted)"
+            stroke-width="1.15"
+            vector-effect="non-scaling-stroke"
+          />
+          <circle cx="38.5" cy="64" r="3" fill="var(--accent)" />
         </g>
       )
     }

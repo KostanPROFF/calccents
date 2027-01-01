@@ -1,0 +1,430 @@
+---
+/**
+ * One payoff order, worked through.
+ *
+ * The avalanche and the snowball are the same simulation run with a
+ * different order for the extra money, and the simulation lives in
+ * `src/lib/calc/debtPayoff.ts`. This component does not re-implement it:
+ * the page passes the order it is about, and the numbers come from the same
+ * `comparePayoff` the debt payoff calculator calls, so a figure printed here
+ * and the same figure printed there cannot disagree.
+ *
+ * The minimum-payments-only run is drawn beside the order, because the
+ * interest saved against the minimums is the figure the order is measured
+ * by.
+ */
+import { toolAgentDescription, toolAgentName } from '../../config/tools.ts';
+import ResultPanel from '../ResultPanel.astro';
+import ResultChart from '../ResultChart.astro';
+import AdSlot from '../AdSlot.astro';
+import type { Locale } from '../../i18n/locales.ts';
+import { getUi } from '../../i18n/ui/index.ts';
+
+interface Props {
+  locale: Locale;
+  /** Which of the two order pages this is. */
+  slug?: 'debt-snowball' | 'debt-avalanche';
+}
+
+const { locale, slug = 'debt-snowball' } = Astro.props;
+const ui = getUi(locale);
+const copy = ui.tool[slug];
+/** The order the engine runs for this page. */
+const order = slug === 'debt-snowball' ? 'snowball' : 'avalanche';
+---
+
+<div>
+  <form class="card" id="ds-form" data-order={order}
+    toolname={toolAgentName(slug)} tooldescription={toolAgentDescription(slug)} novalidate>
+    <div class="debt-rows" id="ds-rows">
+      <div class="debt-row" data-debt-row>
+        <label class="field">
+          <span class="field__label">{copy.fields.debtName}</span>
+          <span class="field__control">
+            <input class="input" data-field="name" type="text" value="" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">{copy.fields.balance}</span>
+          <span class="field__control">
+            <span class="field__prefix" aria-hidden="true">$</span>
+            <input class="input input--prefixed" data-field="balance" type="number"
+              inputmode="decimal" step="100" min="0" value="12000" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">{copy.fields.rate}</span>
+          <span class="field__control">
+            <input class="input" data-field="rate" type="number" inputmode="decimal"
+              step="0.01" min="0" max="100" value="19.99" />
+            <span class="field__suffix" aria-hidden="true">%</span>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">{copy.fields.minimum}</span>
+          <span class="field__control">
+            <span class="field__prefix" aria-hidden="true">$</span>
+            <input class="input input--prefixed" data-field="minimum" type="number"
+              inputmode="decimal" step="10" min="0" value="120" />
+          </span>
+        </label>
+        <button type="button" class="debt-row__remove" data-action="remove"
+          aria-label={copy.fields.removeDebt}>
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="btn" id="ds-add" style="margin-top: var(--space-4);">
+      {copy.fields.addDebt}
+    </button>
+
+    <label class="field" for="ds-extra" style="margin-top: var(--space-6);">
+      <span class="field__label">
+        {copy.fields.extraPayment}
+        <span class="field__hint">{copy.fields.extraPaymentHint}</span>
+      </span>
+      <span class="field__control">
+        <span class="field__prefix" aria-hidden="true">$</span>
+        <input class="input input--prefixed" id="ds-extra" type="number"
+          inputmode="decimal" step="25" min="0" value="300" />
+      </span>
+    </label>
+  </form>
+</div>
+
+<div class="tool-panel">
+  <ResultPanel
+    headlineId="ds-saved"
+    headlineLabel={copy.result.headlineLabel}
+    headline="—"
+    stats={[
+      { id: 'ds-months', label: copy.result.monthsToFree, value: '—' },
+      { id: 'ds-interest', label: copy.result.totalInterest, value: '—' },
+      { id: 'ds-paid', label: copy.result.totalPaid, value: '—' },
+      { id: 'ds-min-months', label: `${copy.result.minimumOnly} — ${copy.result.monthsToFree}`, value: '—' },
+      { id: 'ds-min-interest', label: `${copy.result.minimumOnly} — ${copy.result.totalInterest}`, value: '—' },
+    ]}
+    note={copy.result.note}
+  />
+  <ResultChart
+    chartId="ds-chart"
+    title={copy.chart?.title}
+    note={copy.chart?.note}
+    emptyText={ui.chart?.empty}
+    xAxis={copy.chart?.xAxis}
+    yearsLabel={ui.chart?.years}
+    monthsLabel={ui.chart?.months}
+    startLabel={ui.chart?.start}
+    endLabel={ui.chart?.end}
+    series={copy.chart?.series}
+  />
+  <p class="muted-block" style="margin-top: var(--space-4);">
+    {copy.resultNote}
+  </p>
+  {/*
+    Shown only when the minimum payments do not cover the interest. Without
+    it the panel would print a payoff date for a schedule that never ends.
+  */}
+  <p class="debt-warning" id="ds-warning" hidden>
+    {copy.result.minimumsNeverCoverNote}
+  </p>
+  <AdSlot placement="result" />
+</div>
+
+<template id="ds-row-template">
+  <div class="debt-row" data-debt-row>
+    <label class="field">
+      <span class="field__label" data-label="debtName"></span>
+      <span class="field__control">
+        <input class="input" data-field="name" type="text" value="" />
+      </span>
+    </label>
+    <label class="field">
+      <span class="field__label" data-label="balance"></span>
+      <span class="field__control">
+        <span class="field__prefix" aria-hidden="true">$</span>
+        <input class="input input--prefixed" data-field="balance" type="number"
+          inputmode="decimal" step="100" min="0" value="0" />
+      </span>
+    </label>
+    <label class="field">
+      <span class="field__label" data-label="rate"></span>
+      <span class="field__control">
+        <input class="input" data-field="rate" type="number" inputmode="decimal"
+          step="0.01" min="0" max="100" value="0" />
+        <span class="field__suffix" aria-hidden="true">%</span>
+      </span>
+    </label>
+    <label class="field">
+      <span class="field__label" data-label="minimum"></span>
+      <span class="field__control">
+        <span class="field__prefix" aria-hidden="true">$</span>
+        <input class="input input--prefixed" data-field="minimum" type="number"
+          inputmode="decimal" step="10" min="0" value="0" />
+      </span>
+    </label>
+    <button type="button" class="debt-row__remove" data-action="remove" data-label-aria="removeDebt">
+      &times;
+    </button>
+  </div>
+</template>
+
+{/*
+  The row template carries no words of its own: the labels of the language
+  the page is in travel with the page as JSON, the same way the debt payoff
+  calculator hands them to its script.
+*/}
+<script type="application/json" id="ds-row-labels" set:html={JSON.stringify({
+  debtName: copy.fields.debtName,
+  balance: copy.fields.balance,
+  rate: copy.fields.rate,
+  minimum: copy.fields.minimum,
+  removeDebt: copy.fields.removeDebt,
+  minimumsNeverCover: copy.result.minimumsNeverCover,
+})} />
+
+<script>
+  import { comparePayoff, type Debt, type PayoffResult } from '../../lib/calc/debtPayoff.ts';
+  import { formatCurrency, formatNumber } from '../../lib/calc/money.ts';
+  import { parseNumber } from '../../lib/client/dom.ts';
+  import { renderChart } from '../../lib/client/chartView.ts';
+
+  const form = document.getElementById('ds-form');
+  const rowsContainer = document.getElementById('ds-rows');
+  const template = document.getElementById('ds-row-template') as HTMLTemplateElement | null;
+
+  /** The order this page is about, written into the form by the server. */
+  const order = form?.dataset.order === 'snowball' ? 'snowball' : 'avalanche';
+
+  const labelsElement = document.getElementById('ds-row-labels');
+  let labels: Record<string, string> = {};
+  try {
+    labels = labelsElement?.textContent
+      ? (JSON.parse(labelsElement.textContent) as Record<string, string>)
+      : {};
+  } catch {
+    labels = {};
+  }
+
+  function labelRow(row: Element): void {
+    row.querySelectorAll<HTMLElement>('[data-label]').forEach((element) => {
+      const key = element.dataset.label;
+      if (key && labels[key]) element.textContent = labels[key];
+    });
+    row.querySelectorAll<HTMLElement>('[data-label-aria]').forEach((element) => {
+      const key = element.dataset.labelAria;
+      if (key && labels[key]) element.setAttribute('aria-label', labels[key]);
+    });
+  }
+
+  function readRows(): Debt[] {
+    if (!rowsContainer) return [];
+    const debts: Debt[] = [];
+    const rows = rowsContainer.querySelectorAll('[data-debt-row]');
+    rows.forEach((row, index) => {
+      const read = (field: string): number => {
+        const input = row.querySelector(`[data-field="${field}"]`) as HTMLInputElement | null;
+        if (!input) return 0;
+        const parsed = parseNumber(input.value);
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+      const nameInput = row.querySelector('[data-field="name"]') as HTMLInputElement | null;
+      debts.push({
+        id: `d${index}`,
+        name: nameInput?.value.trim() || `${labels.debtName ?? 'Debt'} ${index + 1}`,
+        balance: Math.max(0, read('balance')),
+        aprPercent: Math.max(0, read('rate')),
+        minimumPayment: Math.max(0, read('minimum')),
+      });
+    });
+    return debts.filter((debt) => debt.balance > 0);
+  }
+
+  /** The combined balance of every debt at the end of each year. */
+  function balanceByYear(result: PayoffResult): Map<number, number> {
+    const totals = new Map<number, number>();
+    for (const row of result.yearlyBalances) {
+      const total = Object.values(row.balances).reduce((sum, value) => sum + value, 0);
+      totals.set(row.year, total);
+    }
+    return totals;
+  }
+
+  /*
+   * Two lines: the order this page is about, and the same debts paid at the
+   * minimums only. A run that never clears the debts is left out, because
+   * its balance grows instead of falling and the shape of it would describe
+   * the end of the simulation rather than a schedule.
+   */
+  function drawChart(runs: { key: string; result: PayoffResult }[]): void {
+    const finished = runs.filter((run) => run.result.paidOff);
+    const totals = finished.map((run) => ({
+      key: run.key,
+      balances: balanceByYear(run.result),
+    }));
+    const years = [
+      ...new Set(totals.flatMap((run) => [...run.balances.keys()])),
+    ].sort((a, b) => a - b);
+
+    renderChart('ds-chart', {
+      kind: 'line',
+      xValues: years,
+      series: totals.map((run) => ({
+        key: run.key,
+        values: years.map((year) => run.balances.get(year) ?? 0),
+      })),
+    });
+  }
+
+  function setText(id: string, value: string): void {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  function setWarning(visible: boolean): void {
+    const element = document.getElementById('ds-warning');
+    if (element) element.hidden = !visible;
+  }
+
+  /*
+   * A run that never clears the debts has no months and no interest to
+   * report: the balance grows instead of falling, and the figures would
+   * describe the stop of the simulation rather than the debts.
+   */
+  function setRun(monthsId: string, interestId: string, result: PayoffResult): void {
+    if (!result.paidOff) {
+      setText(monthsId, labels.minimumsNeverCover ?? '—');
+      setText(interestId, '—');
+      return;
+    }
+    setText(monthsId, formatNumber(result.months));
+    setText(interestId, formatCurrency(result.totalInterest));
+  }
+
+  function recalculate(): void {
+    const debts = readRows();
+    const extraInput = document.getElementById('ds-extra') as HTMLInputElement | null;
+    const extra = extraInput ? Math.max(0, parseNumber(extraInput.value) || 0) : 0;
+
+    if (debts.length === 0) {
+      for (const id of ['ds-saved', 'ds-months', 'ds-interest', 'ds-paid', 'ds-min-months', 'ds-min-interest']) {
+        setText(id, '—');
+      }
+      setWarning(false);
+      renderChart('ds-chart', { kind: 'line', series: [] });
+      return;
+    }
+
+    const comparison = comparePayoff(debts, extra);
+    const chosen = order === 'snowball' ? comparison.snowball : comparison.avalanche;
+    const saved = order === 'snowball'
+      ? comparison.interestSavedSnowball
+      : comparison.interestSavedAvalanche;
+
+    setText('ds-saved', saved === null ? '—' : formatCurrency(saved));
+    setRun('ds-months', 'ds-interest', chosen);
+    setText('ds-paid', chosen.paidOff ? formatCurrency(chosen.totalPaid) : '—');
+    setRun('ds-min-months', 'ds-min-interest', comparison.minimumOnly);
+    setWarning(!chosen.paidOff || !comparison.minimumOnly.paidOff);
+
+    drawChart([
+      { key: 'order', result: chosen },
+      { key: 'minimumOnly', result: comparison.minimumOnly },
+    ]);
+  }
+
+  document.getElementById('ds-add')?.addEventListener('click', () => {
+    if (!rowsContainer || !template) return;
+    const fragment = template.content.cloneNode(true) as DocumentFragment;
+    const row = fragment.querySelector('[data-debt-row]');
+    if (row) labelRow(row);
+    rowsContainer.appendChild(fragment);
+    recalculate();
+  });
+
+  rowsContainer?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const button = target?.closest('[data-action="remove"]') as HTMLElement | null;
+    if (!button) return;
+    const row = button.closest('[data-debt-row]');
+    const rows = rowsContainer.querySelectorAll('[data-debt-row]');
+    // The last row stays: a calculator with nothing to calculate is not a
+    // useful state to leave the reader in.
+    if (rows.length <= 1) {
+      row?.querySelectorAll('input').forEach((input) => {
+        (input as HTMLInputElement).value = '0';
+      });
+    } else {
+      row?.remove();
+    }
+    recalculate();
+  });
+
+  rowsContainer?.addEventListener('input', recalculate);
+  rowsContainer?.addEventListener('change', recalculate);
+  document.getElementById('ds-extra')?.addEventListener('input', recalculate);
+  document.getElementById('ds-extra')?.addEventListener('change', recalculate);
+
+  recalculate();
+</script>
+
+<style>
+  /*
+   * One debt per row: the four numbers side by side, and the button that
+   * takes the row away on the right. The row is a grid rather than a stack
+   * because the numbers belong next to each other.
+   */
+  .debt-rows {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .debt-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    align-items: end;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .debt-row__remove {
+    justify-self: start;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .debt-row__remove:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .debt-warning {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 2px solid var(--border-strong);
+    background: var(--surface-2, var(--surface, transparent));
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 720px) {
+    .debt-row {
+      grid-template-columns: 1.1fr 0.9fr 0.7fr 0.9fr auto;
+    }
+
+    .debt-row__remove {
+      justify-self: end;
+      margin-bottom: 0.25rem;
+    }
+  }
+</style>

@@ -22,10 +22,12 @@ import MortgageCalculator from './tools/MortgageCalculator.astro';
 import NetPayCalculator from './tools/NetPayCalculator.astro';
 import IncomeTaxCalculator from './tools/IncomeTaxCalculator.astro';
 import DebtPayoffCalculator from './tools/DebtPayoffCalculator.astro';
+import DebtStrategyCalculator from './tools/DebtStrategyCalculator.astro';
+import AmortizationCalculator from './tools/AmortizationCalculator.astro';
 import RentVsBuyCalculator from './tools/RentVsBuyCalculator.astro';
 import CompoundInterestCalculator from './tools/CompoundInterestCalculator.astro';
 import { getSite } from '../config/site.ts';
-import { getTool, type ToolSlug } from '../config/tools.ts';
+import { getTool, relatedToolsFor, type ToolSlug } from '../config/tools.ts';
 import { breadcrumbList } from '../config/breadcrumbs.ts';
 import { getUi } from '../i18n/ui/index.ts';
 import { formatDate, localePath, type Locale } from '../i18n/locales.ts';
@@ -33,6 +35,8 @@ import { getGuides, guideHref, guideSlug } from '../i18n/guides.ts';
 import { guideSlugsForTool } from '../config/relatedContent.ts';
 import RentVsBuyLocation from './tools/RentVsBuyLocation.astro';
 import MortgagePaymentExamples from './tools/MortgagePaymentExamples.astro';
+import ToolGlyph from './visuals/ToolGlyph.astro';
+import { tileHue } from './visuals/toolGlyphs.ts';
 
 interface Props {
   slug: ToolSlug;
@@ -49,11 +53,14 @@ const reviewedOn = formatDate(tool.reviewedOn, locale);
 
 const CALCULATORS = {
   'mortgage-payment': MortgageCalculator,
+  'amortization-calculator': AmortizationCalculator,
   'rent-vs-buy': RentVsBuyCalculator,
   'compound-interest': CompoundInterestCalculator,
   'net-pay': NetPayCalculator,
   'income-tax': IncomeTaxCalculator,
   'debt-payoff': DebtPayoffCalculator,
+  'debt-snowball': DebtStrategyCalculator,
+  'debt-avalanche': DebtStrategyCalculator,
 } as const;
 
 /**
@@ -101,6 +108,23 @@ const relatedGuides = guideSlugsForTool(slug, [...curatedTitles.keys()], transla
 });
 
 const path = localePath(locale, `/tools/${slug}/`);
+
+/**
+ * The other calculators this page points at.
+ *
+ * The list comes from the registry rather than from the dictionary, so the
+ * same links appear in every language and the names are the names the site
+ * already prints for those calculators.
+ */
+const relatedTools = relatedToolsFor(slug).map((slugValue) => {
+  const related = getTool(slugValue, locale);
+  return {
+    slug: slugValue,
+    href: localePath(locale, `/tools/${slugValue}/`),
+    name: related.name,
+    short: related.short,
+  };
+});
 
 const softwareApplication = {
   '@context': 'https://schema.org',
@@ -175,8 +199,40 @@ const breadcrumbs = breadcrumbList(
     </div>
 
     <div class="tool-layout">
-      <Calculator locale={locale} />
+      {
+        /*
+         * The two order pages share one component and differ only in the
+         * order it is given, so they are rendered here rather than through
+         * the map, which would have to hand every calculator a slug it does
+         * not take.
+         */
+        slug === 'debt-snowball' || slug === 'debt-avalanche' ? (
+          <DebtStrategyCalculator locale={locale} slug={slug} />
+        ) : (
+          <Calculator locale={locale} />
+        )
+      }
     </div>
+
+    {
+      relatedTools.length > 0 && (
+        <section class="section-sm">
+          <h2>{ui.ui.relatedCalculators}</h2>
+          <div class="grid grid--2" style="margin-top: var(--space-5);">
+            {relatedTools.map((related) => (
+              <a class="tile" href={related.href} style={tileHue(related.slug)}>
+                <span class="tile__head">
+                  <ToolGlyph slug={related.slug} />
+                </span>
+                <span class="tile__title">{related.name}</span>
+                <span class="tile__text">{related.short}</span>
+                <span class="tile__meta">{ui.ui.calculate}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
     {
       /*

@@ -30,11 +30,14 @@ export const es = {
     siteHeading: 'Sitio',
     calculators: {
       'mortgage-payment': 'Pago de hipoteca',
+      'amortization-calculator': 'Tabla de amortización',
       'rent-vs-buy': 'Alquiler o compra',
       'compound-interest': 'Interés compuesto',
       'net-pay': 'Salario neto',
       'income-tax': 'Impuesto federal sobre la renta',
       'debt-payoff': 'Amortización de deudas',
+      'debt-snowball': 'Bola de nieve',
+      'debt-avalanche': 'Avalancha',
     },
     links: {
       guides: 'Guías',
@@ -73,6 +76,7 @@ export const es = {
     sourcesNote: 'Estas son las fuentes primarias detrás de las cifras y el método de esta guía.',
     calculatorsBehindThisGuide: 'Calculadoras detrás de esta guía',
     relatedGuides: 'Más guías sobre el tema',
+    relatedCalculators: 'Otras calculadoras',
     published: 'Publicado',
     lastReviewed: 'Última revisión',
     reviewedBy: 'Revisado por',
@@ -107,7 +111,7 @@ export const es = {
       'Calculadoras gratis de hipoteca, alquiler, interés, salario, impuestos y deudas. Con cada fórmula.',
     eyebrow: 'Calculadoras financieras',
     heading: 'Conoce la cifra antes de decidir',
-    lede: 'Calccents reúne seis calculadoras financieras gratuitas —pago de hipoteca, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta y pago de deudas— y guías que explican la aritmética que hay detrás. Cada fórmula está escrita, cada supuesto te corresponde a ti y ninguna página te dice qué hacer con el resultado.',
+    lede: 'Calccents reúne nueve calculadoras financieras gratuitas —pago de hipoteca, tabla de amortización, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta, pago de deudas, bola de nieve y avalancha— y guías que explican la aritmética que hay detrás. Cada fórmula está escrita, cada supuesto te corresponde a ti y ninguna página te dice qué hacer con el resultado.',
     cta: 'Ver las calculadoras',
     calculatorsEyebrow: 'Las calculadoras',
     calculatorsHeading: '¿Qué calculadoras hay en el sitio?',
@@ -147,7 +151,7 @@ export const es = {
     faq: [
       {
         q: '¿Qué es Calccents?',
-        a: 'Calccents es un sitio gratuito con seis calculadoras financieras (pago de hipoteca, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta y pago de deudas) y guías que explican la aritmética que hay detrás. Cada herramienta muestra su fórmula, sus supuestos y sus fuentes.',
+        a: 'Calccents es un sitio gratuito con nueve calculadoras financieras (pago de hipoteca, tabla de amortización, alquilar o comprar, interés compuesto, salario neto, impuesto federal sobre la renta, pago de deudas, bola de nieve y avalancha) y guías que explican la aritmética que hay detrás. Cada herramienta muestra su fórmula, sus supuestos y sus fuentes.',
       },
       {
         q: '¿Las calculadoras cuestan algo o piden una cuenta?',
@@ -181,6 +185,9 @@ export const es = {
       'Una pila de tramos fiscales, cada uno más ancho que el de arriba',
     debtPayoff:
       'Dos juegos de barras, uno por cada orden en el que se pueden saldar las deudas',
+    amortizationSchedule: 'Un saldo de préstamo que baja con el tiempo, con los intereses y el capital al lado',
+    debtSnowball: 'Cuatro saldos en fila, con el más pequeño destacado primero',
+    debtAvalanche: 'Cuatro saldos en fila, con el más caro destacado primero',
   },
 
   heroVisual: {
@@ -199,7 +206,7 @@ export const es = {
   toolsIndex: {
     title: 'Calculadoras financieras gratuitas',
     description:
-      'Seis calculadoras gratuitas: hipoteca, alquilar o comprar, interés compuesto, sueldo neto, impuesto sobre la renta y deudas. Cada una muestra su fórmula.',
+      'Nueve calculadoras gratuitas: hipoteca, amortización, alquiler o compra, interés compuesto, sueldo neto, impuestos y deudas. Cada una muestra su fórmula.',
     heading: 'Calculadoras financieras gratuitas',
     lede: 'Cada calculadora muestra la fórmula que usa, enumera los supuestos que hay detrás del resultado y dice con claridad lo que no hace. Ningún resultado pide una dirección de correo ni una cuenta.',
     whatTheseAre: 'Qué son estas herramientas',
@@ -240,7 +247,7 @@ export const es = {
     lede: '{name} publica calculadoras financieras y las explicaciones que hay detrás de ellas. Es un sitio pequeño con un propósito concreto: producir una cifra que puedas comprobar y mostrarte la cuenta que la produjo.',
     isHeading: 'Qué es este sitio',
     isBody: [
-      'Seis calculadoras, {guides} y las fuentes primarias en las que se basan. Las calculadoras toman los números que introduces y aplican una fórmula publicada: la fórmula de amortización de una hipoteca, una comparación de efectivo mes a mes entre alquiler y compra, la fórmula del interés compuesto para un saldo de ahorro y los cálculos de pago de deudas, impuesto sobre la renta y salario neto.',
+      'Nueve calculadoras, {guides} y las fuentes primarias en las que se basan. Las calculadoras toman los números que introduces y aplican una fórmula publicada: la fórmula de amortización de una hipoteca y de un préstamo, una comparación de efectivo mes a mes entre alquiler y compra, la fórmula del interés compuesto para un saldo de ahorro y los cálculos de pago de deudas en cualquiera de los dos órdenes, impuesto sobre la renta y salario neto.',
       'El sitio se financia con publicidad gráfica, y eso condiciona cómo está construido. Las páginas cargan rápido y llevan poco JavaScript, así que una calculadora responde igual de rápido en un teléfono viejo que en un ordenador. Ninguna calculadora pide una dirección de correo, y ningún resultado está bloqueado.',
     ],
     isNotHeading: 'Qué no es este sitio',
@@ -574,7 +581,7 @@ export const es = {
     title: 'Página no encontrada',
     description: 'Esa página no existe en este sitio. Esto es donde vive realmente todo.',
     heading: 'Página no encontrada',
-    lede: 'Esa URL no existe aquí. Todo lo que publica el sitio es una de las tres calculadoras, las guías que hay detrás o las páginas que explican de dónde salen los números.',
+    lede: 'Esa URL no existe aquí. Todo lo que publica el sitio es una de las nueve calculadoras, las guías que hay detrás o las páginas que explican de dónde salen los números.',
     calculators: {
       title: 'Calculadoras',
       text: 'Pago de hipoteca, alquiler frente a compra, interés compuesto.',
@@ -1418,6 +1425,290 @@ export const es = {
       ],
       relatedGuides: [
         { slug: 'debt-payoff-calculator-explained', title: 'Cómo funciona amortizar varias deudas' },
+      ],
+    },
+
+    'debt-snowball': {
+      name: 'Calculadora de bola de nieve',
+      title: 'Calculadora de bola de nieve: primero el saldo menor',
+      description:
+        'Calculadora de bola de nieve: cada dólar libre va al saldo más pequeño primero, con los meses hasta quedar libre de deudas y los intereses que cuesta.',
+      short: 'Primero se liquida el saldo más pequeño, con los meses hasta quedar sin deudas.',
+      category: 'Deuda',
+      methodNote:
+        'El modelo es la simulación mes a mes que el sitio usa para cada orden de pago. La bola de nieve es uno de los órdenes; la calculadora de pago de deudas pasa las mismas deudas por los dos.',
+      fields: {
+        debtName: 'Deuda',
+        balance: 'Saldo',
+        rate: 'Tipo de interés',
+        minimum: 'Pago mínimo',
+        addDebt: 'Añadir una deuda',
+        removeDebt: 'Quitar esta deuda',
+        extraPayment: 'Pago mensual extra',
+        extraPaymentHint: 'además de cada pago mínimo',
+      },
+      result: {
+        headlineLabel: 'Interés ahorrado frente a los mínimos',
+        monthsToFree: 'Meses hasta quedar libre de deudas',
+        totalInterest: 'Interés total',
+        totalPaid: 'Total pagado',
+        minimumOnly: 'Solo mínimos',
+        minimumsNeverCover: 'Nunca se salda',
+        minimumsNeverCoverNote:
+          'A al menos una de estas deudas se le cobran más intereses en un mes de los que cubren los pagos, así que ese saldo crece en lugar de bajar. Una simulación que nunca salda las deudas no tiene un calendario terminado, así que no informa de meses ni de intereses: esas cifras describirían el final de la simulación, no las deudas.',
+        note: 'El orden de bola de nieve, con las deudas y el pago extra que introdujiste.',
+      },
+      resultNote:
+        'Las dos líneas usan las mismas deudas y el mismo pago extra. Lo único que cambia es a dónde va el dinero extra.',
+      chart: {
+        title: 'El saldo con el orden de bola de nieve',
+        note: 'Una simulación que nunca salda las deudas queda fuera: su saldo crece en lugar de bajar. La línea del pago extra llega a cero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Bola de nieve' },
+          { key: 'minimumOnly', label: 'Solo mínimos' },
+        ],
+      },
+      formula:
+        'interés del mes = saldo al inicio del mes × tasa anual ÷ 12; cada deuda abierta recibe su pago mínimo; lo que queda va al saldo más pequeño y, una vez saldado, al siguiente',
+      method: [
+        'El cálculo es una simulación mes a mes. Al inicio de cada mes se cobran los intereses sobre el saldo y se suman a él. El dinero disponible ese mes es la suma de todos los pagos mínimos más el pago extra introducido a la izquierda.',
+        'Con la bola de nieve el dinero extra va a la deuda con el saldo más pequeño. El pago cubre primero los intereses de ese mes y reduce el saldo con lo que sobra. Cuando la deuda queda saldada, su pago mínimo se suma al dinero que va al siguiente saldo más pequeño, así que la cantidad que sale de la cuenta cada mes no baja.',
+        'Esa es toda la diferencia con el orden de avalancha: el mismo total mensual, dirigido a otra deuda. El saldo más pequeño llega a cero antes, y los intereses del plan completo son mayores que los que cobra la avalancha con las mismas cifras.',
+      ],
+      limits: [
+        'No modela los tipos variables. Una tarjeta de crédito con tipo variable cambia los intereses según se mueva el índice, y el calendario de aquí supone que el tipo se mantiene donde se escribió.',
+        'No modela las comisiones: los recargos por pago tardío, las comisiones por traspaso de saldo y las cuotas anuales de las tarjetas no están en el total.',
+        'Carga los intereses una vez al mes. Una tarjeta de crédito que capitaliza a diario cobra algo más a lo largo del año, así que la cifra real de un saldo de tarjeta suele ser algo mayor que esta.',
+        'No modela un cambio en los pagos mínimos, que los prestamistas a veces bajan por dificultades y a veces suben según baja el saldo.',
+      ],
+      faq: [
+        {
+          q: '¿Qué es el orden de bola de nieve?',
+          a: 'Cada deuda recibe su pago mínimo y el dinero extra va a la deuda con el saldo más pequeño hasta saldarla. Después su pago mínimo se suma al dinero que va al siguiente saldo más pequeño, y así sucesivamente.',
+        },
+        {
+          q: '¿Por qué la bola de nieve salda una deuda antes?',
+          a: 'Porque el dinero extra apunta al saldo que necesita menos dólares para desaparecer. La deuda más pequeña llega a cero en los primeros meses y el pago que iba a ella queda libre para la siguiente.',
+        },
+        {
+          q: '¿Cuánto cuesta la bola de nieve frente a la avalancha?',
+          a: 'Más intereses en total, con las mismas deudas y el mismo pago extra. El dinero extra detiene primero el saldo más pequeño y no el más caro, así que los intereses caros se siguen cobrando por el camino. La calculadora de pago de deudas muestra la diferencia entre las dos simulaciones en dólares.',
+        },
+        {
+          q: '¿Cómo se calculan aquí los intereses?',
+          a: 'Sobre el saldo al inicio de cada mes, al tipo anual dividido por doce, y se suman al saldo. Los pagos van primero a esos intereses y después al capital.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, preguntas y respuestas de consumo',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Herramientas para tarjetas de crédito y orientación al consumidor',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Cómo funciona amortizar varias deudas',
+        },
+      ],
+    },
+
+    'debt-avalanche': {
+      name: 'Calculadora de avalancha',
+      title: 'Calculadora de avalancha: primero el interés más alto',
+      description:
+        'Calculadora de avalancha: cada dólar libre va al interés más alto primero, con los meses hasta quedar libre de deudas y los intereses que ahorra el orden.',
+      short: 'Primero se liquida la deuda más cara, con el interés que ahorra el orden.',
+      category: 'Deuda',
+      methodNote:
+        'El modelo es la simulación mes a mes que el sitio usa para cada orden de pago. La avalancha es uno de los órdenes; la calculadora de pago de deudas pasa las mismas deudas por los dos.',
+      fields: {
+        debtName: 'Deuda',
+        balance: 'Saldo',
+        rate: 'Tipo de interés',
+        minimum: 'Pago mínimo',
+        addDebt: 'Añadir una deuda',
+        removeDebt: 'Quitar esta deuda',
+        extraPayment: 'Pago mensual extra',
+        extraPaymentHint: 'además de cada pago mínimo',
+      },
+      result: {
+        headlineLabel: 'Interés ahorrado frente a los mínimos',
+        monthsToFree: 'Meses hasta quedar libre de deudas',
+        totalInterest: 'Interés total',
+        totalPaid: 'Total pagado',
+        minimumOnly: 'Solo mínimos',
+        minimumsNeverCover: 'Nunca se salda',
+        minimumsNeverCoverNote:
+          'A al menos una de estas deudas se le cobran más intereses en un mes de los que cubren los pagos, así que ese saldo crece en lugar de bajar. Una simulación que nunca salda las deudas no tiene un calendario terminado, así que no informa de meses ni de intereses: esas cifras describirían el final de la simulación, no las deudas.',
+        note: 'El orden de avalancha, con las deudas y el pago extra que introdujiste.',
+      },
+      resultNote:
+        'Las dos líneas usan las mismas deudas y el mismo pago extra. Lo único que cambia es a dónde va el dinero extra.',
+      chart: {
+        title: 'El saldo con el orden de avalancha',
+        note: 'Una simulación que nunca salda las deudas queda fuera: su saldo crece en lugar de bajar. La línea del pago extra llega a cero.',
+        xAxis: 'years',
+        series: [
+          { key: 'order', label: 'Avalancha' },
+          { key: 'minimumOnly', label: 'Solo mínimos' },
+        ],
+      },
+      formula:
+        'interés del mes = saldo al inicio del mes × tasa anual ÷ 12; cada deuda abierta recibe su pago mínimo; lo que queda va al interés más alto y, una vez saldado, al siguiente',
+      method: [
+        'El cálculo es una simulación mes a mes. Al inicio de cada mes se cobran los intereses sobre el saldo y se suman a él. El dinero disponible ese mes es la suma de todos los pagos mínimos más el pago extra introducido a la izquierda.',
+        'Con la avalancha el dinero extra va a la deuda con el tipo de interés más alto. El pago cubre primero los intereses de ese mes y reduce el saldo con lo que sobra. Cuando la deuda queda saldada, su pago mínimo se suma al dinero que va al siguiente tipo más alto, así que la cantidad que sale de la cuenta cada mes no baja.',
+        'El orden está elegido para detener primero los intereses más caros, así que con las mismas deudas y el mismo pago extra la avalancha cobra menos intereses de los dos órdenes. No salda un saldo tan pronto como la bola de nieve, y la calculadora muestra los meses en ambos casos.',
+      ],
+      limits: [
+        'No modela los tipos variables. Una tarjeta de crédito con tipo variable cambia los intereses según se mueva el índice, y el calendario de aquí supone que el tipo se mantiene donde se escribió.',
+        'No modela las comisiones: los recargos por pago tardío, las comisiones por traspaso de saldo y las cuotas anuales de las tarjetas no están en el total.',
+        'Carga los intereses una vez al mes. Una tarjeta de crédito que capitaliza a diario cobra algo más a lo largo del año, así que la cifra real de un saldo de tarjeta suele ser algo mayor que esta.',
+        'No modela un cambio en los pagos mínimos, que los prestamistas a veces bajan por dificultades y a veces suben según baja el saldo.',
+      ],
+      faq: [
+        {
+          q: '¿Qué es el orden de avalancha?',
+          a: 'Cada deuda recibe su pago mínimo y el dinero extra va a la deuda con el tipo de interés más alto hasta saldarla. Después su pago mínimo se suma al dinero que va al siguiente tipo más alto, y así sucesivamente.',
+        },
+        {
+          q: '¿Por qué la avalancha cuesta menos en intereses?',
+          a: 'Porque el dinero extra cae sobre el saldo que se cobra más caro cada mes. Cada dólar de capital que sale de ese saldo detiene el tipo más alto del plan, así que se acumulan menos intereses durante la vida de las deudas.',
+        },
+        {
+          q: '¿Cuánto ahorra la avalancha frente a los mínimos?',
+          a: 'La calculadora muestra la diferencia entre la simulación de avalancha y esas mismas deudas pagadas solo con los mínimos. Es una cifra en dólares para los números que introdujiste, y queda vacía cuando los mínimos no saldan las deudas.',
+        },
+        {
+          q: '¿Cómo se calculan aquí los intereses?',
+          a: 'Sobre el saldo al inicio de cada mes, al tipo anual dividido por doce, y se suman al saldo. Los pagos van primero a esos intereses y después al capital.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Ask CFPB, preguntas y respuestas de consumo',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/',
+        },
+        {
+          label: 'CFPB — Herramientas para tarjetas de crédito y orientación al consumidor',
+          url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'debt-payoff-calculator-explained',
+          title: 'Cómo funciona amortizar varias deudas',
+        },
+      ],
+    },
+
+    'amortization-calculator': {
+      name: 'Calculadora de amortización',
+      title: 'Calculadora de amortización: tabla del préstamo por años',
+      description:
+        'Calculadora de amortización: la cuota mensual de un préstamo a tipo fijo, los intereses totales y el capital, los intereses y el saldo de cada año.',
+      short: 'La cuota mensual, los intereses totales y la tabla año a año de un solo préstamo.',
+      category: 'Vivienda',
+      methodNote:
+        'La cuota, la tabla y el efecto de un pago extra de capital se explican abajo. La página modela el préstamo por sí solo: el impuesto sobre la propiedad, el seguro y la cuota de HOA no forman parte de ella.',
+      fields: {
+        loanAmount: 'Importe del préstamo',
+        interestRate: 'Tipo de interés',
+        annualFixed: 'anual, fijo',
+        loanTerm: 'Plazo del préstamo',
+        extraPrincipal: 'Capital adicional',
+        perMonth: 'al mes',
+        firstPayment: 'Primer pago',
+        month: 'mes',
+      },
+      terms: {
+        years: (n: number) => `${n} ${n === 1 ? 'año' : 'años'}`,
+      },
+      table: {
+        heading: 'La tabla, año a año',
+        year: 'Año',
+        principal: 'Capital',
+        interest: 'Intereses',
+        balance: 'Saldo',
+      },
+      result: {
+        headlineLabel: 'Cuota mensual (capital e intereses)',
+        totalInterest: 'Intereses totales',
+        totalPaid: 'Total pagado',
+        paidOff: 'Último pago',
+        note: 'La cuota, los intereses y el saldo, con los números que introdujiste.',
+      },
+      resultNote:
+        'Cambia cualquier campo y la tabla se reconstruye mientras escribes. La aritmética se ejecuta en esta página; nada se envía a ninguna parte.',
+      chart: {
+        title: 'El saldo y los intereses, año a año',
+        note: 'El saldo baja a medida que se paga el préstamo, y los intereses de cada año bajan con él.',
+        xAxis: 'years',
+        series: [
+          { key: 'balance', label: 'Saldo' },
+          { key: 'interest', label: 'Intereses pagados' },
+        ],
+      },
+      formula: 'M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1)',
+      method: [
+        'La cuota mensual sale de la fórmula estándar de amortización, la misma que usa un prestamista:',
+        'P es el importe prestado, r es el tipo anual dividido por doce y n es el plazo en meses. A partir de esa cifra la tabla se construye mes a mes: los intereses se cobran sobre el saldo pendiente al inicio del mes, y lo que queda de la cuota después de esos intereses reduce el saldo.',
+        'La tabla agrupa los meses en años. Cada fila es un año de pagos: el capital que fue al saldo, los intereses cobrados y el saldo pendiente al cierre del año.',
+        'Un pago mensual extra va al capital, así que reduce el saldo sobre el que se cobran los intereses del mes siguiente. La cuota sigue igual, el préstamo termina antes y los intereses totales bajan.',
+      ],
+      limits: [
+        'Solo modela un tipo fijo. Un préstamo a tipo variable o una línea de crédito cambia sus intereses según se mueva el índice, y esta tabla supone que el tipo permanece donde se escribió.',
+        'Cubre el préstamo solo. El impuesto sobre la propiedad, el seguro de vivienda y la cuota de HOA son gastos al lado del préstamo y no entran en estas cifras.',
+        'No incluye comisiones: los gastos de apertura, los puntos, los costes de cierre y los recargos por pago tardío no están en el total.',
+        'Supone un pago cada mes sin ninguno vencido ni atrasado, y un tipo que no cambia antes de que el préstamo quede saldado.',
+      ],
+      faq: [
+        {
+          q: '¿Qué es una tabla de amortización?',
+          a: 'Es el préstamo escrito pago a pago: cuánto de cada pago son intereses, cuánto reduce el saldo y qué queda después. La tabla de esta página es esa misma, agrupada por años.',
+        },
+        {
+          q: '¿Cómo se calcula la cuota mensual?',
+          a: 'Con la fórmula estándar de amortización: M = P · r(1 + r)ⁿ / ((1 + r)ⁿ − 1), donde P es el importe prestado, r es el tipo mensual y n es el número de pagos. La cuota es constante; solo cambia su reparto entre intereses y capital.',
+        },
+        {
+          q: '¿Por qué los primeros pagos son casi todo intereses?',
+          a: 'Porque los intereses se cobran sobre el saldo pendiente al inicio del mes, y en el primer año ese saldo está cerca de todo el préstamo. Así que los intereses se llevan la mayor parte de la cuota y la porción de capital es pequeña; a lo largo del plazo las dos se intercambian.',
+        },
+        {
+          q: '¿Cuál es la cuota de un préstamo de $320,000 al 6.5% a 30 años?',
+          a: 'Es $2,022.62 al mes, y los intereses durante toda la vida del préstamo son $408,140.64. En total se devuelven $728,140.64 por los $320,000 prestados.',
+        },
+        {
+          q: '¿Qué pasa con el último pago?',
+          a: 'Una cuota redondeada deja unos céntimos pendientes al final del plazo, así que el último pago se ajusta para cerrar el préstamo exactamente en cero. Los prestamistas ajustan el último pago de la misma forma.',
+        },
+        {
+          q: '¿Un pago extra acorta el plazo o baja la cuota?',
+          a: 'Acorta el plazo. El extra va al capital, así que el saldo sobre el que se cobran los intereses del mes siguiente es menor mientras la cuota sigue igual. El préstamo termina antes y los intereses totales bajan.',
+        },
+      ],
+      sources: [
+        {
+          label: 'CFPB — Cómo calcular el pago de una hipoteca',
+          url: 'https://www.consumerfinance.gov/ask-cfpb/how-do-i-calculate-my-mortgage-payment-en-144/',
+        },
+      ],
+      relatedGuides: [
+        {
+          slug: 'how-to-read-an-amortization-schedule',
+          title: 'Cómo leer un cuadro de amortización',
+        },
+        {
+          slug: 'how-mortgage-amortization-works',
+          title: 'Cómo funciona la amortización de una hipoteca',
+        },
       ],
     },
 

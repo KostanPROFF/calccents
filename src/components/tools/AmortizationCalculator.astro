@@ -1,0 +1,222 @@
+---
+/**
+ * The amortization calculator.
+ *
+ * It is the loan on its own: the same engine the mortgage payment
+ * calculator uses (`buildAmortization`), with the property tax, the
+ * insurance and the HOA left at zero, because a schedule of the loan does
+ * not contain them. Nothing is worked out a second time here: the payment,
+ * the totals and the year-by-year rows all come back from that engine.
+ */
+import { toolAgentDescription, toolAgentName } from '../../config/tools.ts';
+import ResultPanel from '../ResultPanel.astro';
+import ResultChart from '../ResultChart.astro';
+import AdSlot from '../AdSlot.astro';
+import { getUi } from '../../i18n/ui/index.ts';
+import { LOCALE_META, type Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const copy = ui.tool['amortization-calculator'];
+---
+
+<div>
+  <form class="card" id="am-form" data-locale={LOCALE_META[locale].intl}
+    toolname={toolAgentName('amortization-calculator')}
+    tooldescription={toolAgentDescription('amortization-calculator')} novalidate>
+    <label class="field" for="am-loan">
+      <span class="field__label">{copy.fields.loanAmount}</span>
+      <span class="field__control">
+        <span class="field__prefix" aria-hidden="true">$</span>
+        <input class="input input--prefixed" id="am-loan" type="number"
+          inputmode="decimal" step="1000" min="0" value="320000" />
+      </span>
+    </label>
+
+    <div class="input-group">
+      <label class="field" for="am-rate">
+        <span class="field__label">
+          {copy.fields.interestRate}
+          <span class="field__hint">{copy.fields.annualFixed}</span>
+        </span>
+        <span class="field__control">
+          <input class="input" id="am-rate" type="number" inputmode="decimal"
+            step="0.01" min="0" max="20" value="6.5" />
+          <span class="field__suffix" aria-hidden="true">%</span>
+        </span>
+      </label>
+      <label class="field" for="am-term">
+        <span class="field__label">{copy.fields.loanTerm}</span>
+        <span class="field__control">
+          <select class="input" id="am-term">
+            <option value="30" selected>{copy.terms.years(30)}</option>
+            <option value="20">{copy.terms.years(20)}</option>
+            <option value="15">{copy.terms.years(15)}</option>
+            <option value="10">{copy.terms.years(10)}</option>
+          </select>
+        </span>
+      </label>
+    </div>
+
+    <div class="input-group">
+      <label class="field" for="am-extra">
+        <span class="field__label">
+          {copy.fields.extraPrincipal}
+          <span class="field__hint">{copy.fields.perMonth}</span>
+        </span>
+        <span class="field__control">
+          <span class="field__prefix" aria-hidden="true">$</span>
+          <input class="input input--prefixed" id="am-extra" type="number"
+            inputmode="decimal" step="25" min="0" value="0" />
+        </span>
+      </label>
+      <label class="field" for="am-start">
+        <span class="field__label">
+          {copy.fields.firstPayment}
+          <span class="field__hint">{copy.fields.month}</span>
+        </span>
+        <span class="field__control">
+          <input class="input" id="am-start" type="month" />
+        </span>
+      </label>
+    </div>
+  </form>
+</div>
+
+<div class="tool-panel">
+  <ResultPanel
+    headlineId="am-payment"
+    headlineLabel={copy.result.headlineLabel}
+    headline="—"
+    stats={[
+      { id: 'am-interest', label: copy.result.totalInterest, value: '—' },
+      { id: 'am-paid', label: copy.result.totalPaid, value: '—' },
+      { id: 'am-payoff', label: copy.result.paidOff, value: '—' },
+    ]}
+    note={copy.result.note}
+  />
+  <ResultChart
+    chartId="am-chart"
+    title={copy.chart?.title}
+    note={copy.chart?.note}
+    emptyText={ui.chart?.empty}
+    xAxis={copy.chart?.xAxis}
+    yearsLabel={ui.chart?.years}
+    monthsLabel={ui.chart?.months}
+    startLabel={ui.chart?.start}
+    endLabel={ui.chart?.end}
+    series={copy.chart?.series}
+  />
+  <p class="muted-block" style="margin-top: var(--space-4);">
+    {copy.resultNote}
+  </p>
+  <AdSlot placement="result" />
+</div>
+
+<section class="section-sm">
+  <h2>{copy.table.heading}</h2>
+  <div class="table-wrap" style="margin-top: var(--space-4);">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{copy.table.year}</th>
+          <th scope="col">{copy.table.principal}</th>
+          <th scope="col">{copy.table.interest}</th>
+          <th scope="col">{copy.table.balance}</th>
+        </tr>
+      </thead>
+      <tbody id="am-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  import { buildAmortization } from '../../lib/calc/mortgage.ts';
+  import { formatCurrency, formatMonthYear } from '../../lib/calc/money.ts';
+  import {
+    currentMonthValue,
+    fillTableBody,
+    monthValue,
+    numberValue,
+    setText,
+  } from '../../lib/client/dom.ts';
+  import { renderChart } from '../../lib/client/chartView.ts';
+
+  const locale = document.getElementById('am-form')?.dataset.locale ?? 'en-US';
+
+  const startInput = document.getElementById('am-start') as HTMLInputElement | null;
+  if (startInput && !startInput.value) startInput.value = currentMonthValue();
+
+  const ids = ['am-loan', 'am-rate', 'am-term', 'am-extra'];
+
+  function clear(): void {
+    for (const id of ['am-payment', 'am-interest', 'am-paid', 'am-payoff']) {
+      setText(id, '—');
+    }
+    const body = document.getElementById('am-body');
+    if (body) body.innerHTML = '';
+    renderChart('am-chart', { kind: 'line', series: [] });
+  }
+
+  function recalculate(): void {
+    const principal = Math.max(0, numberValue('am-loan'));
+    const rate = Math.max(0, numberValue('am-rate'));
+    const termYears = Math.max(1, numberValue('am-term', 30));
+    const extraMonthly = Math.max(0, numberValue('am-extra'));
+    const startDate = monthValue('am-start', new Date());
+
+    if (principal <= 0) {
+      clear();
+      return;
+    }
+
+    const result = buildAmortization({
+      principal,
+      annualRatePercent: rate,
+      termYears,
+      propertyTaxAnnual: 0,
+      homeownersInsuranceAnnual: 0,
+      hoaMonthly: 0,
+      extraMonthlyPayment: extraMonthly,
+      startDate,
+    });
+
+    setText('am-payment', formatCurrency(result.monthlyPrincipalAndInterest));
+    setText('am-interest', formatCurrency(result.totalInterest));
+    setText('am-paid', formatCurrency(result.totalPaid));
+    setText('am-payoff', formatMonthYear(result.payoffDate, locale));
+
+    renderChart('am-chart', {
+      kind: 'line',
+      xValues: result.yearly.map((row) => row.year),
+      series: [
+        { key: 'balance', values: result.yearly.map((row) => row.yearEndBalance) },
+        { key: 'interest', values: result.yearly.map((row) => row.interestPaid) },
+      ],
+    });
+
+    const body = document.getElementById('am-body');
+    if (body) {
+      fillTableBody(
+        body,
+        result.yearly.map((row) => [
+          String(row.year),
+          formatCurrency(row.principalPaid + row.extraPaid),
+          formatCurrency(row.interestPaid),
+          formatCurrency(row.yearEndBalance),
+        ]),
+      );
+    }
+  }
+
+  for (const id of ids) {
+    document.getElementById(id)?.addEventListener('input', recalculate);
+    document.getElementById(id)?.addEventListener('change', recalculate);
+  }
+  startInput?.addEventListener('input', recalculate);
+  recalculate();
+</script>
