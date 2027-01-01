@@ -556,6 +556,9 @@ export const vi = {
     newsletterHeading: 'Bản tin',
     newsletterBody:
       'Nếu bạn đăng ký nhận bản tin, địa chỉ bạn nhập sẽ được gửi đến Buttondown, dịch vụ gửi thư, và được lưu trữ tại đó để bản tin có thể được gửi đi. Địa chỉ đó chỉ được sử dụng cho bản tin và không dùng cho mục đích nào khác, và mỗi số bản tin đều có kèm theo liên kết hủy đăng ký.',
+    appHeading: 'Ứng dụng di động',
+    appBody:
+      '{name} cũng có dưới dạng ứng dụng cho Android và iPhone, với cùng các công cụ tính và bài hướng dẫn bên trong. Các phép tính chạy trên điện thoại, không cần kết nối mạng, và các giá trị bạn nhập không được gửi đi đâu và không được lưu trữ. Ứng dụng không có quảng cáo và không có công cụ phân tích, không yêu cầu tài khoản, không yêu cầu vị trí của bạn và không tra cứu tiểu bang của bạn. Ứng dụng giữ hai cài đặt trên điện thoại là ngôn ngữ và giao diện sáng hoặc tối mà bạn đã chọn; chúng không được gửi cho chúng tôi. Liên kết đến một trang không có trong ứng dụng, chẳng hạn như biểu mẫu liên hệ hoặc chính sách này, sẽ mở trang web này trong trình duyệt của bạn, và ở đó phần còn lại của trang này được áp dụng. Các mục về tiểu bang, cookie, quảng cáo, phân tích và lưu trữ mô tả trang web, không phải ứng dụng.',
     contactHeading: 'Biểu mẫu liên hệ',
     contactBody:
       'Nếu bạn viết tin nhắn qua biểu mẫu liên hệ, tên, địa chỉ email, chủ đề và chính nội dung tin nhắn đó sẽ được gửi qua email cho người quản lý trang web và được lưu giữ trong hộp thư đó. Biểu mẫu được cung cấp từ trang web này và phản hồi sẽ được gửi đến địa chỉ bạn đã nhập để bạn có thể tiếp tục cuộc trò chuyện. Biểu mẫu không gửi bất kỳ thông tin nào cho Google và không đặt cookie riêng; quảng cáo và phân tích nêu ở trên thuộc về toàn bộ trang và hoạt động theo lựa chọn được giải thích bên dưới. Không có thông tin nào bạn nhập được lưu trữ trên chính trang web này và tin nhắn không được chuyển cho bất kỳ ai khác.',

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../AdSlot.astro';
-import { getSite } from '../../config/site.ts';
+import { getSite, SITE } from '../../config/site.ts';
 import { getUi, fill } from '../../i18n/ui/index.ts';
 import { formatDate, localePath, type Locale } from '../../i18n/locales.ts';
 
@@ -70,6 +70,9 @@ const analyticsBody = fill(copy.analyticsBody, {
       <h2>{copy.newsletterHeading}</h2>
       <p>{copy.newsletterBody}</p>
 
+      <h2>{copy.appHeading}</h2>
+      <p>{fill(copy.appBody, { name: site.name })}</p>
+
       <h2>{copy.contactHeading}</h2>
       <p>{copy.contactBody}</p>
 
@@ -83,7 +86,7 @@ const analyticsBody = fill(copy.analyticsBody, {
       <p>{copy.consentBody}</p>
 
       <p class="text-muted">
-        {fill(copy.lastReviewed, { date: formatDate(site.reviewedOn, locale) })}
+        {fill(copy.lastReviewed, { date: formatDate(SITE.privacyReviewedOn, locale) })}
       </p>
     </div>
 

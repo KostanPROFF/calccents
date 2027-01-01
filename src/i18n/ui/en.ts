@@ -573,6 +573,9 @@ export const en = {
     newsletterHeading: 'Newsletter',
     newsletterBody:
       'If you subscribe to the newsletter, the address you enter is sent to Buttondown, the service that sends the mail, and stored there so that the newsletter can be sent. That address is used for the newsletter and for nothing else, and every issue carries an unsubscribe link.',
+    appHeading: 'The mobile app',
+    appBody:
+      '{name} also exists as an app for Android and iPhone, with the same calculators and guides inside it. The calculations run on the phone, without a connection, and the values you enter are not sent anywhere and are not stored. The app carries no advertising and no analytics, asks for no account, does not ask for your location and does not look up your state. It keeps two settings on the phone, the language and the light or dark theme you picked; they are not sent to us. A link to a page that is not in the app, such as the contact form or this policy, opens this website in your browser, and there the rest of this page applies. The sections on your state, cookies, advertising, analytics and hosting describe the website, not the app.',
     contactHeading: 'The contact form',
     contactBody:
       'If you write a message through the contact form, the name, the email address, the subject and the message itself are sent by email to the person who runs the site, and are kept in that mailbox. The form is served from this site and the reply goes to the address you wrote, so that you can continue the conversation. The form sends nothing to Google and sets no cookie of its own; the advertising and analytics described above belong to the page as a whole and follow the choice described below. Nothing you type is stored on the site itself, and the message is not passed to anyone else.',

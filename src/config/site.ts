@@ -24,6 +24,8 @@ export const SITE = {
    * Russian should not print a date written the English way.
    */
   reviewedOn: new Date('2026-10-28T00:00:00Z'),
+  /** The privacy page has its own date, because its text changed later. */
+  privacyReviewedOn: new Date('2027-01-01T00:00:00Z'),
   /**
    * One person writes the guides and maintains the calculation engine.
    *
