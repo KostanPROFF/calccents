@@ -142,7 +142,7 @@ export const en = {
       'Free mortgage, rent-vs-buy, interest, paycheck, tax and debt calculators. Every formula shown.',
     eyebrow: 'Financial calculators',
     heading: 'Know the number before you decide',
-    lede: 'Calccents is a free set of six financial calculators — mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff — with guides that explain the arithmetic behind them. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
+    lede: 'Calccents is a free set of nine financial calculators — mortgage payment, amortization schedule, rent versus buy, compound interest, take-home pay, federal income tax, debt payoff, debt snowball and debt avalanche — with guides that explain the arithmetic behind them. Every formula is written out, every assumption belongs to you, and no page tells you what to do with the result.',
     cta: 'Browse the calculators',
     calculatorsEyebrow: 'The calculators',
     calculatorsHeading: 'Which calculators can you use here?',
@@ -182,7 +182,7 @@ export const en = {
     faq: [
       {
         q: 'What is Calccents?',
-        a: 'Calccents is a free website of six financial calculators (mortgage payment, rent versus buy, compound interest, take-home pay, federal income tax and debt payoff) and the guides that explain the arithmetic behind them. Each tool shows its formula, its assumptions and its sources.',
+        a: 'Calccents is a free website of nine financial calculators (mortgage payment, amortization schedule, rent versus buy, compound interest, take-home pay, federal income tax, debt payoff, debt snowball and debt avalanche) and the guides that explain the arithmetic behind them. Each tool shows its formula, its assumptions and its sources.',
       },
       {
         q: 'Do the calculators cost anything or need an account?',
@@ -246,7 +246,7 @@ export const en = {
   toolsIndex: {
     title: 'Free Financial Calculators: Mortgage, Paycheck, Tax, Debt',
     description:
-      'Six free calculators: mortgage payment with taxes, rent vs buy, compound interest, 2026 take-home pay, income tax and debt payoff. Each shows its formula.',
+      'Nine free calculators: mortgage, amortization, rent vs buy, compound interest, take-home pay, income tax and debt payoff. Each shows its formula.',
     heading: 'Free financial calculators',
     lede: 'Each calculator shows the formula it uses, lists the assumptions behind the result, and states plainly what it does not do. No result asks for an email address, and none of it needs an account.',
     whatTheseAre: 'What these tools are',
@@ -287,7 +287,7 @@ export const en = {
     lede: '{name} publishes financial calculators and the explanations behind them. It is a small site with a narrow purpose: produce a number you can check, and show you the working that produced it.',
     isHeading: 'What this site is',
     isBody: [
-      'Six calculators, {guides}, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt, income tax and take-home pay.',
+      'Nine calculators, {guides}, and the primary sources behind them. The calculators take numbers you supply and apply a published formula: the amortization formula for a mortgage and for a loan schedule, a month-by-month cash comparison for renting against buying, the compound interest formula for a savings balance, and the arithmetic of paying off debt in either order, income tax and take-home pay.',
       'The site is funded by display advertising, and that shapes how it is built. Pages load quickly and carry little JavaScript, so a calculator answers as fast on an old phone as on a desktop. No calculator asks for an email address, and no result is gated.',
     ],
     isNotHeading: 'What this site is not',
@@ -625,7 +625,7 @@ export const en = {
     title: 'Page not found',
     description: 'That page does not exist on this site. Here is where everything actually lives.',
     heading: 'Page not found',
-    lede: 'That URL does not exist here. Everything the site publishes is one of the three calculators, the guides behind them, or the pages that explain where the numbers come from.',
+    lede: 'That URL does not exist here. Everything the site publishes is one of the nine calculators, the guides behind them, or the pages that explain where the numbers come from.',
     calculators: {
       title: 'Calculators',
       text: 'Mortgage payment, rent versus buying, compound interest.',

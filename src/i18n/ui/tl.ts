@@ -125,7 +125,7 @@ export const tl = {
       'Libreng calculator para sa mortgage, upa o bili, interest, sahod, buwis at utang. Kita ang bawat formula.',
     eyebrow: 'Mga financial calculator',
     heading: 'Alamin ang numero bago ka magpasya',
-    lede: 'Ang Calccents ay may anim na libreng financial calculator — bayad sa mortgage, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax at pagbabayad ng utang — at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Isinulat ang bawat formula, ikaw ang may hawak ng bawat assumption, at walang pahinang nagsasabi sa iyo kung ano ang gagawin sa resulta.',
+    lede: 'Ang Calccents ay may siyam na libreng financial calculator — bayad sa mortgage, iskedyul ng amortisasyon, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax, pagbabayad ng utang, snowball at avalanche — at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Isinulat ang bawat formula, ikaw ang may hawak ng bawat assumption, at walang pahinang nagsasabi sa iyo kung ano ang gagawin sa resulta.',
     cta: 'Tingnan ang mga calculator',
     calculatorsEyebrow: 'Ang mga calculator',
     calculatorsHeading: 'Anong mga calculator ang nasa site?',
@@ -165,7 +165,7 @@ export const tl = {
     faq: [
       {
         q: 'Ano ang Calccents?',
-        a: 'Ang Calccents ay libreng website na may anim na financial calculator (bayad sa mortgage, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax at pagbabayad ng utang) at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Ipinapakita ng bawat tool ang formula, mga assumption at mga pinagkukunan nito.',
+        a: 'Ang Calccents ay libreng website na may siyam na financial calculator (bayad sa mortgage, iskedyul ng amortisasyon, pag-upa laban sa pagbili, compound interest, take-home pay, federal income tax, pagbabayad ng utang, snowball at avalanche) at mga gabay na nagpapaliwanag ng aritmetika sa likod ng mga ito. Ipinapakita ng bawat tool ang formula, mga assumption at mga pinagkukunan nito.',
       },
       {
         q: 'May bayad ba ang mga calculator o kailangan ba ng account?',
@@ -229,7 +229,7 @@ export const tl = {
   toolsIndex: {
     title: 'Mga libreng financial calculator',
     description:
-      'Anim na libreng calculator: mortgage, upa o bili, compound interest, take-home pay, federal income tax at utang. Ipinapakita ng bawat isa ang formula nito.',
+      'Siyam na libreng calculator: mortgage, amortisasyon, upa o bili, compound interest, take-home pay, buwis at utang. Ipinapakita ng bawat isa ang formula.',
     heading: 'Mga libreng financial calculator',
     lede: 'Ipinapakita ng bawat calculator ang formula na ginagamit nito, nakalista ang mga assumption sa likod ng resulta, at malinaw na sinasabi kung ano ang hindi nito ginagawa. Walang resultang humihingi ng email address o ng account.',
     whatTheseAre: 'Ano ang mga tool na ito',
@@ -270,7 +270,7 @@ export const tl = {
     lede: 'Naglalathala ang {name} ng mga financial calculator at ng mga paliwanag sa mga ito. Maliit na site ito na may iisang layunin: magbigay ng numerong maaari mong suriin, kasama ang kalkulasyong pinagmulan nito.',
     isHeading: 'Ano ang site na ito',
     isBody: [
-      'Anim na calculator, {guideCount} gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at inilalapat ang isang nailathalang formula: ang amortization formula para sa mortgage, ang buwan-buwang paghahambing ng gastos sa pag-upa at sa pagbili ng bahay, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang, buwis sa kita at take-home pay.',
+      'Siyam na calculator, {guideCount} gabay, at ang pangunahing pinagmulan sa likod ng mga ito. Ginagamit ng mga calculator ang mga numerong ibinibigay mo at inilalapat ang isang nailathalang formula: ang amortization formula para sa mortgage at para sa iskedyul ng pautang, ang buwan-buwang paghahambing ng gastos sa pag-upa at sa pagbili ng bahay, ang compound interest formula para sa balanse ng ipon, at ang aritmetika ng pagbabayad ng utang sa alinmang paraan, buwis sa kita at take-home pay.',
       'Pinopondohan ang site ng display advertising, at iyon ang humuhubog sa pagkakagawa nito. Mabilis mag-load ang mga pahina at kaunti ang JavaScript, kaya kasimbilis sumagot ang calculator sa lumang telepono gaya ng sa computer. Walang calculator na humihingi ng email address, at walang resultang nakatago.',
     ],
     isNotHeading: 'Ano ang hindi site na ito',
@@ -608,7 +608,7 @@ export const tl = {
     title: 'Hindi nahanap ang pahina',
     description: 'Hindi umiiral ang pahinang iyon sa site na ito. Narito kung nasaan talaga ang lahat.',
     heading: 'Hindi nahanap ang pahina',
-    lede: 'Hindi umiiral ang URL na iyon dito. Ang lahat na inilalathala ng site ay isa sa tatlong calculator, ang mga gabay sa likod ng mga ito, o ang mga pahinang nagpapaliwanag kung saan nagmumula ang mga numero.',
+    lede: 'Hindi umiiral ang URL na iyon dito. Ang lahat na inilalathala ng site ay isa sa siyam na calculator, ang mga gabay sa likod ng mga ito, o ang mga pahinang nagpapaliwanag kung saan nagmumula ang mga numero.',
     calculators: {
       title: 'Mga calculator',
       text: 'Pagbayad ng mortgage, paghahambing ng upa at pagbili, compound interest.',

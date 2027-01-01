@@ -125,7 +125,7 @@ export const pt = {
       'Calculadoras grátis de hipoteca, aluguel, juros, salário, impostos e dívidas. Todas as fórmulas à vista.',
     eyebrow: 'Calculadoras financeiras',
     heading: 'Saiba o número antes de decidir',
-    lede: 'O Calccents reúne seis calculadoras financeiras gratuitas — pagamento da hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal e quitação de dívidas — e guias que explicam a aritmética por trás delas. Cada fórmula é escrita, cada premissa pertence a você e nenhuma página diz o que fazer com o resultado.',
+    lede: 'O Calccents reúne nove calculadoras financeiras gratuitas — pagamento da hipoteca, tabela de amortização, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal, quitação de dívidas, bola de neve e avalanche — e guias que explicam a aritmética por trás delas. Cada fórmula é escrita, cada premissa pertence a você e nenhuma página diz o que fazer com o resultado.',
     cta: 'Navegar pelas calculadoras',
     calculatorsEyebrow: 'As calculadoras',
     calculatorsHeading: 'Quais calculadoras o site oferece?',
@@ -165,7 +165,7 @@ export const pt = {
     faq: [
       {
         q: 'O que é o Calccents?',
-        a: 'O Calccents é um site gratuito com seis calculadoras financeiras (pagamento da hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal e quitação de dívidas) e guias que explicam a aritmética por trás delas. Cada ferramenta mostra a fórmula, as premissas e as fontes.',
+        a: 'O Calccents é um site gratuito com nove calculadoras financeiras (pagamento da hipoteca, tabela de amortização, alugar ou comprar, juros compostos, salário líquido, imposto de renda federal, quitação de dívidas, bola de neve e avalanche) e guias que explicam a aritmética por trás delas. Cada ferramenta mostra a fórmula, as premissas e as fontes.',
       },
       {
         q: 'As calculadoras são pagas ou exigem conta?',
@@ -229,7 +229,7 @@ export const pt = {
   toolsIndex: {
     title: 'Calculadoras Financeiras Gratuitas',
     description:
-      'Seis calculadoras gratuitas: hipoteca, alugar ou comprar, juros compostos, salário líquido, imposto de renda e dívidas. Cada uma mostra sua fórmula.',
+      'Nove calculadoras gratuitas: hipoteca, amortização, alugar ou comprar, juros compostos, salário líquido, impostos e dívidas. Cada uma mostra sua fórmula.',
     heading: 'Calculadoras financeiras gratuitas',
     lede: 'Cada calculadora mostra a fórmula que utiliza, lista as premissas por trás do resultado e declara claramente o que não faz. Nenhum resultado pede endereço de e-mail ou cadastro.',
     whatTheseAre: 'O que são estas ferramentas',
@@ -270,7 +270,7 @@ export const pt = {
     lede: 'O {name} publica calculadoras financeiras e as explicações por trás delas. É um site pequeno com um propósito restrito: produzir um número que você possa conferir e mostrar o cálculo que o gerou.',
     isHeading: 'O que é este site',
     isBody: [
-      'Seis calculadoras, {guides} e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas, imposto de renda e salário líquido.',
+      'Nove calculadoras, {guides} e as fontes primárias por trás deles. As calculadoras utilizam os números que você fornece e aplicam uma fórmula publicada: a fórmula de amortização para um financiamento imobiliário e para a tabela de um empréstimo, uma comparação mês a mês de fluxo de caixa entre alugar e comprar, a fórmula de juros compostos para um saldo de poupança e a aritmética de quitação de dívidas nas duas ordens, imposto de renda e salário líquido.',
       'O site é financiado por publicidade gráfica, e isso define como ele é construído. As páginas carregam rápido e usam pouco JavaScript, então uma calculadora responde tão rápido num celular antigo quanto num computador. Nenhuma calculadora pede endereço de e-mail, e nenhum resultado fica bloqueado.',
     ],
     isNotHeading: 'O que este site não é',
@@ -608,7 +608,7 @@ export const pt = {
     title: 'Página não encontrada',
     description: 'Essa página não existe neste site. Aqui está onde tudo realmente se encontra.',
     heading: 'Página não encontrada',
-    lede: 'Essa URL não existe aqui. Tudo o que o site publica são os três calculadores, os guias por trás deles ou as páginas que explicam de onde vêm os números.',
+    lede: 'Essa URL não existe aqui. Tudo o que o site publica são as nove calculadoras, os guias por trás deles ou as páginas que explicam de onde vêm os números.',
     calculators: {
       title: 'Calculadoras',
       text: 'Pagamento de hipoteca, alugar versus comprar, juros compostos.',

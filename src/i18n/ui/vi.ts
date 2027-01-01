@@ -125,7 +125,7 @@ export const vi = {
       'Máy tính miễn phí cho thế chấp, thuê hay mua, lãi kép, lương thực nhận, thuế và nợ. Hiện rõ mọi công thức.',
     eyebrow: 'Công cụ tính toán tài chính',
     heading: 'Biết con số trước khi bạn quyết định',
-    lede: 'Calccents cung cấp sáu công cụ tính toán tài chính miễn phí — khoản trả góp thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ — cùng các hướng dẫn giải thích phép tính đằng sau. Mọi công thức đều được viết ra, mọi giả định đều do bạn quyết định, và không trang nào bảo bạn phải làm gì với kết quả.',
+    lede: 'Calccents cung cấp chín công cụ tính toán tài chính miễn phí — khoản trả góp thế chấp, lịch phân bổ khoản vay, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang, trả nợ, tuyết lăn và phân tuyến — cùng các hướng dẫn giải thích phép tính đằng sau. Mọi công thức đều được viết ra, mọi giả định đều do bạn quyết định, và không trang nào bảo bạn phải làm gì với kết quả.',
     cta: 'Duyệt các công cụ tính toán',
     calculatorsEyebrow: 'Các công cụ tính toán',
     calculatorsHeading: 'Trang web có những công cụ tính toán nào?',
@@ -165,7 +165,7 @@ export const vi = {
     faq: [
       {
         q: 'Calccents là gì?',
-        a: 'Calccents là trang web miễn phí với sáu công cụ tính toán tài chính (khoản trả góp thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ) cùng các hướng dẫn giải thích phép tính đằng sau. Mỗi công cụ đều hiển thị công thức, giả định và nguồn.',
+        a: 'Calccents là trang web miễn phí với chín công cụ tính toán tài chính (khoản trả góp thế chấp, lịch phân bổ khoản vay, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang, trả nợ, tuyết lăn và phân tuyến) cùng các hướng dẫn giải thích phép tính đằng sau. Mỗi công cụ đều hiển thị công thức, giả định và nguồn.',
       },
       {
         q: 'Các công cụ có tính phí hay cần tài khoản không?',
@@ -229,7 +229,7 @@ export const vi = {
   toolsIndex: {
     title: 'Máy tính tài chính miễn phí',
     description:
-      'Sáu máy tính miễn phí: thế chấp, thuê hay mua nhà, lãi kép, lương thực nhận, thuế thu nhập liên bang và trả nợ. Mỗi máy tính đều hiển thị công thức.',
+      'Chín máy tính miễn phí: thế chấp, lịch trả nợ, thuê hay mua, lãi kép, lương thực nhận, thuế và trả nợ. Mỗi máy tính đều hiển thị công thức.',
     heading: 'Máy tính tài chính miễn phí',
     lede: 'Mỗi máy tính đều hiển thị công thức được sử dụng, liệt kê các giả định đằng sau kết quả và nêu rõ những gì nó không thực hiện. Không kết quả nào yêu cầu địa chỉ email hay đăng ký tài khoản.',
     whatTheseAre: 'Các công cụ này là gì',
@@ -270,7 +270,7 @@ export const vi = {
     lede: '{name} xuất bản các công cụ tính toán tài chính và các giải thích đằng sau chúng. Đây là một trang web nhỏ với mục đích cụ thể: tạo ra một con số mà bạn có thể kiểm tra và hiển thị các bước tính toán đã tạo ra con số đó.',
     isHeading: 'Trang web này là gì',
     isBody: [
-      'Sáu công cụ tính toán, {guideCount} bài hướng dẫn và các nguồn tài liệu chính đằng sau chúng. Các công cụ này sử dụng những con số bạn cung cấp và áp dụng một công thức đã được công bố: công thức khấu hao cho khoản vay thế chấp, so sánh dòng tiền theo từng tháng giữa việc thuê và mua nhà, công thức lãi kép cho số dư tiết kiệm, cùng các phép tính về trả nợ, thuế thu nhập và thu nhập thực nhận.',
+      'Chín công cụ tính toán, {guideCount} bài hướng dẫn và các nguồn tài liệu chính đằng sau chúng. Các công cụ này sử dụng những con số bạn cung cấp và áp dụng một công thức đã được công bố: công thức khấu hao cho khoản vay thế chấp và lịch trả nợ, so sánh dòng tiền theo từng tháng giữa việc thuê và mua nhà, công thức lãi kép cho số dư tiết kiệm, cùng các phép tính về trả nợ theo cả hai thứ tự, thuế thu nhập và thu nhập thực nhận.',
       'Trang web được duy trì bằng quảng cáo hiển thị, và điều đó quyết định cách nó được xây dựng. Các trang tải nhanh và dùng ít JavaScript, nên máy tính trả kết quả trên điện thoại cũ nhanh như trên máy tính để bàn. Không máy tính nào yêu cầu địa chỉ email, và không kết quả nào bị khóa.',
     ],
     isNotHeading: 'Trang web này không phải là gì',
@@ -608,7 +608,7 @@ export const vi = {
     title: 'Không tìm thấy trang',
     description: 'Trang đó không tồn tại trên trang web này. Đây là nơi chứa mọi nội dung thực tế.',
     heading: 'Không tìm thấy trang',
-    lede: 'URL đó không tồn tại ở đây. Mọi nội dung trang web xuất bản đều nằm trong ba công cụ tính toán, các hướng dẫn đi kèm hoặc các trang giải thích nguồn gốc của các con số.',
+    lede: 'URL đó không tồn tại ở đây. Mọi nội dung trang web xuất bản đều nằm trong chín công cụ tính toán, các hướng dẫn đi kèm hoặc các trang giải thích nguồn gốc của các con số.',
     calculators: {
       title: 'Công cụ tính toán',
       text: 'Thanh toán thế chấp, thuê so với mua, lãi suất kép.',
