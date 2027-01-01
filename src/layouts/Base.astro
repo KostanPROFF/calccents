@@ -7,6 +7,9 @@ import LanguageSuggest from '../components/LanguageSuggest.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { feedPath } from '../lib/geo/index.ts';
+import AppTabs from '../components/app/AppTabs.astro';
+import AppShell from '../components/app/AppShell.astro';
+import { IS_APP } from '../config/appBuild.ts';
 import '../styles/global.css';
 
 interface Props {
@@ -139,7 +142,7 @@ const reviewer = {
 <html lang={site.lang} dir={LOCALE_META[locale].dir}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content={`width=device-width, initial-scale=1${IS_APP ? ', viewport-fit=cover' : ''}`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -232,8 +235,14 @@ const reviewer = {
       an empty box. The loader is requested with crossorigin="anonymous", so
       its connection is opened the same way or the browser cannot reuse it.
     -->
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    {
+      !IS_APP && (
+        <Fragment>
+          <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+          <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        </Fragment>
+      )
+    }
 
     <!--
       The theme is chosen before the first paint, so a reader never sees a
@@ -258,7 +267,7 @@ const reviewer = {
     </script>
 
     {
-      [...jsonLd, organization, person, reviewer].map((schema) => (
+      (IS_APP ? [] : [...jsonLd, organization, person, reviewer]).map((schema) => (
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
       ))
     }
@@ -267,7 +276,7 @@ const reviewer = {
     <a class="skip-link" href="#main">{ui.ui.skipToContent}</a>
     <Nav currentPath={Astro.url.pathname} locale={locale} locales={locales} />
     {/* A page that is not indexed, such as the 404, has no translations to offer. */}
-    {!noindex && <LanguageSuggest currentPath={path} locale={locale} locales={locales} />}
+    {!noindex && !IS_APP && <LanguageSuggest currentPath={path} locale={locale} locales={locales} />}
     <main id="main">
       <slot />
     </main>
@@ -277,6 +286,8 @@ const reviewer = {
       The advertising and analytics scripts, with their consent defaults.
       Google's own consent message asks the question where the law needs it.
     */}
-    <CookieConsent />
+    {!IS_APP && <CookieConsent />}
+    {IS_APP && <AppTabs currentPath={path} locale={locale} />}
+    {IS_APP && <AppShell />}
   </body>
 </html>

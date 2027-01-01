@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_ADSENSE_SLOT_FOOTER?: string;
   readonly PUBLIC_GA_ID?: string;
   readonly PUBLIC_BUTTONDOWN_FORM?: string;
+  /** "1" in the mobile app build. See `src/config/appBuild.ts`. */
+  readonly PUBLIC_APP_BUILD?: string;
 }
 
 interface ImportMeta {

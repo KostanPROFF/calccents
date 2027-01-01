@@ -529,6 +529,9 @@ export const es = {
     newsletterHeading: 'Boletín',
     newsletterBody:
       'Si te suscribes al boletín, la dirección que introduces se envía a Buttondown, el servicio que manda el correo, y se guarda allí para poder enviar el boletín. Esa dirección se usa para el boletín y para nada más, y cada número incluye un enlace para cancelar la suscripción.',
+    appHeading: 'La aplicación móvil',
+    appBody:
+      '{name} también existe como aplicación para Android y iPhone, con las mismas calculadoras y guías dentro. Los cálculos se hacen en el teléfono, sin conexión, y los valores que introduces no se envían a ninguna parte ni se almacenan. La aplicación no lleva publicidad ni analítica, no pide una cuenta, no solicita tu ubicación y no averigua tu estado. Guarda dos ajustes en el teléfono, el idioma y el tema claro u oscuro que elegiste; no se nos envían. Un enlace a una página que no está en la aplicación, como el formulario de contacto o esta política, abre este sitio web en tu navegador, y allí se aplica el resto de esta página. Las secciones sobre tu estado, las cookies, la publicidad, la analítica y el alojamiento describen el sitio web, no la aplicación.',
     contactHeading: 'El formulario de contacto',
     contactBody:
       'Si escribes un mensaje a través del formulario de contacto, el nombre, la dirección de correo, el asunto y el mensaje se envían por correo a quien lleva el sitio, y quedan en ese buzón. El formulario se sirve desde este sitio y la respuesta va a la dirección que escribiste, para que puedas seguir la conversación. El formulario no envía nada a Google ni pone cookies propias; la publicidad y la analítica descritas arriba pertenecen a la página en su conjunto y siguen la elección que se explica más abajo. Nada de lo que escribes queda guardado en el sitio, y el mensaje no se entrega a nadie más.',

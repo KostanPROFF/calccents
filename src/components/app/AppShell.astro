@@ -1,0 +1,35 @@
+---
+/**
+ * What the pages need from the phone, in the mobile app only.
+ *
+ * The icons of the status bar follow the theme of the phone, and the reader
+ * can pick the other theme inside the app. Then the clock would be dark on
+ * dark, so the app tells the phone which theme is on the screen. `DARK` in
+ * Capacitor means a dark background with light icons.
+ *
+ * `window.Capacitor` is put there by the native shell, so the same page
+ * opened in a browser does nothing here.
+ */
+---
+
+<script>
+  interface NativeShell {
+    isNativePlatform?: () => boolean;
+    nativePromise?: (plugin: string, method: string, options: object) => Promise<unknown>;
+  }
+
+  const shell = (window as Window & { Capacitor?: NativeShell }).Capacitor;
+
+  if (shell?.isNativePlatform?.() && shell.nativePromise) {
+    const nativePromise = shell.nativePromise;
+    const root = document.documentElement;
+    const apply = (): void => {
+      const style = root.dataset.theme === 'light' ? 'LIGHT' : 'DARK';
+      nativePromise('SystemBars', 'setStyle', { style }).catch(() => {
+        // The bars keep the style of the phone.
+      });
+    };
+    apply();
+    new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>

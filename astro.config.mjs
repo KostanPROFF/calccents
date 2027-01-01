@@ -17,6 +17,8 @@ const lastModified = sitemapLastModified();
 export default defineConfig({
   site: SITE.origin,
   output: 'static',
+  // The mobile app is built next to the website, never over it.
+  outDir: process.env.PUBLIC_APP_BUILD === '1' ? './dist-app' : './dist',
   trailingSlash: 'always',
   build: {
     format: 'directory',

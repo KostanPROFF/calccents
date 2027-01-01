@@ -18,6 +18,7 @@
  * the rate the reader types, which is what it carried before this existed.
  */
 
+import { IS_APP } from '../../config/appBuild.ts';
 import { stateName } from '../calc/stateTax.ts';
 
 /** The state the request came from. */
@@ -43,6 +44,9 @@ const TIMEOUT_MS = 2500;
  * keeps the value it had.
  */
 export async function detectState(): Promise<DetectedState | null> {
+  // The app works offline and has no endpoint of its own to ask.
+  if (IS_APP) return null;
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 

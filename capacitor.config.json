@@ -1,0 +1,11 @@
+{
+  "appId": "com.calccents.app",
+  "appName": "Calccents",
+  "webDir": "dist-app",
+  "backgroundColor": "#05060b",
+  "android": { "path": "mobile/android" },
+  "ios": { "path": "mobile/ios" },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" }
+  }
+}

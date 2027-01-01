@@ -147,6 +147,7 @@ export function sitemapLastModified(): Map<string, Date> {
   }
 
   for (const locale of LOCALES) {
+    dates.set(`${localePrefix(locale)}/privacy/`, SITE.privacyReviewedOn);
     for (const tool of getTools(locale)) {
       dates.set(`${localePrefix(locale)}/tools/${tool.slug}/`, tool.reviewedOn);
     }

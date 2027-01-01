@@ -23,7 +23,9 @@
     "lint:state": "node scripts/check-state-data.ts",
     "lint:edge": "node scripts/check-edge-analytics.ts",
     "lint": "pnpm lint:advisory && pnpm lint:links",
-    "verify": "pnpm check && pnpm test && pnpm lint && pnpm build && pnpm lint:ads && pnpm lint:consent && pnpm lint:contrast && pnpm lint:scoped && pnpm lint:state && pnpm lint:ids"
+    "verify": "pnpm check && pnpm test && pnpm lint && pnpm build && pnpm lint:ads && pnpm lint:consent && pnpm lint:contrast && pnpm lint:scoped && pnpm lint:state && pnpm lint:ids",
+    "app:build": "node scripts/build-app.ts",
+    "app:sync": "node scripts/build-app.ts && cap sync"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.0",
@@ -34,6 +36,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.11",
+    "@capacitor/android": "8.7.2",
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2",
     "typescript": "5.9.3",
     "wrangler": "4.151.3"
   }

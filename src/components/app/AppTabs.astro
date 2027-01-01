@@ -1,0 +1,154 @@
+---
+/**
+ * The tab bar at the bottom of the mobile app.
+ *
+ * It replaces the links in the site header, which the app hides. Three
+ * destinations, the ones that exist inside the app; the other pages of the
+ * site are linked from the footer and open in the browser.
+ *
+ * Only the app build renders it. See `src/config/appBuild.ts`.
+ */
+import { getUi } from '../../i18n/ui/index.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  currentPath: string;
+  locale: Locale;
+}
+
+const { currentPath, locale } = Astro.props;
+const ui = getUi(locale);
+
+const tabs = [
+  {
+    href: localePath(locale, '/tools/'),
+    label: ui.nav.tools,
+    paths: ['M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z', 'M8.5 7h7', 'M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01'],
+  },
+  {
+    href: localePath(locale, '/guides/'),
+    label: ui.nav.guides,
+    paths: ['M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z', 'M12 6.5V20'],
+  },
+  {
+    href: localePath(locale, '/sources/'),
+    label: ui.nav.sources,
+    paths: ['M4 20h16M5 9.5h14L12 4 5 9.5Z', 'M7 10v7M12 10v7M17 10v7'],
+  },
+];
+---
+
+<nav class="app-tabs" aria-label={ui.ui.primaryNav}>
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} aria-current={currentPath.startsWith(tab.href) ? 'page' : undefined}>
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          {tab.paths.map((d) => <path d={d} />)}
+        </svg>
+        <span>{tab.label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+{/*
+  Inline on purpose. Astro puts the styles of every imported component into
+  the page, rendered or not, and these rules would hide the website's header
+  links. An inline style is there only when the tab bar is.
+*/}
+<style is:inline>
+  /*
+    Capacitor sets --safe-area-inset-* on Android, where an older WebView
+    does not know env(safe-area-inset-*). On an iPhone env() is right.
+  */
+  :root {
+    --app-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --app-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --app-tabs: 3.75rem;
+  }
+
+  html {
+    scroll-padding-top: calc(4.5rem + var(--app-top));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    padding-bottom: calc(var(--app-tabs) + var(--app-bottom));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-header {
+    padding-top: var(--app-top);
+  }
+
+  .site-header .site-nav {
+    display: none;
+  }
+
+  /* The app opens on the calculators, so the trail starts there too. */
+  .breadcrumb > a:first-child,
+  .breadcrumb > a:first-child + span {
+    display: none;
+  }
+
+  /* A calculator opens on its fields: the description is for search results. */
+  .page-head {
+    padding-top: var(--space-5);
+  }
+
+  main:has(.tool-layout) .page-head__lede {
+    display: none;
+  }
+
+  .app-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: flex;
+    padding-bottom: var(--app-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .app-tabs a {
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--app-tabs);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .app-tabs a span {
+    max-width: 100%;
+    padding-inline: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-tabs a[aria-current='page'] {
+    color: var(--accent-ink);
+  }
+
+  .app-tabs a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+</style>
