@@ -121,6 +121,11 @@ open mobile/ios/App/App.xcodeproj              # needs a Mac with Xcode
   and `CALCCENTS_KEY_PASSWORD` set. Keep that key outside the repository:
   updates have to be signed with the same one. Raise `versionCode` in
   `mobile/android/app/build.gradle` for every upload.
+- A release for the App Store is the workflow `.github/workflows/app-store.yml`,
+  started by hand. It needs the repository secrets `ASC_KEY_ID`,
+  `ASC_ISSUER_ID` and `ASC_KEY_P8` (an App Store Connect API team key with the
+  Admin role, which signing with Apple's own certificate asks for). It uploads
+  a build; sending it for review stays a step in App Store Connect.
 - Capacitor stays on 8 while the repository runs on Node 22; Capacitor 9
   needs Node 24.
 
