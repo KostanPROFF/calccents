@@ -1,0 +1,120 @@
+{
+  "ru": {
+    "google_play_locales": [
+      "ru-RU"
+    ],
+    "app_store_locales": [
+      "ru"
+    ],
+    "title": "Calccents: калькуляторы денег",
+    "short_description": "Ипотека, налоги, сбережения и долги. Работает без интернета и без аккаунта.",
+    "subtitle": "Ипотека, налоги, долги, вклады",
+    "keywords": "кредит,амортизация,проценты,зарплата,аренда,покупка,погашение,финансы,бюджет,платеж",
+    "full_description": "Calccents — это девять финансовых калькуляторов, которые показывают ход расчёта. К каждому результату приложены формула, допущения и понятный список того, что калькулятор не учитывает.\n\nКалькуляторы:\n• Платёж по ипотеке с налогом на недвижимость, страховкой и взносами HOA\n• График амортизации с досрочными платежами\n• Аренда или покупка жилья\n• Сложный процент с учётом инфляции\n• Зарплата на руки за один расчётный период\n• Федеральный подоходный налог США за 2026 год и налог штата\n• Погашение долга\n• Погашение долгов методом снежного кома\n• Погашение долгов методом лавины\n\nВ приложении есть и руководства, которые объясняют расчёты, и список источников, откуда взяты цифры.\n\nПриложение работает без интернета. В нём нет аккаунтов, рекламы и аналитики, а введённые числа не сохраняются и никуда не отправляются.\n\nЯзыки: английский, русский, испанский, китайский, корейский, вьетнамский, португальский, арабский, тагальский и украинский.\n\nCalccents не является государственным приложением и не представляет государственные органы. Налоговые данные взяты из опубликованных источников, перечисленных в приложении. Результаты — это приблизительные расчёты для справки, а не финансовая, налоговая или юридическая консультация."
+  },
+  "es": {
+    "google_play_locales": [
+      "es-US",
+      "es-419",
+      "es-ES"
+    ],
+    "app_store_locales": [
+      "es-MX",
+      "es-ES"
+    ],
+    "title": "Calccents: finanzas personales",
+    "short_description": "Calculadoras de hipoteca, impuestos, ahorro y deudas. Sin conexión ni cuenta.",
+    "subtitle": "Hipoteca, impuestos y deudas",
+    "keywords": "préstamo,amortización,interés,salario,alquiler,compra,ahorro,presupuesto,calculadora,pago,renta",
+    "full_description": "Calccents reúne nueve calculadoras financieras que muestran cómo llegan al resultado. Cada cifra viene con la fórmula, los supuestos en los que se basa y una lista clara de lo que la calculadora no tiene en cuenta.\n\nCalculadoras:\n• Pago de hipoteca con impuesto a la propiedad, seguro y cuota de HOA\n• Tabla de amortización con pagos adicionales\n• Alquilar o comprar\n• Interés compuesto, con inflación\n• Salario neto por período de pago\n• Impuesto federal sobre la renta de EE. UU. para 2026, con impuesto estatal\n• Pago de deudas\n• Pago de deudas con el método bola de nieve\n• Pago de deudas con el método avalancha\n\nLa aplicación también incluye guías que explican los cálculos y una lista de las fuentes de las cifras.\n\nFunciona sin conexión. No hay cuentas, publicidad ni analítica, y los números que introduces no se guardan ni se envían a ningún sitio.\n\nDisponible en inglés, ruso, español, chino, coreano, vietnamita, portugués, árabe, tagalo y ucraniano.\n\nCalccents no es una aplicación gubernamental ni representa a ningún organismo público. Los datos fiscales proceden de fuentes publicadas que se indican en la aplicación. Los resultados son estimaciones informativas y no constituyen asesoramiento financiero, fiscal ni legal."
+  },
+  "zh": {
+    "google_play_locales": [
+      "zh-CN"
+    ],
+    "app_store_locales": [
+      "zh-Hans"
+    ],
+    "title": "Calccents：理财计算器",
+    "short_description": "房贷、税款、储蓄和债务计算器。可离线使用，无需注册账号。",
+    "subtitle": "房贷、税款、债务与储蓄",
+    "keywords": "贷款,摊还,利息,复利,工资,租房,买房,还款,理财,预算,所得税,月供,按揭",
+    "full_description": "Calccents 包含九个会展示计算过程的理财计算器。每个结果都附有公式、所依据的假设，以及一份清楚的说明，列出计算器没有考虑的内容。\n\n计算器：\n• 房贷月供，含房产税、保险和 HOA 费用\n• 摊还表，可加入额外还款\n• 租房还是买房\n• 复利，可计入通货膨胀\n• 每个发薪周期的实发工资\n• 2026 年美国联邦所得税，含州税\n• 债务偿还\n• 雪球法还债\n• 雪崩法还债\n\n应用还收录了讲解计算方法的指南，以及各项数据的来源列表。\n\n无需联网即可使用。没有账号、广告或分析工具，您输入的数字不会被保存，也不会发送到任何地方。\n\n支持英语、俄语、西班牙语、中文、韩语、越南语、葡萄牙语、阿拉伯语、他加禄语和乌克兰语。\n\nCalccents 不是政府应用，也不代表任何政府机构。税务数据来自应用内列出的公开资料。计算结果仅为供参考的估算，不构成财务、税务或法律建议。"
+  },
+  "ko": {
+    "google_play_locales": [
+      "ko-KR"
+    ],
+    "app_store_locales": [
+      "ko"
+    ],
+    "title": "Calccents: 금융 계산기",
+    "short_description": "주택 담보 대출, 세금, 저축, 부채 계산기. 오프라인 사용, 계정 불필요.",
+    "subtitle": "대출, 세금, 부채, 저축 계산",
+    "keywords": "모기지,상환,이자,복리,월급,실수령액,임대,매매,재무,예산,소득세,대출이자",
+    "full_description": "Calccents는 계산 과정을 보여주는 아홉 가지 금융 계산기 모음입니다. 모든 결과에 공식과 전제 조건, 그리고 계산기가 반영하지 않는 항목이 알기 쉽게 정리되어 있습니다.\n\n계산기:\n• 재산세, 보험료, HOA 비용을 포함한 주택 담보 대출 상환금\n• 추가 상환을 반영한 상환 일정표\n• 임대와 매매 비교\n• 인플레이션을 반영한 복리\n• 급여 주기별 실수령액\n• 2026년 미국 연방 소득세 및 주세\n• 부채 상환\n• 스노우볼 방식 부채 상환\n• 아발란치 방식 부채 상환\n\n계산 원리를 설명하는 가이드와 수치의 출처 목록도 들어 있습니다.\n\n인터넷 연결 없이 작동합니다. 계정, 광고, 분석 도구가 없으며 입력한 숫자는 저장되거나 전송되지 않습니다.\n\n지원 언어: 영어, 러시아어, 스페인어, 중국어, 한국어, 베트남어, 포르투갈어, 아랍어, 타갈로그어, 우크라이나어.\n\nCalccents는 정부 앱이 아니며 정부 기관을 대표하지 않습니다. 세금 수치는 앱에 표시된 공개 자료를 바탕으로 합니다. 결과는 참고용 추정치이며 금융, 세무 또는 법률 자문이 아닙니다."
+  },
+  "vi": {
+    "google_play_locales": [
+      "vi"
+    ],
+    "app_store_locales": [
+      "vi"
+    ],
+    "title": "Calccents: Máy tính tài chính",
+    "short_description": "Tính vay mua nhà, thuế, tiết kiệm, nợ. Dùng ngoại tuyến, không cần tài khoản.",
+    "subtitle": "Vay mua nhà, thuế, nợ",
+    "keywords": "thế chấp,trả góp,lãi kép,lãi suất,lương,thuê nhà,mua nhà,trả nợ,ngân sách,tiết kiệm",
+    "full_description": "Calccents gồm chín máy tính tài chính cho thấy rõ cách tính. Mỗi kết quả đều kèm công thức, các giả định và danh sách dễ hiểu về những gì máy tính không tính đến.\n\nCác máy tính:\n• Khoản trả góp mua nhà gồm thuế bất động sản, bảo hiểm và phí HOA\n• Lịch trả nợ vay có các khoản trả thêm\n• Thuê hay mua nhà\n• Lãi kép, có tính lạm phát\n• Lương thực nhận mỗi kỳ lương\n• Thuế thu nhập liên bang Hoa Kỳ năm 2026, kèm thuế tiểu bang\n• Trả nợ\n• Trả nợ theo phương pháp quả cầu tuyết (snowball)\n• Trả nợ theo phương pháp tuyết lở (avalanche)\n\nỨng dụng còn có các bài hướng dẫn giải thích phép tính và danh sách nguồn của các số liệu.\n\nỨng dụng hoạt động không cần kết nối mạng. Không có tài khoản, quảng cáo hay công cụ phân tích, và những con số bạn nhập không được lưu hoặc gửi đi đâu.\n\nCó các ngôn ngữ: Anh, Nga, Tây Ban Nha, Trung, Hàn, Việt, Bồ Đào Nha, Ả Rập, Tagalog và Ukraina.\n\nCalccents không phải là ứng dụng của chính phủ và không đại diện cho cơ quan nhà nước nào. Số liệu thuế lấy từ các nguồn đã công bố được liệt kê trong ứng dụng. Kết quả chỉ là ước tính để tham khảo, không phải tư vấn tài chính, thuế hay pháp lý."
+  },
+  "pt": {
+    "google_play_locales": [
+      "pt-BR"
+    ],
+    "app_store_locales": [
+      "pt-BR"
+    ],
+    "title": "Calccents: finanças pessoais",
+    "short_description": "Calculadoras de hipoteca, impostos, poupança e dívidas. Offline e sem conta.",
+    "subtitle": "Hipoteca, impostos e dívidas",
+    "keywords": "empréstimo,amortização,juros,salário,aluguel,compra,poupança,orçamento,financiamento,parcela",
+    "full_description": "O Calccents reúne nove calculadoras financeiras que mostram como chegam ao resultado. Cada valor vem com a fórmula, as premissas usadas e uma lista clara do que a calculadora não considera.\n\nCalculadoras:\n• Parcela da hipoteca com imposto sobre o imóvel, seguro e taxa de HOA\n• Tabela de amortização com pagamentos extras\n• Alugar ou comprar\n• Juros compostos, com inflação\n• Salário líquido por período de pagamento\n• Imposto de renda federal dos EUA de 2026, com imposto estadual\n• Quitação de dívidas\n• Quitação de dívidas pelo método bola de neve\n• Quitação de dívidas pelo método avalanche\n\nO aplicativo também traz guias que explicam os cálculos e uma lista das fontes dos números.\n\nFunciona sem conexão. Não há conta, publicidade nem ferramentas de análise, e os números que você digita não são salvos nem enviados a lugar nenhum.\n\nDisponível em inglês, russo, espanhol, chinês, coreano, vietnamita, português, árabe, tagalo e ucraniano.\n\nO Calccents não é um aplicativo do governo e não representa nenhum órgão público. Os dados fiscais vêm de fontes publicadas listadas no aplicativo. Os resultados são estimativas apenas para informação e não constituem aconselhamento financeiro, tributário ou jurídico."
+  },
+  "ar": {
+    "google_play_locales": [
+      "ar"
+    ],
+    "app_store_locales": [
+      "ar-SA"
+    ],
+    "title": "Calccents: حاسبات مالية",
+    "short_description": "حاسبات للرهن العقاري والضرائب والادخار والديون. تعمل دون إنترنت ودون حساب.",
+    "subtitle": "الرهن والضرائب والديون",
+    "keywords": "قرض,فائدة,مركبة,راتب,إيجار,شراء,سداد,ميزانية,ادخار,قسط,تمويل,ضريبة",
+    "full_description": "يضم Calccents تسع حاسبات مالية تعرض طريقة الحساب. تأتي كل نتيجة مع المعادلة والافتراضات التي بُنيت عليها وقائمة واضحة بما لا تأخذه الحاسبة في الحسبان.\n\nالحاسبات:\n• قسط الرهن العقاري مع ضريبة العقار والتأمين ورسوم HOA\n• جدول سداد القرض مع الدفعات الإضافية\n• الإيجار مقابل الشراء\n• الفائدة المركبة مع احتساب التضخم\n• صافي الراتب لكل فترة دفع\n• ضريبة الدخل الفيدرالية الأمريكية لعام 2026 مع ضريبة الولاية\n• سداد الديون\n• سداد الديون بطريقة كرة الثلج\n• سداد الديون بطريقة الانهيار الثلجي\n\nيحتوي التطبيق أيضًا على أدلة تشرح الحسابات وقائمة بمصادر الأرقام.\n\nيعمل التطبيق دون اتصال بالإنترنت. لا توجد حسابات ولا إعلانات ولا أدوات تحليل، والأرقام التي تدخلها لا تُحفظ ولا تُرسل إلى أي مكان.\n\nمتوفر بالإنجليزية والروسية والإسبانية والصينية والكورية والفيتنامية والبرتغالية والعربية والتاغالوغية والأوكرانية.\n\nCalccents ليس تطبيقًا حكوميًا ولا يمثل أي جهة حكومية. تستند أرقام الضرائب إلى مصادر منشورة مذكورة في التطبيق. النتائج تقديرات للعلم فقط وليست نصيحة مالية أو ضريبية أو قانونية."
+  },
+  "tl": {
+    "google_play_locales": [
+      "fil"
+    ],
+    "app_store_locales": [],
+    "title": "Calccents: Money Calculators",
+    "short_description": "Calculator para sa mortgage, buwis, ipon at utang. Offline, walang account.",
+    "subtitle": "",
+    "keywords": "",
+    "full_description": "Ang Calccents ay may siyam na financial calculator na ipinapakita kung paano nakuha ang sagot. Kasama sa bawat resulta ang formula, ang mga pinagbatayang assumption, at malinaw na listahan ng hindi isinasama ng calculator.\n\nMga calculator:\n• Bayad sa mortgage kasama ang buwis sa ari-arian, insurance at HOA\n• Iskedyul ng amortisasyon na may dagdag na bayad\n• Umupa o bumili\n• Compound interest, kasama ang inflation\n• Netong sahod sa bawat suweldo\n• Pederal na buwis sa kita sa US para sa 2026, kasama ang buwis ng estado\n• Pagbabayad ng utang\n• Pagbabayad ng utang sa paraang snowball\n• Pagbabayad ng utang sa paraang avalanche\n\nMay mga gabay rin ang app na nagpapaliwanag ng kuwenta at listahan ng pinagkunan ng mga numero.\n\nGumagana ito kahit walang koneksyon. Walang account, walang ad at walang analytics, at ang mga numerong inilalagay mo ay hindi iniimbak o ipinapadala kahit saan.\n\nAvailable sa English, Russian, Spanish, Chinese, Korean, Vietnamese, Portuguese, Arabic, Tagalog at Ukrainian.\n\nHindi app ng gobyerno ang Calccents at hindi ito kumakatawan sa anumang ahensya ng gobyerno. Ang mga numero sa buwis ay galing sa mga nailathalang source na nakalista sa app. Ang mga resulta ay tantiya para sa impormasyon lamang at hindi payong pinansyal, pambuwis o legal."
+  },
+  "uk": {
+    "google_play_locales": [
+      "uk"
+    ],
+    "app_store_locales": [
+      "uk"
+    ],
+    "title": "Calccents: калькулятори грошей",
+    "short_description": "Іпотека, податки, заощадження й борги. Працює без інтернету й акаунта.",
+    "subtitle": "Іпотека, податки, борги",
+    "keywords": "кредит,амортизація,відсотки,зарплата,оренда,купівля,погашення,фінанси,бюджет,платіж",
+    "full_description": "Calccents — це дев’ять фінансових калькуляторів, які показують хід розрахунку. До кожного результату додано формулу, припущення та зрозумілий перелік того, що калькулятор не враховує.\n\nКалькулятори:\n• Платіж за іпотекою з податком на нерухомість, страхуванням і внесками HOA\n• Графік амортизації з додатковими платежами\n• Оренда чи купівля житла\n• Складні відсотки з урахуванням інфляції\n• Зарплата на руки за один розрахунковий період\n• Федеральний податок на доходи у США за 2026 рік і податок штату\n• Погашення боргу\n• Погашення боргів методом снігової кулі\n• Погашення боргів методом лавини\n\nУ застосунку також є посібники, що пояснюють розрахунки, і перелік джерел, звідки взято цифри.\n\nЗастосунок працює без інтернету. У ньому немає облікових записів, реклами й аналітики, а введені числа не зберігаються й нікуди не надсилаються.\n\nМови: англійська, російська, іспанська, китайська, корейська, в’єтнамська, португальська, арабська, тагальська та українська.\n\nCalccents не є державним застосунком і не представляє державні органи. Податкові дані взято з опублікованих джерел, перелічених у застосунку. Результати — це приблизні розрахунки для довідки, а не фінансова, податкова чи юридична консультація."
+  }
+}

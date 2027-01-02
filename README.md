@@ -126,8 +126,9 @@ open mobile/ios/App/App.xcodeproj              # needs a Mac with Xcode
   `ASC_ISSUER_ID` and `ASC_KEY_P8` (an App Store Connect API team key with the
   Admin role, which signing with Apple's own certificate asks for). It uploads
   a build; sending it for review stays a step in App Store Connect.
-- `mobile/store/` holds the icon, banner and screenshots uploaded to Google Play
-  and the App Store. They are not part of the site or the app build.
+- `mobile/store/` holds the icon, banner, screenshots and translated listing texts
+  (`listings.json`) for Google Play
+  and the App Store. None of it is part of the site or the app build.
 - Capacitor stays on 8 while the repository runs on Node 22; Capacitor 9
   needs Node 24.
 
